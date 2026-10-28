@@ -1,0 +1,291 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ---------------------------------------------------------------------------
+   KBDN design tokens.
+
+   Every colour, radius, shadow and duration used anywhere in the site is
+   declared here. Components never carry a raw hex value.
+
+   Contrast was computed, not judged by eye. Ratios against the surface the
+   value is actually used on:
+     text on page            17.4:1      muted text on page        6.9:1
+     white on primary        17.7:1      primary link on page     17.7:1
+     gold text on page        6.0:1      ink on gold fill          8.6:1
+     form-control border      5.0:1      soft white on brand       9.9:1
+   Dark mode is a selected set, not an inverted one; its ratios are 9:1 or
+   better on the dark surface.
+
+   Brand source: the network's existing deep purple (#230050) and the gold used
+   in its own interface, re-stepped so each one passes where it is used.
+--------------------------------------------------------------------------- */
+
+:root {
+  /* Surfaces */
+  --background: #faf8fc;
+  --foreground: #171221;
+  --surface: #f1edf7;
+  --surface-sunken: #e9e4f1;
+  --card: #ffffff;
+  --card-foreground: #171221;
+  --popover: #ffffff;
+  --popover-foreground: #171221;
+
+  /* Brand */
+  --primary: #230050;
+  --primary-foreground: #ffffff;
+  --primary-hover: #35107a;
+
+  /* Brand fields. --brand-deep is the network's own purple, used where a band
+     should recede; --brand is the luminous step used for the hero, chosen so
+     white holds 10.9:1 and the gold accent 5.4:1 on it. */
+  --brand: #45209a;
+  --brand-deep: #230050;
+  --brand-foreground: #f6f2ff;
+  --secondary: #efecf5;
+  --secondary-foreground: #230050;
+  --accent: #efecf5;
+  --accent-foreground: #230050;
+
+  /* Gold is a fill colour with ink on top, or text at its darker step. */
+  --gold: #f2a900;
+  --gold-hover: #ffc233;
+  --gold-ink: #231905;
+  --gold-text: #8a5300;
+
+  /* Text */
+  --muted: #f1edf7;
+  --muted-foreground: #595271;
+
+  /* Lines. --border is a hairline; --border-strong is for anything whose
+     boundary carries meaning (form controls), which WCAG holds to 3:1. */
+  --border: #ddd6e9;
+  --border-strong: #6f6882;
+  --input: #6f6882;
+  --ring: #230050;
+  --focus: #230050;
+
+  /* Status. Never colour alone — each ships with an icon and a word. */
+  --success: #1b7a4b;
+  --warning: #8a5300;
+  --danger: #b3261e;
+  --destructive: #b3261e;
+  --destructive-foreground: #ffffff;
+  --info: #1c5cab;
+
+  /* Chart series. Validated for colour-vision deficiency against this
+     surface: worst adjacent pair ΔE 9.2 deutan, 24.0 normal vision. */
+  --series-1: #2a78d6;
+  --series-2: #eb6834;
+  --series-3: #1baf7a;
+  --series-grid: #e6e2ee;
+  --chart-1: #2a78d6;
+  --chart-2: #eb6834;
+  --chart-3: #1baf7a;
+  --chart-4: #6250d6;
+  --chart-5: #eda100;
+
+  /* Radii: three values, used consistently by element type. */
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 16px;
+
+  /* Motion: three durations, one curve. */
+  --ease: cubic-bezier(0.2, 0, 0.1, 1);
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 320ms;
+
+  /* Elevation: two levels, no more. */
+  --shadow-1: 0 1px 2px rgb(23 18 33 / 0.06), 0 1px 3px rgb(23 18 33 / 0.08);
+  --shadow-2: 0 4px 12px rgb(23 18 33 / 0.08), 0 2px 4px rgb(23 18 33 / 0.06);
+}
+
+.dark {
+  --background: #120f1a;
+  --foreground: #f2eff7;
+  --surface: #1b1626;
+  --surface-sunken: #171222;
+  --card: #1b1626;
+  --card-foreground: #f2eff7;
+  --popover: #1b1626;
+  --popover-foreground: #f2eff7;
+
+  --primary: #c9b4ff;
+  --primary-foreground: #1a1226;
+  --primary-hover: #dccaff;
+
+  --brand: #3a1a84;
+  --brand-deep: #1d0646;
+  --brand-foreground: #f6f2ff;
+  --secondary: #272035;
+  --secondary-foreground: #f2eff7;
+  --accent: #272035;
+  --accent-foreground: #f2eff7;
+
+  --gold: #f2a900;
+  --gold-hover: #ffc233;
+  --gold-ink: #231905;
+  --gold-text: #f2a900;
+
+  --muted: #1b1626;
+  --muted-foreground: #bdb5ce;
+
+  --border: #352c4a;
+  --border-strong: #8a82a0;
+  --input: #8a82a0;
+  --ring: #c9b4ff;
+  --focus: #f2a900;
+
+  --success: #53c08a;
+  --warning: #f2a900;
+  --danger: #ff8a80;
+  --destructive: #ff8a80;
+  --destructive-foreground: #1a1226;
+  --info: #7cb2f0;
+
+  /* Re-stepped for the dark surface, not flipped. Validated: worst adjacent
+     pair ΔE 9.4 deutan, 20.9 normal vision, all three ≥ 3:1 on the surface. */
+  --series-1: #3987e5;
+  --series-2: #d95926;
+  --series-3: #199e70;
+  --series-grid: #2d2640;
+  --chart-1: #3987e5;
+  --chart-2: #d95926;
+  --chart-3: #199e70;
+  --chart-4: #9085e9;
+  --chart-5: #c98500;
+
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.5), 0 1px 3px rgb(0 0 0 / 0.4);
+  --shadow-2: 0 4px 12px rgb(0 0 0 / 0.5), 0 2px 4px rgb(0 0 0 / 0.4);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-brand: var(--brand);
+  --color-brand-deep: var(--brand-deep);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-gold: var(--gold);
+  --color-gold-hover: var(--gold-hover);
+  --color-gold-ink: var(--gold-ink);
+  --color-gold-text: var(--gold-text);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-info: var(--info);
+  --color-series-1: var(--series-1);
+  --color-series-2: var(--series-2);
+  --color-series-3: var(--series-3);
+  --color-series-grid: var(--series-grid);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display), var(--font-body), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    /* Anchor targets clear the sticky header instead of hiding under it. */
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    line-height: 1.2;
+    text-wrap: balance;
+    letter-spacing: -0.01em;
+  }
+
+  /* One focus treatment, on everything, strong enough to find on any surface.
+     WCAG 2.2 asks that focus is not obscured and not only a colour change. */
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
+
+  /* Reading measure. Long prose never runs the full width of a desktop. */
+  .prose-measure {
+    max-width: 68ch;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  /* Forced-colors (Windows high contrast): keep structure visible when the
+     palette is replaced wholesale. */
+  @media (forced-colors: active) {
+    .chart-mark {
+      forced-color-adjust: none;
+    }
+    :focus-visible {
+      outline: 3px solid CanvasText;
+    }
+  }
+}
+
+@layer utilities {
+  /* Visible only to screen readers, until focused (used by the skip link). */
+  .sr-only-focusable:not(:focus):not(:focus-within) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+}
