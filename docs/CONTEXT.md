@@ -14,11 +14,15 @@ network's own brand and assets, with a working performance and learning dashboar
 | Impact dashboard | done | 4 indicators, 4 charts, filter, table view, CSV |
 | Membership form | done | inline + summary validation, no identity fields |
 | Motion (GSAP) | done | reduced-motion safe, `from`-only animations |
+| Display preferences panel | done | text size, contrast, motion, underlines, theme |
 | Kiswahili | draft | chrome + homepage; needs a professional translator |
 | Screen-reader testing | not started | NVDA / VoiceOver / TalkBack |
 | Mobile device testing | not started | breakpoints reviewed in code only |
 
 ## Decisions
+- The floating control is a first-party preferences panel, not an accessibility overlay. It
+  writes `data-*` attributes on `<html>` that the token layer reads, so a preference changes
+  the real design rather than patching the page at runtime.
 - Homepage rebuilt from a card-grid layout to an editorial one after review: flat brand
   colour, edge-bleed photography, hairline-separated listings. The first version matched the
   anti-slop list in the house standard almost line for line.

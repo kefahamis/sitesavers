@@ -5,6 +5,8 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 
+import { useReducedMotion } from "./use-reduced-motion";
+
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 /**
@@ -17,12 +19,16 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 export function CountUp({ value, className }: { value: number; className?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const [display, setDisplay] = useState(value);
+  const reduced = useReducedMotion();
 
   useGSAP(
     () => {
-      const media = gsap.matchMedia();
+      if (reduced) {
+        setDisplay(value);
+        return;
+      }
 
-      media.add("(prefers-reduced-motion: no-preference)", () => {
+      {
         // A backgrounded tab throttles requestAnimationFrame, which can leave a
         // started count sitting at zero — a figure that reads 0 is wrong, not
         // merely unanimated. So don't start one unless the page is visible, and
@@ -43,11 +49,9 @@ export function CountUp({ value, className }: { value: number; className?: strin
           tween.kill();
           setDisplay(value);
         };
-      });
-
-      return () => media.revert();
+      }
     },
-    { scope: ref, dependencies: [value] },
+    { scope: ref, dependencies: [value, reduced] },
   );
 
   return (

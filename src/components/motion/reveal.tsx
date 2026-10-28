@@ -5,6 +5,8 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 
+import { useReducedMotion } from "./use-reduced-motion";
+
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 /**
@@ -13,7 +15,8 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
  * Two rules keep this honest:
  *  1. It animates `from` a hidden state rather than `to` one, so if JavaScript
  *     never runs the content is simply there. Nothing is hidden by CSS.
- *  2. Under `prefers-reduced-motion` the timeline is never built at all.
+ *  2. The timeline is never built when motion is reduced — by the operating
+ *     system setting or by the site's own preference.
  */
 export function Reveal({
   children,
@@ -34,33 +37,30 @@ export function Reveal({
   className?: string;
 }) {
   const scope = useRef<HTMLElement>(null);
+  const reduced = useReducedMotion();
 
   useGSAP(
     () => {
-      const media = gsap.matchMedia();
+      if (reduced) return;
 
-      media.add("(prefers-reduced-motion: no-preference)", () => {
-        const targets = selector ? gsap.utils.toArray<HTMLElement>(selector, scope.current) : [scope.current];
-        if (!targets.length) return;
+      const targets = selector ? gsap.utils.toArray<HTMLElement>(selector, scope.current) : [scope.current];
+      if (!targets.length) return;
 
-        gsap.from(targets, {
-          opacity: 0,
-          y,
-          duration: 0.6,
-          ease: "power2.out",
-          delay,
-          stagger,
-          scrollTrigger: {
-            trigger: scope.current,
-            start: "top 85%",
-            once: true,
-          },
-        });
+      gsap.from(targets, {
+        opacity: 0,
+        y,
+        duration: 0.6,
+        ease: "power2.out",
+        delay,
+        stagger,
+        scrollTrigger: {
+          trigger: scope.current,
+          start: "top 85%",
+          once: true,
+        },
       });
-
-      return () => media.revert();
     },
-    { scope },
+    { scope, dependencies: [reduced] },
   );
 
   return (

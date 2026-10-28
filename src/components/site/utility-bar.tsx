@@ -1,7 +1,6 @@
 "use client";
 
-import Link from "next/link";
-import { Accessibility, Languages, Moon, Sun } from "lucide-react";
+import { Languages, Moon, Sun } from "lucide-react";
 import { useSyncExternalStore } from "react";
 
 import { LOCALES, type Locale } from "@/lib/i18n";
@@ -48,16 +47,6 @@ export function UtilityBar() {
         <p className="min-w-0 flex-1 truncate text-xs text-[var(--brand-foreground)]/75">{t.demoNotice}</p>
 
         <div className="flex shrink-0 items-center gap-1">
-          {/* A link to the accessibility statement, not an overlay widget: an
-              overlay sits on top of a site and leaves the real barriers alone. */}
-          <Link
-            href="/accessibility"
-            className="mr-2 inline-flex min-h-8 items-center gap-1.5 rounded-[var(--radius-sm)] border border-transparent px-1.5 text-xs font-medium hover:border-[var(--brand-foreground)]/30"
-          >
-            <Accessibility aria-hidden="true" className="size-3.5" />
-            {t.accessibility}
-          </Link>
-
           <Languages aria-hidden="true" className="size-3.5 text-[var(--brand-foreground)]/65" />
           <label htmlFor="language" className="sr-only">
             {t.language}

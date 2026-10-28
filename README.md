@@ -99,6 +99,13 @@ Design decisions, not a checklist bolted on at the end:
 - **One focus style**, 3px and offset, on everything focusable.
 - **Language switching** updates `document.documentElement.lang`, so a screen reader changes
   pronunciation with it.
+- **A display preferences panel** sits on the right edge of every page: text size, increased
+  contrast, reduced motion, underlined links and theme. It is first-party and drives the same
+  tokens as the rest of the site — the settings are written to `data-*` attributes on `<html>`
+  and read by CSS, and applied before first paint so nothing flashes. It is explicitly **not**
+  an overlay: no third-party script, no runtime ARIA rewriting, and the site is built to be
+  usable with the panel untouched. "Reduce motion" is honoured by the GSAP components too, so a
+  visitor who cannot change an OS setting still gets the quiet version.
 
 Audited across all 11 pages with a DOM script: **0** vague link texts, **0** images missing
 `alt`, **0** buttons without an accessible name, **0** heading-level skips, **11/11** pages

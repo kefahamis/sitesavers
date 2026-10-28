@@ -5,6 +5,8 @@ import { useRef } from "react";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 
+import { useReducedMotion } from "./use-reduced-motion";
+
 import type { MemberLogo } from "@/data/media";
 
 /**
@@ -19,11 +21,13 @@ export function LogoMarquee({ logos }: { logos: MemberLogo[] }) {
   const track = useRef<HTMLUListElement>(null);
   const tween = useRef<gsap.core.Tween | null>(null);
 
+  const reduced = useReducedMotion();
+
   useGSAP(
     () => {
-      const media = gsap.matchMedia();
+      if (reduced) return;
 
-      media.add("(prefers-reduced-motion: no-preference)", () => {
+      {
         if (!track.current) return;
         const distance = track.current.scrollWidth / 2;
 
@@ -39,11 +43,9 @@ export function LogoMarquee({ logos }: { logos: MemberLogo[] }) {
           tween.current?.kill();
           tween.current = null;
         };
-      });
-
-      return () => media.revert();
+      }
     },
-    { scope },
+    { scope, dependencies: [reduced] },
   );
 
   const pause = () => tween.current?.pause();

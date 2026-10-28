@@ -275,6 +275,71 @@
   }
 }
 
+/* ---------------------------------------------------------------------------
+   Reader preferences, set by the accessibility panel.
+
+   Each one drives the same tokens the rest of the site uses, so a preference
+   changes the real design rather than painting over it. Nothing here is a
+   substitute for the page being accessible by default.
+--------------------------------------------------------------------------- */
+
+/* Scaling the root font scales the whole rem-based layout with the text,
+   which is what browser zoom does and what reflow expects. */
+html[data-text-size="large"] {
+  font-size: 112.5%;
+}
+
+html[data-text-size="larger"] {
+  font-size: 125%;
+}
+
+html[data-underline-links="true"] a:not([data-slot="button"]) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+html[data-motion="reduced"] *,
+html[data-motion="reduced"] *::before,
+html[data-motion="reduced"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Higher-contrast set: darker ink, stronger rules, flat surfaces. Muted text
+   moves to 10.9:1 and hairlines to 7.3:1 on the page. */
+html[data-contrast="high"] {
+  --background: #ffffff;
+  --foreground: #000000;
+  --surface: #f2eff7;
+  --surface-sunken: #e7e1f0;
+  --card: #ffffff;
+  --muted-foreground: #3a3450;
+  --border: #4a4458;
+  --border-strong: #2b2639;
+  --input: #2b2639;
+  --gold-text: #6e4200;
+  --primary: #1a003c;
+  --brand: #2e1270;
+  --brand-foreground: #ffffff;
+}
+
+html[data-contrast="high"].dark {
+  --background: #000000;
+  --foreground: #ffffff;
+  --surface: #14101f;
+  --surface-sunken: #0c0914;
+  --card: #0d0a16;
+  --muted-foreground: #ded8ef;
+  --border: #8e86a6;
+  --border-strong: #c4bdd6;
+  --input: #c4bdd6;
+  --primary: #dccaff;
+  --brand: #2b1266;
+  --brand-foreground: #ffffff;
+}
+
 @layer utilities {
   /* Visible only to screen readers, until focused (used by the skip link). */
   .sr-only-focusable:not(:focus):not(:focus-within) {

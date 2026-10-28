@@ -63,8 +63,28 @@ export default function AccessibilityPage() {
               daily before any launch.
             </p>
             <p className="mt-3 text-[var(--muted-foreground)]">
-              We do not use an accessibility overlay widget. Overlays sit on top of a site and
-              leave the underlying barriers in place; the work belongs in the markup.
+              We do not use an accessibility overlay widget. Overlays are third-party scripts
+              that sit on top of a finished site and try to patch it as it loads; they leave the
+              underlying barriers in the markup and often conflict with the screen reader you
+              already use.
+            </p>
+          </section>
+
+          <section aria-labelledby="panel-heading">
+            <h2 id="panel-heading" className="text-2xl font-semibold">
+              The display preferences panel
+            </h2>
+            <p className="mt-3 text-[var(--muted-foreground)]">
+              The control on the right-hand edge of every page opens our own display
+              preferences: text size, increased contrast, reduced motion, underlined links and
+              the dark theme. It is part of this site rather than a script bolted onto it, so
+              each setting changes the same design variables the pages are built from, and your
+              choice is kept in your browser.
+            </p>
+            <p className="mt-3 text-[var(--muted-foreground)]">
+              It is not a substitute for the site working properly without it. Everything here
+              is built to be usable with the panel untouched, and with your own browser or
+              operating-system settings, which the site also follows.
             </p>
           </section>
 
