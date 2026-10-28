@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { Quicksand, Urbanist } from "next/font/google";
 
 import { AccessibilityPanel } from "@/components/site/accessibility-panel";
 import { LocaleProvider } from "@/components/site/locale-provider";
@@ -9,16 +9,24 @@ import { SiteHeader } from "@/components/site/site-header";
 import { SITE } from "@/lib/site";
 import "./globals.css";
 
-const body = Inter({
+/**
+ * Text face for everything that is not a heading: body copy, figures,
+ * taglines, buttons and labels. Urbanist is a variable font (100–900) under the
+ * Open Font Licence, so every weight in use gets a real cut.
+ */
+const body = Urbanist({
   variable: "--font-body",
   subsets: ["latin"],
   display: "swap",
 });
 
-const display = Plus_Jakarta_Sans({
-  variable: "--font-display",
+/**
+ * Title face: Quicksand, a variable font (300–700) under the Open Font
+ * Licence. Headings ask for 600–800; anything above 700 uses its 700 cut.
+ */
+const title = Quicksand({
+  variable: "--font-heading",
   subsets: ["latin"],
-  weight: ["600", "700", "800"],
   display: "swap",
 });
 
@@ -44,7 +52,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className={`${body.variable} ${display.variable} antialiased`}>
+      <body className={`${body.variable} ${title.variable} antialiased`}>
         <LocaleProvider>
           <SkipLink />
           <UtilityBar />

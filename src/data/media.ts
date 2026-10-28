@@ -1,6 +1,8 @@
 /**
  * Photography and member logos taken from the network's current website so the
- * redesign is judged on design rather than on stock imagery.
+ * redesign is judged on design rather than on stock imagery. Photographs are the
+ * site's full-size masters, resized to 2400px and recompressed; next/image serves
+ * smaller variants.
  *
  * Alt text describes what is visible in each frame. It never speculates about
  * whether anyone pictured is disabled — that is not ours to assert, and it is
@@ -16,40 +18,112 @@ export interface Photo {
 
 export const PHOTOS = {
   speakers: {
-    src: "/photos/A4A9203-1024x683.jpg",
+    src: "/photos/A4A9203.jpg",
     alt: "Three speakers in conversation on stage at the KBDN HR breakfast, wearing lapel and headset microphones.",
-    width: 1024,
-    height: 683,
+    width: 2400,
+    height: 1600,
   },
   stage: {
-    src: "/photos/A4A9190-1-1024x683.jpg",
-    alt: "Four speakers on a stage in front of a large screen reading KBDN HR Breakfast.",
-    width: 1024,
-    height: 683,
+    src: "/photos/A4A9190.jpg",
+    alt: "Speakers on a wide stage in front of a large screen reading KBDN HR Breakfast.",
+    width: 2400,
+    height: 1600,
   },
   groupSelfie: {
-    src: "/photos/A4A9094-2048x1365.jpg",
+    src: "/photos/A4A9094.jpg",
     alt: "Delegates at the KBDN HR breakfast gather for a group photograph beside a table.",
-    width: 2048,
-    height: 1365,
+    width: 2400,
+    height: 1600,
   },
   roundtable: {
-    src: "/photos/A4A9055-1024x683.jpg",
+    src: "/photos/A4A9055.jpg",
     alt: "Three delegates talking around a laptop at a table during the breakfast forum.",
-    width: 1024,
-    height: 683,
+    width: 2400,
+    height: 1600,
   },
   audience: {
-    src: "/photos/A4A9092-2048x1365.jpg",
-    alt: "Delegates seated at round tables during the KBDN HR breakfast.",
-    width: 2048,
-    height: 1365,
+    src: "/photos/A4A9092.jpg",
+    alt: "Six delegates in business dress stand together smiling behind a round table at the KBDN HR breakfast.",
+    width: 2400,
+    height: 1600,
   },
-  workshop: {
-    src: "/photos/A4A9066-1024x683.jpg",
-    alt: "Delegates listening during a session at the KBDN HR breakfast.",
-    width: 1024,
-    height: 683,
+  mingle: {
+    src: "/photos/A4A9090.jpg",
+    alt: "Delegates in suits and dresses pose for a phone photograph beside a round table at the breakfast venue.",
+    width: 2400,
+    height: 1600,
+  },
+  conversation: {
+    src: "/photos/A4A9186.jpg",
+    alt: "Two women in conversation on a wooden stage in front of a green backdrop.",
+    width: 2400,
+    height: 1600,
+  },
+  tableCheer: {
+    src: "/photos/A4A9121.jpg",
+    alt: "Delegates at a breakfast table in front of a Kenya Business and Disability Network backdrop, two of them reaching across to high-five.",
+    width: 2400,
+    height: 1600,
+  },
+  handshake: {
+    src: "/photos/A4A9116.jpg",
+    alt: "A woman in a black jacket and a man wearing a lanyard shake hands and smile beside the breakfast buffet.",
+    width: 2400,
+    height: 1600,
+  },
+  laptopTalk: {
+    src: "/photos/A4A9119.jpg",
+    alt: "A delegate in a beige jacket, seated at an open laptop, talks with her hands to a colleague across the table.",
+    width: 2400,
+    height: 1600,
+  },
+  stagePanel: {
+    src: "/photos/A4A9195.jpg",
+    alt: "Five people on the KBDN HR Breakfast stage, watched by delegates seated in the foreground.",
+    width: 2400,
+    height: 1600,
+  },
+  microphone: {
+    src: "/photos/A4A9154.jpg",
+    alt: "A speaker in a navy suit and sunglasses, holding a white cane, addresses the room with a handheld microphone in front of a green backdrop.",
+    width: 2400,
+    height: 1600,
+  },
+  cardExchange: {
+    src: "/photos/A4A9060.jpg",
+    alt: "Two men in suits exchange a business card across a registration desk with a laptop on it.",
+    width: 2400,
+    height: 1600,
+  },
+  venue: {
+    src: "/photos/A4A9045.jpg",
+    alt: "The breakfast venue set with round tables in front of a large screen reading KBDN HR Breakfast.",
+    width: 2400,
+    height: 1600,
+  },
+  emptyHall: {
+    src: "/photos/A4A9037.jpg",
+    alt: "The empty event hall laid out with rows of round tables before guests arrive.",
+    width: 2400,
+    height: 1600,
+  },
+  breakfastTable: {
+    src: "/photos/A4A9175.jpg",
+    alt: "Two delegates smile at the camera while seated at a breakfast table.",
+    width: 2400,
+    height: 1600,
+  },
+  podium: {
+    src: "/photos/A4A9141.jpg",
+    alt: "A speaker in a red jacket reads from a card into a microphone beside a lectern.",
+    width: 2400,
+    height: 1600,
+  },
+  listening: {
+    src: "/photos/A4A9160.jpg",
+    alt: "A delegate in a patterned jacket listens from her seat at a round table.",
+    width: 2400,
+    height: 1600,
   },
 } satisfies Record<string, Photo>;
 
@@ -78,3 +152,38 @@ export const MEMBER_LOGOS: MemberLogo[] = [
 ];
 
 export const KBDN_LOGO = { src: "/brand/kbdn-logo.png", width: 213, height: 70 };
+
+export interface Leader {
+  name: string;
+  /** The person's role in the network. Employer affiliations are deliberately
+      left out: the demo must not put a real employer in written data. */
+  role: string;
+  photo: Photo;
+}
+
+/**
+ * Network leadership as published on the current site's "Our team" page, with
+ * the portraits it uses. Alt text names the person and describes the frame.
+ */
+export const LEADERSHIP: Leader[] = [
+  {
+    name: "Florence Nyokabi",
+    role: "Chairperson",
+    photo: { src: "/team/florence-nyokabi.jpg", alt: "Florence Nyokabi standing in a corridor in a black top, hands clasped.", width: 646, height: 1000 },
+  },
+  {
+    name: "Luke Muleka",
+    role: "1st Vice Chair, Membership",
+    photo: { src: "/team/luke-muleka.jpg", alt: "Head-and-shoulders portrait of Luke Muleka in glasses, a dark suit and a blue tie.", width: 304, height: 343 },
+  },
+  {
+    name: "Eric Ngondi",
+    role: "2nd Vice Chair, Governance",
+    photo: { src: "/team/eric-ngondi.jpg", alt: "Eric Ngondi speaking into a microphone in front of a Kenya Business and Disability Network backdrop.", width: 1250, height: 1000 },
+  },
+  {
+    name: "Linda Okolo",
+    role: "Secretary, Membership",
+    photo: { src: "/team/linda-okolo.jpg", alt: "Linda Okolo smiling in a beaded headpiece and necklace.", width: 750, height: 1000 },
+  },
+];

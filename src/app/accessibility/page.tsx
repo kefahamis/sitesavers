@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 
-import { PageHeader, Section } from "@/components/site/page-shell";
+import { CheckList, Longform } from "@/components/site/longform";
+import { PageHeader } from "@/components/site/page-shell";
+import { PHOTOS } from "@/data/media";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -26,84 +28,84 @@ export default function AccessibilityPage() {
         eyebrow="Accessibility"
         title="Accessibility statement"
         lead="A network about disability inclusion is fairly judged on whether its own website is usable. This page says what we have done, what we have tested, and what to do when we get it wrong."
+        photo={PHOTOS.microphone}
       />
 
-      <Section>
-        <div className="prose-measure space-y-6">
-          <section aria-labelledby="standard-heading">
-            <h2 id="standard-heading" className="text-2xl font-semibold">
-              The standard we build to
-            </h2>
-            <p className="mt-3 text-[var(--muted-foreground)]">
-              This site targets the Web Content Accessibility Guidelines 2.2 at Level AA.
-              Accessibility is designed in from the first wireframe and checked at every build,
-              rather than audited once at the end.
-            </p>
-          </section>
-
-          <section aria-labelledby="commitments-heading">
-            <h2 id="commitments-heading" className="text-2xl font-semibold">
-              What that means in practice
-            </h2>
-            <ul className="mt-3 list-disc space-y-2 pl-5 text-[var(--muted-foreground)]">
-              {COMMITMENTS.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </section>
-
-          <section aria-labelledby="testing-heading">
-            <h2 id="testing-heading" className="text-2xl font-semibold">
-              How it is tested
-            </h2>
-            <p className="mt-3 text-[var(--muted-foreground)]">
-              Automated checks run on every build, and they find only part of the problem. The
-              rest is manual: keyboard-only operation, 400% zoom, and the NVDA, VoiceOver and
-              TalkBack screen readers, with testing by people who use assistive technology
-              daily before any launch.
-            </p>
-            <p className="mt-3 text-[var(--muted-foreground)]">
-              We do not use an accessibility overlay widget. Overlays are third-party scripts
-              that sit on top of a finished site and try to patch it as it loads; they leave the
-              underlying barriers in the markup and often conflict with the screen reader you
-              already use.
-            </p>
-          </section>
-
-          <section aria-labelledby="panel-heading">
-            <h2 id="panel-heading" className="text-2xl font-semibold">
-              The display preferences panel
-            </h2>
-            <p className="mt-3 text-[var(--muted-foreground)]">
-              The control on the right-hand edge of every page opens our own display
-              preferences: text size, increased contrast, reduced motion, underlined links and
-              the dark theme. It is part of this site rather than a script bolted onto it, so
-              each setting changes the same design variables the pages are built from, and your
-              choice is kept in your browser.
-            </p>
-            <p className="mt-3 text-[var(--muted-foreground)]">
-              It is not a substitute for the site working properly without it. Everything here
-              is built to be usable with the panel untouched, and with your own browser or
-              operating-system settings, which the site also follows.
-            </p>
-          </section>
-
-          <section aria-labelledby="report-heading">
-            <h2 id="report-heading" className="text-2xl font-semibold">
-              If something does not work
-            </h2>
-            <p className="mt-3 text-[var(--muted-foreground)]">
-              Email{" "}
-              <a className="font-medium underline underline-offset-4" href={`mailto:${SITE.email}`}>
-                {SITE.email}
-              </a>
-              {" "}and tell us the page and what happened. We acknowledge within two working days
-              and give you a date for a fix. If you need any document on this site in another
-              format, ask and we will produce it.
-            </p>
-          </section>
-        </div>
-      </Section>
+      <Longform
+        parts={[
+          {
+            id: "standard-heading",
+            title: "The standard we build to",
+            content: (
+              <p>
+                This site targets the Web Content Accessibility Guidelines 2.2 at Level AA.
+                Accessibility is designed in from the first wireframe and checked at every build,
+                rather than audited once at the end.
+              </p>
+            ),
+          },
+          {
+            id: "commitments-heading",
+            title: "What that means in practice",
+            content: <CheckList items={COMMITMENTS} />,
+          },
+          {
+            id: "testing-heading",
+            title: "How it is tested",
+            content: (
+              <>
+                <p>
+                  Automated checks run on every build, and they find only part of the problem. The
+                  rest is manual: keyboard-only operation, 400% zoom, and the NVDA, VoiceOver and
+                  TalkBack screen readers, with testing by people who use assistive technology
+                  daily before any launch.
+                </p>
+                <p>
+                  We do not use an accessibility overlay widget. Overlays are third-party scripts
+                  that sit on top of a finished site and try to patch it as it loads; they leave the
+                  underlying barriers in the markup and often conflict with the screen reader you
+                  already use.
+                </p>
+              </>
+            ),
+          },
+          {
+            id: "panel-heading",
+            title: "The display preferences panel",
+            content: (
+              <>
+                <p>
+                  The control on the right-hand edge of every page opens our own display
+                  preferences: text size, increased contrast, reduced motion, underlined links and
+                  the dark theme. It is part of this site rather than a script bolted onto it, so
+                  each setting changes the same design variables the pages are built from, and your
+                  choice is kept in your browser.
+                </p>
+                <p>
+                  It is not a substitute for the site working properly without it. Everything here
+                  is built to be usable with the panel untouched, and with your own browser or
+                  operating-system settings, which the site also follows.
+                </p>
+              </>
+            ),
+          },
+          {
+            id: "report-heading",
+            title: "If something does not work",
+            content: (
+              <p>
+                Email{" "}
+                <a className="font-semibold text-[var(--primary)] underline underline-offset-4" href={`mailto:${SITE.email}`}>
+                  {SITE.email}
+                </a>{" "}
+                and tell us the page and what happened. We acknowledge within two working days and
+                give you a date for a fix. If you need any document on this site in another format,
+                ask and we will produce it.
+              </p>
+            ),
+          },
+        ]}
+      />
     </>
   );
 }

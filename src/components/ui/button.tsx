@@ -49,6 +49,9 @@ const buttonVariants = cva(
         sm: "h-10 px-4 text-sm",
         default: "h-11 px-5 text-sm",
         lg: "h-12 px-7 text-base",
+        /** Homepage pill buttons: the large call to action and the card-sized one. */
+        pill: "h-14 rounded-full px-9 text-base",
+        "pill-sm": "h-12 rounded-full px-7 text-[0.95rem]",
         icon: "size-11",
         "icon-sm": "size-10",
       },

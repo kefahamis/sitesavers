@@ -12,14 +12,14 @@ export function StatTile({ indicator }: { indicator: HeadlineIndicator }) {
   const Icon = change > 0 ? ArrowUpRight : change < 0 ? ArrowDownRight : ArrowRight;
 
   return (
-    <div className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--card)] p-5 shadow-[var(--shadow-1)]">
-      <p className="text-sm font-medium text-[var(--muted-foreground)]">{indicator.area}</p>
-      <p className="mt-3 font-display text-4xl font-bold tabular-nums tracking-tight">
+    <div className="stat-tile flex h-full flex-col rounded-[var(--radius-2xl)] border-t-[3px] border-[var(--gold)] bg-[var(--card)] p-7 shadow-[var(--shadow-2)]">
+      <p className="text-sm font-semibold uppercase tracking-wide text-[var(--gold-text)]">{indicator.area}</p>
+      <p className="mt-3 font-display text-5xl font-bold tabular-nums leading-none tracking-tight text-[var(--primary)]">
         {indicator.value.toLocaleString("en-KE")}
       </p>
-      <h3 className="mt-1 text-base font-semibold">{indicator.label}</h3>
-      <p className="mt-2 text-sm text-[var(--muted-foreground)]">{indicator.definition}</p>
-      <p className="mt-4 flex items-center gap-1.5 text-sm font-medium">
+      <h3 className="mt-3 text-lg font-bold">{indicator.label}</h3>
+      <p className="mt-2 flex-1 text-sm text-[var(--muted-foreground)]">{indicator.definition}</p>
+      <p className="mt-5 flex items-center gap-1.5 rounded-full bg-[var(--surface)] px-3.5 py-1.5 text-sm font-semibold">
         <Icon aria-hidden="true" className="size-4 shrink-0" />
         <span>
           {direction === "unchanged"

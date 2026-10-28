@@ -97,7 +97,7 @@ export function ApplicationForm() {
     return (
       <div
         role="status"
-        className="rounded-[var(--radius-lg)] border border-[var(--border-strong)] bg-[var(--surface)] p-8"
+        className="application-form__done rounded-[var(--radius-2xl)] bg-[var(--surface)] p-8"
       >
         <h3 className="flex items-center gap-2 text-xl font-semibold">
           <CheckCircle2 aria-hidden="true" className="size-5 text-[var(--success)]" />
@@ -108,7 +108,7 @@ export function ApplicationForm() {
           send you a confirmation email and create a record in the CMS; in this demonstration
           nothing is stored or sent.
         </p>
-        <Button className="mt-5" type="button" variant="outline" onClick={() => setSubmitted(false)}>
+        <Button className="mt-5" type="button" variant="outline" size="pill-sm" onClick={() => setSubmitted(false)}>
           Submit another application
         </Button>
       </div>
@@ -237,7 +237,7 @@ export function ApplicationForm() {
       </div>
 
       {/* Disabled only while the submission is in flight, never before. */}
-      <Button type="submit" size="lg" className="mt-8" disabled={submitting}>
+      <Button type="submit" variant="gold" size="pill" className="mt-8" disabled={submitting}>
         {submitting ? "Sending application…" : "Send application"}
       </Button>
       <p className="mt-3 text-sm text-[var(--muted-foreground)]">

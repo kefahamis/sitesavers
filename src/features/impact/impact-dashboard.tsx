@@ -49,7 +49,7 @@ export function ImpactDashboard() {
 
   return (
     <div>
-      <div className="flex flex-wrap items-end gap-4 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] p-5">
+      <div className="dashboard-filters flex flex-wrap items-end gap-4 rounded-[var(--radius-2xl)] bg-[var(--card)] p-6 shadow-[var(--shadow-2)] sm:p-[1.875rem]">
         <div className="min-w-60">
           <Label htmlFor="period-range" className="text-sm font-semibold">
             Reporting period

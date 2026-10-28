@@ -17,15 +17,19 @@ network's own brand and assets, with a working performance and learning dashboar
 | Display preferences panel | done | text size, contrast, motion, underlines, theme |
 | Kiswahili | draft | chrome + homepage; needs a professional translator |
 | Screen-reader testing | not started | NVDA / VoiceOver / TalkBack |
-| Mobile device testing | not started | breakpoints reviewed in code only |
+| Mobile device testing | partial | homepage checked at 425px in Firefox responsive mode; no real device yet |
 
 ## Decisions
 - The floating control is a first-party preferences panel, not an accessibility overlay. It
   writes `data-*` attributes on `<html>` that the token layer reads, so a preference changes
   the real design rather than patching the page at runtime.
-- Homepage rebuilt from a card-grid layout to an editorial one after review: flat brand
-  colour, edge-bleed photography, hairline-separated listings. The first version matched the
-  anti-slop list in the house standard almost line for line.
+- Homepage, header and footer mirror the Donatix "Home Two" template (2026-10-28), keeping
+  KBDN colour and type. Carousels are kept but never auto-advance; inert controls and the
+  script font are dropped; leadership shows network roles without employers. See README
+  "Design direction".
+- Carousel tracks must stay `position: relative`: off-screen `sr-only` spans otherwise escape
+  the track's clipping and make the whole page scroll sideways.
+- Card and hero photographs that do not depict the item beside them carry empty alt text.
 - Theme and language moved out of the primary navigation into a utility strip; they are
   settings, not sections.
 - Browser-held state (theme, locale) is read with `useSyncExternalStore` rather than an
@@ -40,7 +44,7 @@ network's own brand and assets, with a working performance and learning dashboar
 
 ## Next
 1. Screen-reader pass and a 400% zoom pass.
-2. Real mobile testing at 360px.
+2. Real mobile testing at 360px on a device (homepage passed at 425px in responsive mode).
 3. Replace draft Kiswahili with translated copy.
 4. Enable `noUncheckedIndexedAccess` and fix the fallout.
 

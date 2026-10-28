@@ -74,7 +74,7 @@ export function LogoMarquee({ logos }: { logos: MemberLogo[] }) {
               alt={index >= logos.length ? "" : logo.name}
               width={160}
               height={64}
-              className="h-14 w-auto object-contain opacity-90 transition-opacity duration-[var(--duration-base)] hover:opacity-100 dark:bg-white/90 dark:rounded-[var(--radius-sm)] dark:p-1.5"
+              className="h-14 w-auto max-w-[9rem] object-contain opacity-90 transition-opacity duration-[var(--duration-base)] hover:opacity-100 dark:bg-white/90 dark:rounded-[var(--radius-sm)] dark:p-1.5"
             />
           </li>
         ))}

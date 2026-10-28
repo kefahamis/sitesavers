@@ -1,9 +1,10 @@
 "use client";
 
-import { Languages, Moon, Sun } from "lucide-react";
+import { Languages, Mail, MapPin, Moon, Sun } from "lucide-react";
 import { useSyncExternalStore } from "react";
 
 import { LOCALES, type Locale } from "@/lib/i18n";
+import { SITE } from "@/lib/site";
 import { useLocale } from "./locale-provider";
 
 const THEME_KEY = "kbdn-theme";
@@ -42,11 +43,24 @@ export function UtilityBar() {
   }
 
   return (
-    <div className="bg-[var(--brand-deep)] text-[var(--brand-foreground)]">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-1 px-4 py-1.5 sm:px-6">
-        <p className="min-w-0 flex-1 truncate text-xs text-[var(--brand-foreground)]/75">{t.demoNotice}</p>
+    <div className="site-utility bg-[var(--brand-deep)] text-[var(--brand-foreground)]">
+      <div className="mx-auto flex max-w-page wide:max-w-page-wide flex-wrap items-center gap-x-6 gap-y-1 px-4 py-2 sm:px-6">
+        <ul className="site-utility__contact hidden shrink-0 items-center gap-5 text-xs lg:flex">
+          <li>
+            <a href={`mailto:${SITE.email}`} className="inline-flex min-h-8 items-center gap-1.5 hover:underline hover:underline-offset-4">
+              <Mail aria-hidden="true" className="size-3.5 text-[var(--gold)]" />
+              {SITE.email}
+            </a>
+          </li>
+          <li className="inline-flex items-center gap-1.5">
+            <MapPin aria-hidden="true" className="size-3.5 text-[var(--gold)]" />
+            {SITE.address}
+          </li>
+        </ul>
 
-        <div className="flex shrink-0 items-center gap-1">
+        <p className="site-utility__notice min-w-0 flex-1 truncate text-xs text-[var(--brand-foreground)]/75 lg:text-right">{t.demoNotice}</p>
+
+        <div className="site-utility__controls flex shrink-0 items-center gap-1">
           <Languages aria-hidden="true" className="size-3.5 text-[var(--brand-foreground)]/65" />
           <label htmlFor="language" className="sr-only">
             {t.language}

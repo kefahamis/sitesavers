@@ -1,9 +1,19 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Download, FileText, Search, X } from "lucide-react";
+import {
+  BookOpen,
+  ChartColumn,
+  Download,
+  FileSpreadsheet,
+  FileText,
+  Scale,
+  Search,
+  Video,
+  Wrench,
+  X,
+} from "lucide-react";
 
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -13,7 +23,17 @@ import {
   RESOURCE_TOPICS,
   RESOURCE_TYPES,
   RESOURCE_YEARS,
+  type ResourceType,
 } from "@/data/content";
+
+const TYPE_ICONS: Record<ResourceType, typeof Wrench> = {
+  Toolkit: Wrench,
+  Report: ChartColumn,
+  "Policy or legal": Scale,
+  Guide: BookOpen,
+  Template: FileSpreadsheet,
+  Video: Video,
+};
 
 const ANY = "any";
 
@@ -41,7 +61,7 @@ function FilterSelect({
         id={id}
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="mt-2 min-h-11 w-full rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--background)] px-3 text-sm"
+        className="mt-2 min-h-12 w-full rounded-full border border-[var(--border-strong)] bg-[var(--background)] px-5 text-sm"
       >
         <option value={ANY}>{anyLabel}</option>
         {options.map((option) => (
@@ -90,30 +110,31 @@ export function ResourceLibrary() {
   }
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[280px_1fr]">
+    <div className="resource-library grid items-start gap-7 lg:grid-cols-[300px_1fr]">
       <form
-        className="h-fit rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] p-5"
+        className="resource-filters h-fit rounded-[var(--radius-2xl)] bg-[var(--card)] p-7 shadow-[var(--shadow-2)] lg:sticky lg:top-32"
         role="search"
         aria-label="Filter resources"
         onSubmit={(event) => event.preventDefault()}
       >
-        <h2 className="text-base font-semibold">Find a resource</h2>
+        <h2 className="font-title text-xl font-bold">Find a resource</h2>
+        <span aria-hidden="true" className="mt-2 block h-[3px] w-12 bg-[var(--gold)]" />
 
-        <div className="mt-4">
+        <div className="mt-5">
           <Label htmlFor="resource-search" className="text-sm font-medium">
             Search by keyword
           </Label>
           <div className="relative mt-2">
             <Search
               aria-hidden="true"
-              className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[var(--muted-foreground)]"
+              className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-[var(--muted-foreground)]"
             />
             <Input
               id="resource-search"
               type="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              className="min-h-11 border-[var(--border-strong)] pl-9"
+              className="min-h-12 rounded-full border-[var(--border-strong)] pl-11"
             />
           </div>
         </div>
@@ -126,7 +147,7 @@ export function ResourceLibrary() {
         </div>
 
         {filtered ? (
-          <Button type="button" variant="outline" className="mt-5 w-full" onClick={clearAll}>
+          <Button type="button" variant="outline" size="pill-sm" className="mt-6 w-full" onClick={clearAll}>
             <X aria-hidden="true" className="size-4" />
             Clear all filters
           </Button>
@@ -142,60 +163,69 @@ export function ResourceLibrary() {
         </p>
 
         {results.length === 0 ? (
-          <div className="mt-6 rounded-[var(--radius-lg)] border border-dashed border-[var(--border-strong)] p-10 text-center">
+          <div className="mt-6 rounded-[var(--radius-2xl)] border-2 border-dashed border-[var(--border-strong)] bg-[var(--card)] p-10 text-center">
             <h3 className="text-lg font-semibold">No resources match those filters</h3>
             <p className="mx-auto mt-2 max-w-[44ch] text-[var(--muted-foreground)]">
               Try removing a filter, or search for a broader term such as
               &ldquo;recruitment&rdquo;.
             </p>
-            <Button type="button" className="mt-5" onClick={clearAll}>
+            <Button type="button" size="pill-sm" className="mt-5" onClick={clearAll}>
               Clear all filters
             </Button>
           </div>
         ) : (
-          <ul className="mt-6 grid gap-5 sm:grid-cols-2">
-            {results.map((resource) => (
-              <li
-                key={resource.id}
-                className="flex flex-col rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--card)] p-6 shadow-[var(--shadow-1)]"
-              >
-                <div className="flex flex-wrap items-center gap-2">
-                  <Badge variant="secondary">{resource.type}</Badge>
-                  {resource.featured ? <Badge>Featured</Badge> : null}
-                </div>
-                <h3 className="mt-3 text-lg font-semibold">{resource.title}</h3>
-                <p className="mt-2 flex-1 text-sm text-[var(--muted-foreground)]">{resource.summary}</p>
-
-                <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-1 text-sm text-[var(--muted-foreground)]">
-                  <div className="flex gap-1">
-                    <dt className="font-medium">For:</dt>
-                    <dd>{resource.audience}</dd>
-                  </div>
-                  <div className="flex gap-1">
-                    <dt className="font-medium">Published:</dt>
-                    <dd>{resource.year}</dd>
-                  </div>
-                </dl>
-
-                <p className="mt-5">
-                  <a
-                    href="#"
-                    onClick={(event) => event.preventDefault()}
-                    className="inline-flex min-h-11 items-center gap-2 font-medium text-[var(--primary)] underline-offset-4 hover:underline"
-                  >
-                    {resource.fileFormat === "Video" ? (
-                      <FileText aria-hidden="true" className="size-4" />
-                    ) : (
-                      <Download aria-hidden="true" className="size-4" />
-                    )}
-                    {resource.fileFormat === "Video" ? "Watch" : "Download"} {resource.title}
-                    <span className="font-normal text-[var(--muted-foreground)]">
-                      ({resource.fileFormat}, {resource.fileSize})
+          <ul className="resource-library__results mt-6 grid gap-7 sm:grid-cols-2">
+            {results.map((resource) => {
+              const Icon = TYPE_ICONS[resource.type];
+              return (
+                <li
+                  key={resource.id}
+                  className="resource-card flex flex-col rounded-[var(--radius-2xl)] bg-[var(--card)] p-2.5 shadow-[var(--shadow-2)] ring-1 ring-[var(--border)]"
+                >
+                  <div className="resource-card__tile flex h-36 items-end justify-between rounded-[var(--radius-lg)] bg-[var(--brand)] p-5 text-[var(--brand-foreground)]">
+                    <span className="flex flex-wrap gap-2">
+                      <span className="rounded-full bg-[var(--gold)] px-3 py-1 text-xs font-bold uppercase tracking-wide text-[var(--gold-ink)]">
+                        {resource.type}
+                      </span>
+                      {resource.featured ? (
+                        <span className="rounded-full bg-[var(--brand-foreground)] px-3 py-1 text-xs font-bold uppercase tracking-wide text-[var(--brand-deep)]">
+                          Featured
+                        </span>
+                      ) : null}
                     </span>
-                  </a>
-                </p>
-              </li>
-            ))}
+                    <Icon aria-hidden="true" className="size-16 opacity-80" strokeWidth={1.3} />
+                  </div>
+                  <h3 className="px-4 pt-5 text-xl font-bold leading-snug">{resource.title}</h3>
+                  <p className="flex-1 px-4 pt-2 text-[var(--muted-foreground)]">{resource.summary}</p>
+
+                  <div className="resource-card__meta mt-5 rounded-[var(--radius-lg)] bg-[var(--surface)] p-5">
+                    <dl className="flex justify-between gap-4 text-sm">
+                      <div>
+                        <dt className="text-[var(--muted-foreground)]">For</dt>
+                        <dd className="font-semibold">{resource.audience}</dd>
+                      </div>
+                      <div className="text-right">
+                        <dt className="text-[var(--muted-foreground)]">Published</dt>
+                        <dd className="font-semibold">{resource.year}</dd>
+                      </div>
+                    </dl>
+                    <Button asChild size="pill-sm" className="mt-5 h-auto min-h-12 whitespace-normal py-2 text-left">
+                      <a href="#" onClick={(event) => event.preventDefault()}>
+                        {resource.fileFormat === "Video" ? (
+                          <FileText aria-hidden="true" className="size-4" />
+                        ) : (
+                          <Download aria-hidden="true" className="size-4" />
+                        )}
+                        <span>
+                          {resource.fileFormat === "Video" ? "Watch" : "Download"} ({resource.fileFormat},{" "}
+                          {resource.fileSize})<span className="sr-only">: {resource.title}</span>
+                        </span>
+                      </a>
+                    </Button>
+                  </div>
+                </li>
+              );
+            })}
           </ul>
         )}
       </div>

@@ -91,6 +91,14 @@
   --radius-sm: 6px;
   --radius: 10px;
   --radius-lg: 16px;
+  /* Homepage card family: icon tiles and portraits (xl), cards and panels
+     (2xl), the testimonial slab (3xl). Pills use rounded-full. */
+  --radius-xl: 20px;
+  --radius-2xl: 30px;
+  --radius-3xl: 50px;
+  /* The one large curve, used where a photograph or band meets the next
+     section (homepage split panels). Never on controls. */
+  --radius-arch: 12rem;
 
   /* Motion: three durations, one curve. */
   --ease: cubic-bezier(0.2, 0, 0.1, 1);
@@ -208,7 +216,18 @@
   --color-chart-5: var(--chart-5);
 
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-display), var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  /* Figures, taglines, buttons and labels share the body face (Urbanist). */
+  --font-display: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  /* Titles: Quicksand, then the text face. */
+  --font-title: var(--font-heading), var(--font-body), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Page width, stepped like the reference layout: 1140px, then 1320px from a
+   1400px viewport. Used by Container and the site chrome. */
+@theme {
+  --container-page: 71.25rem;
+  --container-page-wide: 82.5rem;
+  --breakpoint-wide: 87.5rem;
 }
 
 @layer base {
@@ -226,15 +245,19 @@
   body {
     background-color: var(--background);
     color: var(--foreground);
-    font-family: var(--font-sans);
+    /* The font variables live on <body> (next/font class), so reference them
+       here directly; --font-sans is inlined by Tailwind and is not a real var. */
+    font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
     font-size: 1rem;
     line-height: 1.6;
     text-wrap: pretty;
   }
 
   h1, h2, h3, h4 {
-    font-family: var(--font-display);
+    font-family: var(--font-heading), var(--font-body), ui-sans-serif, system-ui, sans-serif;
     line-height: 1.2;
+    /* A long word must still fit a 320px screen. */
+    overflow-wrap: break-word;
     text-wrap: balance;
     letter-spacing: -0.01em;
   }
@@ -341,6 +364,28 @@ html[data-contrast="high"].dark {
 }
 
 @layer utilities {
+  /* A faint dot grid for light bands. Decoration only. */
+  .bg-dots {
+    background-color: var(--background);
+    background-image: radial-gradient(var(--border) 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+
+  /* Outlined display type over photographs. Decoration only; always
+     aria-hidden where used. */
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 2px var(--brand-foreground);
+  }
+
+  /* Scroll-snap tracks hide their scrollbar; the carousel controls replace it. */
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
   /* Visible only to screen readers, until focused (used by the skip link). */
   .sr-only-focusable:not(:focus):not(:focus-within) {
     position: absolute;

@@ -57,11 +57,11 @@ export function ChartShell({
     <figure
       aria-labelledby={titleId}
       aria-describedby={summaryId}
-      className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--card)] p-5 shadow-[var(--shadow-1)] sm:p-6"
+      className="chart-card min-w-0 rounded-[var(--radius-2xl)] bg-[var(--card)] p-6 shadow-[var(--shadow-2)] sm:p-[1.875rem]"
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h3 id={titleId} className="text-lg font-semibold">
+          <h3 id={titleId} className="text-xl font-bold">
             {title}
           </h3>
           {period ? (
@@ -74,6 +74,7 @@ export function ChartShell({
             type="button"
             variant="outline"
             size="sm"
+            className="rounded-full"
             aria-pressed={showTable}
             aria-controls={regionId}
             onClick={() => setShowTable((value) => !value)}
@@ -90,6 +91,7 @@ export function ChartShell({
             type="button"
             variant="outline"
             size="sm"
+            className="rounded-full"
             onClick={() => downloadCsv(csvName, table.headers, table.rows)}
           >
             <Download aria-hidden="true" className="size-4" />

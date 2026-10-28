@@ -9,7 +9,7 @@ current website so the redesign is judged on design rather than on stock imagery
 
 | | |
 |---|---|
-| Stack | Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · shadcn/ui · GSAP |
+| Stack | Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · shadcn/ui · GSAP · Quicksand + Urbanist |
 | Pages | Home, About, Membership, Our work, Resources, Events, News, Impact, Contact, Accessibility, Privacy |
 | Target | WCAG 2.2 Level AA |
 | Run | `pnpm install && pnpm dev` |
@@ -37,27 +37,65 @@ also passes contrast at 5.38:1 — that was checked, not assumed.
 
 ## Design direction
 
-The first pass of this homepage was rebuilt, because it had drifted into the default
-shape: a purple gradient wash, a frosted-glass statistics panel, and then the same
-bordered-and-shadowed card repeated in threes down the page. That is decoration standing in
-for hierarchy.
+The homepage, header and footer mirror the Donatix "Home Two" template section for section
+(captured on 28 October 2026 and measured from the template's own stylesheet). Only the
+layout was taken. Colour and type are the KBDN token layer: the template's orange maps to
+KBDN gold, its dark green to deep brand purple, its secondary green to primary purple and its
+beige band to the lavender surface. Its 20/30/50px radii, 1140/1320px stepped container and
+pill buttons were added as tokens (`--radius-xl/2xl/3xl`, `--container-page[-wide]`, the
+`pill` button sizes), so no component carries a raw value.
 
-What it does instead:
+| Template section | KBDN section |
+|---|---|
+| Top info bar | Email, address, demo notice, language, theme |
+| Hero slider with tab and dots | Three-slide hero (mission, membership, evidence) |
+| Three feature cards | Become a member · member count · use a toolkit |
+| About with collage and badge | About the network, events figure as the badge |
+| Services carousel | The four programmes |
+| Watch-now circles + donation card | Pledge to practice: commitments with a reported outcome |
+| Zig-zag work process | How membership works |
+| Testimonial | Three sample member quotes in `TestimonialSlider` (`src/components/ui`): avatar on a glowing arc, quote, name–role pills as a tablist |
+| Volunteer grid | Network leadership, from the current site's "Our team" page |
+| Popular causes carousel | Featured resources |
+| Why choose us, tabs | Why employers join (a real tablist) |
+| Counter row, events, blog, brands | Headline indicators, events, news, member logo rail |
+| Dark footer with newsletter | Brand footer with a validated, demo-only newsletter form |
 
-- **Flat brand colour.** The network's deep purple is strong enough on its own. No gradient
-  wash, no glassmorphism, no glow.
-- **Photographs bleed to the edge**, at the size a photograph deserves, rather than sitting
-  as a rounded thumbnail inside a box.
-- **Hairlines and space instead of cards.** The three ways into the site are a numbered
-  index; events and resources are rules-separated listings, like a library index. Cards are
-  used where a card is the right object — on the dashboard, where each figure really is a
-  discrete tile.
-- **Figures are set as data**: large numerals on a rule with small-caps labels, not four
-  little boxes.
-- **One action per view.** The primary action is gold and solid; the secondary is an
-  underlined text link, so two buttons never compete.
-- **Preferences are not navigation.** Theme and language sit in a slim utility strip above
-  the masthead, which leaves the primary bar as sections plus a single action.
+**Typefaces.** Headings (h1–h4 and the `font-title` utility) use Quicksand; everything else —
+body copy, figures, taglines, buttons and labels (`font-sans` and `font-display`) — uses
+Urbanist. Both load through `next/font/google` as variable fonts under the Open Font Licence
+(Quicksand 300–700, Urbanist 100–900). Headings ask for 600–800; requests above 700 use
+Quicksand's heaviest cut.
+
+The inner pages use the same language through shared pieces in
+`src/components/site/page-shell.tsx`: a photo **page header** with the brand scrim, centred
+title and a Home / Page breadcrumb (the template's inner-page banner); 120px **sections**
+alternating with the tinted surface; **section headings** with the ruled tagline;
+`ContentCard`, `IconTile` and `CardTitle` for the 30px card family; and `CtaPanel` for the
+deep-brand call to action. Statements and policies use `Longform` (an "On this page" index
+beside the text). Events and news are photo cards, resources keep the type-tile card from the
+homepage, and every action is a pill button.
+
+Every section and its key parts carry a descriptive, BEM-style hook class next to the Tailwind
+utilities: `home-<section>` for the block and `home-<section>__<part>` for its pieces
+(`home-pledge__card`, `home-voices__thumb`), `site-header`/`site-footer`/`site-utility` for
+the chrome, and `section-title`/`carousel` for shared parts. The hooks carry no styles of
+their own; they name the structure for anyone reading the DOM, writing tests or adding
+analytics, and are kept in step with the component when it changes.
+
+Where the template and the accessibility rules disagree, the rules win:
+
+- **Carousels never move on their own.** They are native scroll-snap tracks with named
+  previous/next buttons and page dots; every slide stays in the tab order.
+- **No inert controls.** The template's search, cart, social, video play and "+" buttons are
+  left out because there is nothing behind them.
+- **Quotes are labelled as invented**, and their avatars are monograms, not photographs of
+  people who did not say them. The testimonial slider is adapted from a 21st.dev component:
+  it does not auto-rotate, uses Radix Tabs and GSAP instead of adding `@headlessui/react`,
+  and takes its colours from the token layer.
+- **Leadership shows network roles only.** The current site lists each leader's employer; the
+  project rules forbid real employers in written data, so those are omitted.
+- The template's script font (Caveat) is not used; taglines use the KBDN display face.
 
 ## Information architecture
 
@@ -130,7 +168,7 @@ src/
   features/       home, impact, membership, resources
   lib/            site config and the translation dictionary
 public/
-  brand/ members/ photos/   assets from the network's current site
+  brand/ members/ photos/ team/   assets from the network's current site
 ```
 
 Charts are hand-built SVG rather than a charting library: it avoids a dependency, and it is
@@ -140,7 +178,9 @@ proposal describes.
 ## Asset provenance
 
 `public/brand`, `public/members` and `public/photos` were downloaded from
-kenyabusinessdisabilitynetwork.net on 28 October 2026. They are the client's own assets,
+kenyabusinessdisabilitynetwork.net on 28 October 2026. Photographs are the site's full-size
+`-scaled` masters (2560px) from its media library, resized to 2400px and recompressed to
+about 400 KB each. They are the client's own assets,
 used here to show the client their own content in a new design. Replace or clear them before
 this is shown to anyone else.
 

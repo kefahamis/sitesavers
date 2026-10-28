@@ -1,10 +1,21 @@
+import Image from "next/image";
+import Link from "next/link";
 import type { ReactNode } from "react";
+
+import { PHOTOS, type Photo } from "@/data/media";
+import { Tagline } from "./section-title";
 
 /** The one place page width, rhythm and heading hierarchy are decided. */
 export function Container({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={`mx-auto w-full max-w-6xl px-4 sm:px-6 ${className}`}>{children}</div>;
+  return (
+    <div className={`mx-auto w-full max-w-page px-4 sm:px-6 wide:max-w-page-wide ${className}`}>{children}</div>
+  );
 }
 
+/**
+ * A page band. Inner pages share the homepage rhythm: 120px top and bottom on
+ * large screens, alternating with the tinted surface.
+ */
 export function Section({
   children,
   className = "",
@@ -19,58 +30,192 @@ export function Section({
   return (
     <section
       aria-labelledby={labelledBy}
-      className={`py-14 sm:py-20 ${tinted ? "bg-[var(--surface)]" : ""} ${className}`}
+      className={`page-section ${tinted ? "page-section--tinted bg-[var(--surface)]" : ""} py-20 lg:py-[7.5rem] ${className}`}
     >
       <Container>{children}</Container>
     </section>
   );
 }
 
+/** Tagline on a rule, then the heading: the same treatment as the homepage. */
 export function SectionHeading({
   id,
   eyebrow,
   title,
   lead,
+  align = "start",
   children,
 }: {
   id: string;
   eyebrow?: string;
   title: string;
   lead?: string;
+  align?: "start" | "center";
   children?: ReactNode;
 }) {
+  const centered = align === "center";
   return (
-    <div className="flex flex-wrap items-end justify-between gap-6">
-      <div className="max-w-[56ch]">
-        {eyebrow ? (
-          <p className="text-sm font-semibold uppercase tracking-wide text-[var(--gold-text)]">{eyebrow}</p>
-        ) : null}
-        <h2 id={id} className="mt-2 text-3xl font-bold sm:text-4xl">
+    <div
+      className={`section-title flex flex-wrap items-end gap-6 ${centered ? "justify-center text-center" : "justify-between"}`}
+    >
+      <div className={centered ? "mx-auto max-w-[50rem]" : "max-w-[46rem]"}>
+        {eyebrow ? <Tagline text={eyebrow} centered={centered} /> : null}
+        <h2
+          id={id}
+          className={`section-title__heading ${eyebrow ? "mt-4" : ""} text-[2.1rem] font-extrabold leading-[1.18] tracking-tight sm:text-5xl sm:leading-[1.2]`}
+        >
           {title}
         </h2>
-        {lead ? <p className="mt-4 text-lg text-[var(--muted-foreground)]">{lead}</p> : null}
+        {lead ? <p className="section-title__lead mt-4 text-lg text-[var(--muted-foreground)]">{lead}</p> : null}
       </div>
       {children}
     </div>
   );
 }
 
+/**
+ * Inner page banner: a photograph under the brand scrim, the page title
+ * centred, and a breadcrumb back to the homepage. The scrim holds white text at
+ * 10:1 or better over any part of the photograph.
+ */
 export function PageHeader({
   title,
   lead,
   eyebrow,
+  photo = PHOTOS.audience,
 }: {
   title: string;
   lead: string;
   eyebrow: string;
+  photo?: Photo;
 }) {
   return (
-    <div className="border-b border-[var(--border)] bg-[var(--surface)]">
-      <Container className="py-14 sm:py-20">
-        <p className="text-sm font-semibold uppercase tracking-wide text-[var(--gold-text)]">{eyebrow}</p>
-        <h1 className="mt-3 max-w-[22ch] text-4xl font-bold sm:text-5xl">{title}</h1>
-        <p className="prose-measure mt-5 text-lg text-[var(--muted-foreground)]">{lead}</p>
+    <div className="page-header relative isolate overflow-hidden bg-[var(--brand-deep)] text-[var(--brand-foreground)]">
+      {/* Texture behind the title; the page itself carries the content. */}
+      <Image src={photo.src} alt="" fill priority sizes="100vw" className="-z-20 object-cover" />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[var(--brand-deep)]/[0.86]" />
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 240 200"
+        className="page-header__shape absolute -bottom-6 -left-10 -z-10 hidden w-48 rotate-180 text-[var(--gold)] lg:block"
+      >
+        <path d="M0 0H170C214 0 236 34 222 72C206 116 150 132 110 164C80 188 44 196 0 190Z" className="fill-current" />
+      </svg>
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 200 200"
+        className="page-header__shape absolute right-[5%] top-8 -z-10 hidden w-36 rotate-12 text-[var(--gold)] lg:block"
+      >
+        <path
+          d="M100 176C40 132 14 98 18 64C22 34 50 18 76 26C90 30 98 42 100 54C104 40 116 28 132 24C162 18 186 40 182 74C178 108 150 140 100 176Z"
+          className="fill-none stroke-current"
+          strokeWidth="12"
+          strokeLinecap="round"
+          strokeDasharray="420 30 60 18"
+        />
+      </svg>
+
+      <Container className="page-header__inner py-20 text-center lg:pb-[10.75rem] lg:pt-[10.6rem]">
+        <Tagline text={eyebrow} centered colour="text-[var(--gold)]" />
+        <h1 className="mx-auto mt-4 max-w-[22ch] text-[1.75rem] font-extrabold leading-[1.1] tracking-tight min-[400px]:text-4xl sm:text-[4rem]">
+          {title}
+        </h1>
+        <p className="mx-auto mt-5 max-w-[46rem] text-lg text-[var(--brand-foreground)]/90">{lead}</p>
+        <nav aria-label="Breadcrumb" className="page-header__breadcrumb mt-6">
+          <ol className="flex items-center justify-center gap-2 text-lg font-semibold">
+            <li>
+              <Link href="/" className="underline-offset-4 hover:text-[var(--gold)] hover:underline">
+                Home
+              </Link>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" className="text-[var(--gold)]">
+              {eyebrow}
+            </li>
+          </ol>
+        </nav>
       </Container>
     </div>
+  );
+}
+
+/** A content card in the homepage family: 30px radius, white on the page. */
+export function ContentCard({ children, className = "" }: { children: ReactNode; className?: string }) {
+  return (
+    <div className={`content-card rounded-[var(--radius-2xl)] bg-[var(--card)] p-7 shadow-[var(--shadow-2)] sm:p-[1.875rem] ${className}`}>
+      {children}
+    </div>
+  );
+}
+
+/** Icon tile used by cards across the site. Decorative. */
+export function IconTile({ children, tone = "surface" }: { children: ReactNode; tone?: "surface" | "gold" }) {
+  const colours =
+    tone === "gold"
+      ? "bg-[var(--gold)] text-[var(--gold-ink)]"
+      : "bg-[var(--surface)] text-[var(--primary)]";
+  return (
+    <span aria-hidden="true" className={`icon-tile grid size-20 shrink-0 place-items-center rounded-[var(--radius-xl)] ${colours}`}>
+      {children}
+    </span>
+  );
+}
+
+/** Card title with the short rule under it, as on the homepage cards. */
+export function CardTitle({
+  children,
+  as: Tag = "h3",
+  id,
+}: {
+  children: ReactNode;
+  as?: "h2" | "h3";
+  id?: string;
+}) {
+  return (
+    <Tag id={id} className="card-title text-2xl font-bold leading-snug">
+      {children}
+      <span aria-hidden="true" className="mt-1.5 block h-[3px] w-16 bg-[var(--gold)]" />
+    </Tag>
+  );
+}
+
+/** A call-to-action band on the deep brand field, used at the foot of pages. */
+export function CtaPanel({
+  id,
+  eyebrow,
+  title,
+  body,
+  action,
+  className = "",
+}: {
+  id: string;
+  eyebrow: string;
+  title: string;
+  body: string;
+  action: ReactNode;
+  /** Add top spacing when the band before it is tinted. */
+  className?: string;
+}) {
+  return (
+    <section aria-labelledby={id} className={`cta-panel pb-20 lg:pb-[7.5rem] ${className}`}>
+      <Container>
+        <div className="relative isolate overflow-hidden rounded-[var(--radius-2xl)] bg-[var(--brand-deep)] px-7 py-12 text-[var(--brand-foreground)] sm:px-14 lg:py-16">
+          <div
+            aria-hidden="true"
+            className="absolute -right-24 -top-24 -z-10 size-72 rounded-full bg-[var(--brand)]"
+          />
+          <div className="flex flex-wrap items-center justify-between gap-8">
+            <div className="max-w-[40rem]">
+              <Tagline text={eyebrow} colour="text-[var(--gold)]" />
+              <h2 id={id} className="mt-4 text-3xl font-extrabold leading-tight tracking-tight sm:text-[2.6rem]">
+                {title}
+              </h2>
+              <p className="mt-4 text-lg text-[var(--brand-foreground)]/90">{body}</p>
+            </div>
+            {action}
+          </div>
+        </div>
+      </Container>
+    </section>
   );
 }
