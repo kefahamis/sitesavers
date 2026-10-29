@@ -6,6 +6,8 @@ import { ArrowUpRight, Building2, ChartColumn, Landmark, Phone, Route, ScanSearc
 
 import { CarouselDots, CarouselTrack, useCarousel } from "@/components/motion/carousel";
 import { CountUp } from "@/components/motion/count-up";
+import { HalftoneBurst } from "@/components/site/halftone-burst";
+import { InclusionRing } from "@/components/site/inclusion-ring";
 import { Container } from "@/components/site/page-shell";
 import { useLocale } from "@/components/site/locale-provider";
 import { Button } from "@/components/ui/button";
@@ -24,7 +26,11 @@ export function FeatureCards() {
   const members = HEADLINE_INDICATORS[0];
 
   return (
-    <section aria-labelledby="routes-heading" className="home-routes bg-dots pb-20 pt-24 lg:pb-[5.625rem] lg:pt-[7.5rem]">
+    <section
+      aria-labelledby="routes-heading"
+      className="home-routes relative isolate overflow-hidden bg-[var(--background)] pb-20 pt-28 lg:pb-[5.625rem] lg:pt-36"
+    >
+      <HalftoneBurst className="home-routes__pattern absolute inset-x-0 top-0 -z-10 h-[54rem]" />
       <Container>
         <h2 id="routes-heading" className="sr-only">
           {t.hero.standing}
@@ -50,7 +56,7 @@ export function FeatureCards() {
                     <Image src={logo.src} alt="" width={48} height={48} className="size-10 object-contain" />
                   </span>
                 ))}
-                <span className="grid size-12 place-items-center rounded-full border-2 border-[var(--brand-deep)] bg-[var(--gold)] text-xl font-bold text-[var(--gold-ink)]">
+                <span className="grid size-12 place-items-center rounded-full border-2 border-[var(--brand-deep)] bg-[var(--highlight)] text-xl font-bold text-[var(--highlight-ink)]">
                   +
                 </span>
               </div>
@@ -61,7 +67,7 @@ export function FeatureCards() {
                 <p className="mt-2 text-lg font-semibold">{t.indicators.members}</p>
                 <Link
                   href="/membership#members"
-                  className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-[var(--gold)] underline underline-offset-4"
+                  className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-[var(--highlight-on-brand)] underline underline-offset-4"
                 >
                   {t.homepage.membersLink}
                   <ArrowUpRight aria-hidden="true" className="size-4" />
@@ -110,8 +116,8 @@ function RouteCard({
         <Button
           asChild
           size="pill-sm"
-          variant={light ? "default" : "gold"}
-          className={light ? "bg-[var(--brand-foreground)] text-[var(--brand-deep)] hover:bg-[var(--gold)] hover:text-[var(--gold-ink)]" : ""}
+          variant={light ? "default" : "highlight"}
+          className={light ? "bg-[var(--brand-foreground)] text-[var(--brand-deep)] hover:bg-[var(--highlight)] hover:text-[var(--highlight-ink)]" : ""}
         >
           <Link href={href}>
             {cta}
@@ -131,12 +137,12 @@ export function About() {
 
   return (
     <section aria-labelledby="about-heading" className="home-about relative overflow-hidden py-24 lg:py-[7.5rem]">
-      <HeartDoodle className="absolute -left-6 top-10 hidden w-28 -rotate-12 text-[var(--gold)] xl:block" />
+      <InclusionRing className="home-about__ring absolute -left-8 top-10 hidden w-32 -rotate-12 opacity-80 xl:block" />
       <Container className="grid items-center gap-14 lg:grid-cols-[minmax(0,31rem)_1fr] lg:gap-16">
         <div className="home-about__collage relative grid grid-cols-2 gap-5 sm:gap-7">
           <span
             aria-hidden="true"
-            className="absolute -left-10 top-1/3 -z-10 size-56 rounded-full bg-[repeating-linear-gradient(135deg,var(--border)_0_2px,transparent_2px_12px)]"
+            className="absolute -left-10 top-1/3 -z-10 size-56 rounded-full bg-[repeating-linear-gradient(135deg,var(--decor-lavender)_0_2px,transparent_2px_12px)]"
           />
           <div className="space-y-5 sm:space-y-7">
             <CollagePhoto photo={PHOTOS.roundtable} className="ml-[18%] aspect-[6/5]" />
@@ -145,7 +151,7 @@ export function About() {
           <div className="space-y-5 pt-10 sm:space-y-7">
             <CollagePhoto photo={PHOTOS.speakers} className="aspect-[4/5]" />
             <div className="home-about__badge rounded-[var(--radius-2xl)] bg-[var(--brand-deep)] p-2.5 text-[var(--brand-foreground)]">
-              <div className="rounded-[var(--radius-2xl)] border border-[var(--gold)]/70 px-5 pb-4 pt-2">
+              <div className="rounded-[var(--radius-2xl)] border border-[var(--highlight)]/70 px-5 pb-4 pt-2">
                 <p className="font-display text-6xl font-extrabold tabular-nums leading-[1.15] sm:text-[4.6rem]">
                   <CountUp value={events.value} />
                 </p>
@@ -170,7 +176,7 @@ export function About() {
               >
                 <span
                   aria-hidden="true"
-                  className="grid size-16 shrink-0 place-items-center rounded-full bg-[var(--gold)] text-[var(--gold-ink)] ring-2 ring-[var(--gold)]/40 ring-offset-4 ring-offset-[var(--background)]"
+                  className="grid size-16 shrink-0 place-items-center rounded-full bg-[var(--highlight)] text-[var(--highlight-ink)] ring-2 ring-[var(--highlight)]/40 ring-offset-4 ring-offset-[var(--background)]"
                 >
                   <point.icon className="size-7" />
                 </span>
@@ -185,7 +191,7 @@ export function About() {
           <p className="mt-7 font-medium">{about.quote}</p>
 
           <div className="home-about__actions mt-8 flex flex-wrap items-center gap-x-7 gap-y-5">
-            <Button asChild size="pill" variant="gold">
+            <Button asChild size="pill" variant="highlight">
               <Link href="/about">
                 {about.cta}
                 <ArrowUpRight aria-hidden="true" className="size-4" />
@@ -231,7 +237,7 @@ export function Programmes() {
       aria-labelledby="programmes-heading"
       className="home-programmes relative overflow-hidden bg-[var(--surface)] py-24 lg:py-[7.5rem]"
     >
-      <HeartDoodle className="absolute bottom-24 right-8 hidden w-32 rotate-6 text-[var(--gold)] xl:block" />
+      <InclusionRing className="home-programmes__ring absolute bottom-24 right-8 hidden w-36 rotate-6 opacity-80 xl:block" />
       <Container>
         <SectionTitle id="programmes-heading" eyebrow={programmes.eyebrow} title={programmes.title} align="center" />
         <CarouselTrack carousel={carousel} label={t.homepage.programmesCarousel} className="mt-12 gap-7 pb-2">
@@ -324,20 +330,20 @@ export function Pledge() {
                     {pledgeShare}%
                   </span>
                   <div className="h-1.5 overflow-hidden rounded-full bg-[var(--surface-sunken)]">
-                    <div className="h-full rounded-full bg-[var(--gold)]" style={{ width: `${pledgeShare}%` }} />
+                    <div className="h-full rounded-full bg-[var(--highlight)]" style={{ width: `${pledgeShare}%` }} />
                   </div>
                 </div>
                 <p className="mt-2.5 flex flex-wrap justify-between gap-x-4 text-sm font-semibold">
                   <span>
                     {latestPledge.outcomesReported} {pledge.reported}
                   </span>
-                  <span className="text-[var(--gold-text)]">
+                  <span className="text-[var(--highlight-text)]">
                     {t.homepage.goal}: {latestPledge.commitments} {pledge.made} ({pledgeShare}%)
                   </span>
                 </p>
 
                 <div className="mt-5">
-                  <Button asChild size="pill-sm" variant="gold">
+                  <Button asChild size="pill-sm" variant="highlight">
                     <Link href="/impact">
                       {t.routes.impactCta}
                       <ArrowUpRight aria-hidden="true" className="size-4" />
@@ -353,17 +359,3 @@ export function Pledge() {
   );
 }
 
-export function HeartDoodle({ className }: { className: string }) {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 200 200" className={className}>
-      <path
-        d="M100 176C40 132 14 98 18 64C22 34 50 18 76 26C90 30 98 42 100 54C104 40 116 28 132 24C162 18 186 40 182 74C178 108 150 140 100 176Z"
-        className="fill-none stroke-current"
-        strokeWidth="10"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeDasharray="430 26 40 14"
-      />
-    </svg>
-  );
-}

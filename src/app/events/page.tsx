@@ -31,11 +31,11 @@ function EventCard({ event, index, past = false }: { event: (typeof EVENTS)[numb
           <h3 className="text-[1.6rem] font-bold leading-snug">{event.title}</h3>
           <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-[var(--muted-foreground)]">
             <span className="inline-flex items-center gap-1.5">
-              <CalendarDays aria-hidden="true" className="size-4 text-[var(--gold-text)]" />
+              <CalendarDays aria-hidden="true" className="size-4 text-[var(--highlight-text)]" />
               <time dateTime={event.date}>{formatDate(event.date)}</time>
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <MapPin aria-hidden="true" className="size-4 text-[var(--gold-text)]" />
+              <MapPin aria-hidden="true" className="size-4 text-[var(--highlight-text)]" />
               {event.venue} · {event.format}
             </span>
           </p>
@@ -49,7 +49,7 @@ function EventCard({ event, index, past = false }: { event: (typeof EVENTS)[numb
                   key={item}
                   className="inline-flex items-center gap-1.5 rounded-full bg-[var(--surface)] px-3.5 py-1.5 text-sm font-medium"
                 >
-                  <CircleCheck aria-hidden="true" className="size-4 text-[var(--gold-text)]" />
+                  <CircleCheck aria-hidden="true" className="size-4 text-[var(--highlight-text)]" />
                   {item}
                 </li>
               ))}
@@ -58,7 +58,7 @@ function EventCard({ event, index, past = false }: { event: (typeof EVENTS)[numb
 
           {!past ? (
             <div className="mt-6 flex flex-wrap items-center gap-4">
-              <Button size="pill-sm" variant={event.registrationOpen ? "gold" : "outline"} disabled={!event.registrationOpen} className="rounded-full">
+              <Button size="pill-sm" variant={event.registrationOpen ? "highlight" : "outline"} disabled={!event.registrationOpen} className="rounded-full">
                 {event.registrationOpen ? "Register for this event" : "Registration opens soon"}
               </Button>
               {!event.registrationOpen ? (

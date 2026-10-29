@@ -53,7 +53,7 @@ export default function ContactPage() {
         <address className="contact-channels__list mt-12 grid gap-7 not-italic md:grid-cols-3">
           {channels.map((channel) => (
             <ContentCard key={channel.label} className="contact-channels__card flex min-w-0 items-center gap-5">
-              <IconTile tone="gold">
+              <IconTile tone="highlight">
                 <channel.icon className="size-8" strokeWidth={1.6} />
               </IconTile>
               <span className="min-w-0">
@@ -88,12 +88,12 @@ export default function ContactPage() {
           <div className="contact-details__times relative isolate overflow-hidden rounded-[var(--radius-2xl)] bg-[var(--brand-deep)] p-7 text-[var(--brand-foreground)] sm:p-10">
             <div aria-hidden="true" className="absolute -right-16 -top-16 -z-10 size-48 rounded-full bg-[var(--brand)]" />
             <h2 className="flex items-center gap-3 text-2xl font-bold">
-              <Clock aria-hidden="true" className="size-6 text-[var(--gold)]" />
+              <Clock aria-hidden="true" className="size-6 text-[var(--highlight-on-brand)]" />
               What to expect
             </h2>
             <dl className="mt-6 space-y-5">
               {RESPONSE_TIMES.map((item) => (
-                <div key={item.label} className="border-l-[3px] border-[var(--gold)] pl-4">
+                <div key={item.label} className="border-l-[3px] border-[var(--highlight)] pl-4">
                   <dt className="font-semibold">{item.label}</dt>
                   <dd className="text-[var(--brand-foreground)]/85">{item.body}</dd>
                 </div>

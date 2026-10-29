@@ -9,78 +9,119 @@
    Every colour, radius, shadow and duration used anywhere in the site is
    declared here. Components never carry a raw hex value.
 
-   Contrast was computed, not judged by eye. Ratios against the surface the
-   value is actually used on:
-     text on page            17.4:1      muted text on page        6.9:1
-     white on primary        17.7:1      primary link on page     17.7:1
-     gold text on page        6.0:1      ink on gold fill          8.6:1
-     form-control border      5.0:1      soft white on brand       9.9:1
-   Dark mode is a selected set, not an inverted one; its ratios are 9:1 or
-   better on the dark surface.
+   Two layers. The palette is the network's own, extracted from its logo:
+   indigo (primary), crimson (secondary) and four accents. Semantic tokens
+   below map roles onto it, so a component asks for "the action colour" and
+   never for "crimson".
 
-   Brand source: the network's existing deep purple (#230050) and the gold used
-   in its own interface, re-stepped so each one passes where it is used.
+   Contrast was computed, not judged by eye. Ratios where each is used:
+     text on page            15.3:1      muted text on page        7.0:1
+     white on primary        11.0:1      primary link on page     10.1:1
+     white on highlight       5.1:1      highlight text on page    6.9:1
+     blush text on brand      7.7:1      off-white on brand        7.3:1
+     form-control border      4.5:1 on the page, 4.0:1 on the tinted band
+   Soft blue and lavender sit under 3:1 on the page, so they are decoration
+   only: never text, never a control boundary. Dark mode is a selected set,
+   not an inversion; its text runs at 8:1 or better.
 --------------------------------------------------------------------------- */
 
 :root {
+  /* Palette, from the logo. */
+  --indigo-900: #343477;
+  --indigo-700: #484895;
+  --indigo-500: #6666c0;
+  --indigo-300: #8585d5;
+  --indigo-100: #c7c7ef;
+  --crimson-900: #791e2c;
+  --crimson-700: #9d2837;
+  --crimson-500: #c43c49;
+  --crimson-300: #df7881;
+  --crimson-100: #f5ced1;
+  --lavender: #a6a5df;
+  --soft-blue: #7f94cf;
+  --pale-lavender: #d5d5ea;
+  --off-white: #f4f4fa;
+  /* Two derived steps: ink for body text, and the tinted band halfway between
+     the page and pale lavender. */
+  --indigo-ink: #1a1a3a;
+  --lavender-mist: #e4e4f2;
+
   /* Surfaces */
-  --background: #faf8fc;
-  --foreground: #171221;
-  --surface: #f1edf7;
-  --surface-sunken: #e9e4f1;
+  --background: var(--off-white);
+  --foreground: var(--indigo-ink);
+  --surface: var(--lavender-mist);
+  --surface-sunken: var(--pale-lavender);
   --card: #ffffff;
-  --card-foreground: #171221;
+  --card-foreground: var(--indigo-ink);
   --popover: #ffffff;
-  --popover-foreground: #171221;
+  --popover-foreground: var(--indigo-ink);
 
-  /* Brand */
-  --primary: #230050;
+  /* Primary: buttons, links, figures. */
+  --primary: var(--indigo-900);
   --primary-foreground: #ffffff;
-  --primary-hover: #35107a;
+  --primary-hover: var(--indigo-700);
 
-  /* Brand fields. --brand-deep is the network's own purple, used where a band
-     should recede; --brand is the luminous step used for the hero, chosen so
-     white holds 10.9:1 and the gold accent 5.4:1 on it. */
-  --brand: #45209a;
-  --brand-deep: #230050;
-  --brand-foreground: #f6f2ff;
-  --secondary: #efecf5;
-  --secondary-foreground: #230050;
-  --accent: #efecf5;
-  --accent-foreground: #230050;
+  /* Brand fields: --brand-deep for bands that recede (footer, panels),
+     --brand for the luminous step (tiles, bottom bar). */
+  --brand: var(--indigo-700);
+  --brand-deep: var(--indigo-900);
+  --brand-foreground: var(--off-white);
+  --secondary: var(--pale-lavender);
+  --secondary-foreground: var(--indigo-900);
+  --accent: var(--lavender-mist);
+  --accent-foreground: var(--indigo-900);
 
-  /* Gold is a fill colour with ink on top, or text at its darker step. */
-  --gold: #f2a900;
-  --gold-hover: #ffc233;
-  --gold-ink: #231905;
-  --gold-text: #8a5300;
+  /* Highlight: the logo's crimson. A fill with white on it for actions and
+     rules, a darker step for accent text on light surfaces, and blush for
+     accent text and icons on the indigo fields. */
+  --highlight: var(--crimson-500);
+  --highlight-hover: var(--crimson-700);
+  --highlight-ink: #ffffff;
+  --highlight-text: var(--crimson-700);
+  --highlight-on-brand: var(--crimson-100);
+
+  /* Decoration only: shapes, glows, connectors. Never text. */
+  --decor-blue: var(--soft-blue);
+  --decor-lavender: var(--lavender);
+  --decor-rose: var(--crimson-300);
+  /* The halftone sunburst: a soft blush texture, rose at the centre fading to
+     blush, lavender between the rings, all held back by --halftone-opacity so
+     it reads as texture rather than ornament. Decoration only. */
+  --halftone-core: var(--crimson-300);
+  --halftone-mid: var(--crimson-100);
+  --halftone-outer: var(--crimson-100);
+  --halftone-ghost: var(--lavender-mist);
+  --halftone-opacity: 0.25;
 
   /* Text */
-  --muted: #f1edf7;
-  --muted-foreground: #595271;
+  --muted: var(--lavender-mist);
+  --muted-foreground: #505078;
+  /* Indigo labels on light surfaces (role lines on cards): 7.3:1 on the page. */
+  --brand-text: var(--indigo-700);
 
   /* Lines. --border is a hairline; --border-strong is for anything whose
      boundary carries meaning (form controls), which WCAG holds to 3:1. */
-  --border: #ddd6e9;
-  --border-strong: #6f6882;
-  --input: #6f6882;
-  --ring: #230050;
-  --focus: #230050;
+  --border: var(--pale-lavender);
+  --border-strong: var(--indigo-500);
+  --input: var(--indigo-500);
+  --ring: var(--indigo-900);
+  --focus: var(--indigo-900);
 
-  /* Status. Never colour alone — each ships with an icon and a word. */
+  /* Status. Never colour alone: each ships with an icon and a word. */
   --success: #1b7a4b;
   --warning: #8a5300;
-  --danger: #b3261e;
-  --destructive: #b3261e;
+  --danger: var(--crimson-700);
+  --destructive: var(--crimson-700);
   --destructive-foreground: #ffffff;
   --info: #1c5cab;
 
   /* Chart series. Validated for colour-vision deficiency against this
-     surface: worst adjacent pair ΔE 9.2 deutan, 24.0 normal vision. */
+     surface: worst adjacent pair dE 9.2 deutan, 24.0 normal vision. Brand
+     colour deliberately never doubles as data colour. */
   --series-1: #2a78d6;
   --series-2: #eb6834;
   --series-3: #1baf7a;
-  --series-grid: #e6e2ee;
+  --series-grid: var(--pale-lavender);
   --chart-1: #2a78d6;
   --chart-2: #eb6834;
   --chart-3: #1baf7a;
@@ -105,61 +146,81 @@
   --duration-fast: 120ms;
   --duration-base: 200ms;
   --duration-slow: 320ms;
+  /* One decorative revolution of the inclusion ring, where scroll-driven
+     animation is not available. Under five seconds, so it needs no pause. */
+  --duration-revolve: 4s;
 
-  /* Elevation: two levels, no more. */
-  --shadow-1: 0 1px 2px rgb(23 18 33 / 0.06), 0 1px 3px rgb(23 18 33 / 0.08);
-  --shadow-2: 0 4px 12px rgb(23 18 33 / 0.08), 0 2px 4px rgb(23 18 33 / 0.06);
+  /* Elevation: two everyday levels, tinted indigo rather than grey, plus two
+     long soft drops for portrait cards: --shadow-float for the set and
+     --shadow-lift for the one card that leads it. */
+  --shadow-1: 0 1px 2px rgb(26 26 58 / 0.06), 0 1px 3px rgb(26 26 58 / 0.08);
+  --shadow-2: 0 6px 16px rgb(52 52 119 / 0.1), 0 2px 4px rgb(26 26 58 / 0.06);
+  --shadow-float: 0 1px 2px rgb(52 52 119 / 0.05), 0 28px 56px -32px rgb(52 52 119 / 0.28);
+  --shadow-lift: 0 1px 2px rgb(52 52 119 / 0.12), 0 32px 64px -28px rgb(52 52 119 / 0.55);
 }
 
 .dark {
-  --background: #120f1a;
-  --foreground: #f2eff7;
-  --surface: #1b1626;
-  --surface-sunken: #171222;
-  --card: #1b1626;
-  --card-foreground: #f2eff7;
-  --popover: #1b1626;
-  --popover-foreground: #f2eff7;
+  --background: #14142b;
+  --foreground: var(--off-white);
+  --surface: #1c1c3b;
+  --surface-sunken: #18183a;
+  --card: #20203f;
+  --card-foreground: var(--off-white);
+  --popover: #20203f;
+  --popover-foreground: var(--off-white);
 
-  --primary: #c9b4ff;
-  --primary-foreground: #1a1226;
-  --primary-hover: #dccaff;
+  --primary: var(--indigo-100);
+  --primary-foreground: #14142b;
+  --primary-hover: #dadaf5;
 
-  --brand: #3a1a84;
-  --brand-deep: #1d0646;
-  --brand-foreground: #f6f2ff;
-  --secondary: #272035;
-  --secondary-foreground: #f2eff7;
-  --accent: #272035;
-  --accent-foreground: #f2eff7;
+  --brand: #2c2c63;
+  --brand-deep: #23234f;
+  --brand-foreground: var(--off-white);
+  --secondary: #2c2c63;
+  --secondary-foreground: var(--off-white);
+  --accent: #2c2c63;
+  --accent-foreground: var(--off-white);
 
-  --gold: #f2a900;
-  --gold-hover: #ffc233;
-  --gold-ink: #231905;
-  --gold-text: #f2a900;
+  --highlight: var(--crimson-300);
+  --highlight-hover: var(--crimson-100);
+  --highlight-ink: #14142b;
+  --highlight-text: var(--crimson-300);
+  --highlight-on-brand: var(--crimson-100);
 
-  --muted: #1b1626;
-  --muted-foreground: #bdb5ce;
+  --decor-blue: var(--soft-blue);
+  --decor-lavender: var(--lavender);
+  --decor-rose: var(--crimson-300);
+  /* On the dark page the burst steps down into the darker crimsons, so it
+     fades into the background the same way it fades into off-white. */
+  --halftone-core: var(--crimson-700);
+  --halftone-mid: var(--crimson-900);
+  --halftone-outer: var(--crimson-900);
+  --halftone-ghost: #23234f;
+  --halftone-opacity: 0.25;
 
-  --border: #352c4a;
-  --border-strong: #8a82a0;
-  --input: #8a82a0;
-  --ring: #c9b4ff;
-  --focus: #f2a900;
+  --muted: #1c1c3b;
+  --muted-foreground: #b9b9dc;
+  --brand-text: var(--indigo-100);
+
+  --border: #34345e;
+  --border-strong: var(--indigo-300);
+  --input: var(--indigo-300);
+  --ring: var(--indigo-100);
+  --focus: var(--crimson-300);
 
   --success: #53c08a;
   --warning: #f2a900;
-  --danger: #ff8a80;
-  --destructive: #ff8a80;
-  --destructive-foreground: #1a1226;
+  --danger: var(--crimson-300);
+  --destructive: var(--crimson-300);
+  --destructive-foreground: #14142b;
   --info: #7cb2f0;
 
   /* Re-stepped for the dark surface, not flipped. Validated: worst adjacent
-     pair ΔE 9.4 deutan, 20.9 normal vision, all three ≥ 3:1 on the surface. */
+     pair dE 9.4 deutan, 20.9 normal vision, all three >= 3:1 on the surface. */
   --series-1: #3987e5;
   --series-2: #d95926;
   --series-3: #199e70;
-  --series-grid: #2d2640;
+  --series-grid: #34345e;
   --chart-1: #3987e5;
   --chart-2: #d95926;
   --chart-3: #199e70;
@@ -167,7 +228,9 @@
   --chart-5: #c98500;
 
   --shadow-1: 0 1px 2px rgb(0 0 0 / 0.5), 0 1px 3px rgb(0 0 0 / 0.4);
-  --shadow-2: 0 4px 12px rgb(0 0 0 / 0.5), 0 2px 4px rgb(0 0 0 / 0.4);
+  --shadow-2: 0 6px 16px rgb(0 0 0 / 0.5), 0 2px 4px rgb(0 0 0 / 0.4);
+  --shadow-float: 0 1px 2px rgb(0 0 0 / 0.4), 0 28px 56px -32px rgb(0 0 0 / 0.6);
+  --shadow-lift: 0 1px 2px rgb(0 0 0 / 0.5), 0 32px 64px -28px rgb(0 0 0 / 0.75);
 }
 
 @theme inline {
@@ -189,10 +252,11 @@
   --color-secondary-foreground: var(--secondary-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
-  --color-gold: var(--gold);
-  --color-gold-hover: var(--gold-hover);
-  --color-gold-ink: var(--gold-ink);
-  --color-gold-text: var(--gold-text);
+  --color-highlight: var(--highlight);
+  --color-highlight-hover: var(--highlight-hover);
+  --color-highlight-ink: var(--highlight-ink);
+  --color-highlight-text: var(--highlight-text);
+  --color-highlight-on-brand: var(--highlight-on-brand);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
@@ -335,40 +399,108 @@ html[data-motion="reduced"] *::after {
 html[data-contrast="high"] {
   --background: #ffffff;
   --foreground: #000000;
-  --surface: #f2eff7;
-  --surface-sunken: #e7e1f0;
+  --surface: var(--off-white);
+  --surface-sunken: var(--lavender-mist);
   --card: #ffffff;
-  --muted-foreground: #3a3450;
-  --border: #4a4458;
-  --border-strong: #2b2639;
-  --input: #2b2639;
-  --gold-text: #6e4200;
-  --primary: #1a003c;
-  --brand: #2e1270;
+  --muted-foreground: #2e2e50;
+  --border: var(--indigo-700);
+  --border-strong: var(--indigo-900);
+  --input: var(--indigo-900);
+  --highlight: var(--crimson-700);
+  --highlight-hover: var(--crimson-900);
+  --highlight-text: var(--crimson-900);
+  --primary: #23234f;
+  --brand: #23234f;
+  --brand-deep: #1a1a3a;
   --brand-foreground: #ffffff;
 }
 
 html[data-contrast="high"].dark {
   --background: #000000;
   --foreground: #ffffff;
-  --surface: #14101f;
-  --surface-sunken: #0c0914;
-  --card: #0d0a16;
-  --muted-foreground: #ded8ef;
-  --border: #8e86a6;
-  --border-strong: #c4bdd6;
-  --input: #c4bdd6;
-  --primary: #dccaff;
-  --brand: #2b1266;
+  --surface: #0f0f22;
+  --surface-sunken: #0a0a18;
+  --card: #0f0f22;
+  --muted-foreground: #e2e2f5;
+  --border: var(--indigo-300);
+  --border-strong: var(--indigo-100);
+  --input: var(--indigo-100);
+  --highlight: var(--crimson-100);
+  --highlight-text: var(--crimson-100);
+  --primary: #e4e4f8;
+  --brand: #1c1c3b;
   --brand-foreground: #ffffff;
 }
 
+/* ---------------------------------------------------------------------------
+   Inclusion ring motion. The figures revolve round the accessibility symbol as
+   the ring scrolls through the viewport, so they move only while the visitor
+   scrolls: nothing auto-plays, so WCAG 2.2.2 needs no pause control. Browsers
+   without scroll-driven animation get one short turn on load instead. Motion
+   ends at rest, and none of it runs under reduced motion (OS setting or the
+   site's own preference).
+--------------------------------------------------------------------------- */
+@keyframes ring-revolve {
+  from {
+    transform: rotate(-180deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="reduced"]) .inclusion-ring__figures {
+    transform-origin: 50% 50%;
+    animation: ring-revolve var(--duration-revolve) var(--ease) 1 both;
+  }
+
+  @supports (animation-timeline: view()) {
+    html:not([data-motion="reduced"]) .inclusion-ring__figures {
+      animation: ring-revolve linear both;
+      /* The default range (normal) already runs from entering view to leaving
+         it; it is left implicit because minifiers mangle the shorthand. */
+      animation-timeline: view();
+    }
+  }
+}
+
 @layer utilities {
-  /* A faint dot grid for light bands. Decoration only. */
-  .bg-dots {
-    background-color: var(--background);
-    background-image: radial-gradient(var(--border) 1px, transparent 1px);
-    background-size: 18px 18px;
+  /* Halftone sunburst layers (see HalftoneBurst). Each layer is one colour
+     band: the shape is an SVG mask, the colour a token. */
+  .halftone {
+    opacity: var(--halftone-opacity);
+  }
+  .halftone__layer {
+    position: absolute;
+    inset: 0;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: top center;
+    mask-position: top center;
+    /* Wide enough that the rings reach past the feature cards on large screens. */
+    -webkit-mask-size: 90rem auto;
+    mask-size: 90rem auto;
+  }
+  .halftone__layer--ghost {
+    background-color: var(--halftone-ghost);
+    -webkit-mask-image: url("/patterns/halftone-ghost.svg");
+    mask-image: url("/patterns/halftone-ghost.svg");
+  }
+  .halftone__layer--outer {
+    background-color: var(--halftone-outer);
+    -webkit-mask-image: url("/patterns/halftone-outer.svg");
+    mask-image: url("/patterns/halftone-outer.svg");
+  }
+  .halftone__layer--mid {
+    background-color: var(--halftone-mid);
+    -webkit-mask-image: url("/patterns/halftone-mid.svg");
+    mask-image: url("/patterns/halftone-mid.svg");
+  }
+  .halftone__layer--core {
+    background-color: var(--halftone-core);
+    -webkit-mask-image: url("/patterns/halftone-core.svg");
+    mask-image: url("/patterns/halftone-core.svg");
   }
 
   /* Outlined display type over photographs. Decoration only; always

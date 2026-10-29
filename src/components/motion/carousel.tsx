@@ -25,7 +25,9 @@ export function useCarousel() {
   const [element, setTrack] = useState<HTMLUListElement | null>(null);
   const id = useId();
   const reduced = useReducedMotion();
-  const [state, setState] = useState({ page: 0, pages: 1 });
+  // `measured` stays false until the track has been measured in the browser, so
+  // the server render and the first client render agree (no hydration mismatch).
+  const [state, setState] = useState({ page: 0, pages: 1, measured: false });
 
   const measure = useCallback(() => {
     if (!element) return null;
@@ -43,7 +45,11 @@ export function useCarousel() {
     if (!m) return;
     const atEnd = m.element.scrollLeft + m.element.clientWidth >= m.element.scrollWidth - 4;
     const page = atEnd ? m.pages - 1 : Math.min(m.pages - 1, Math.round(m.element.scrollLeft / m.step / m.perView));
-    setState((previous) => (previous.page === page && previous.pages === m.pages ? previous : { page, pages: m.pages }));
+    setState((previous) =>
+      previous.measured && previous.page === page && previous.pages === m.pages
+        ? previous
+        : { page, pages: m.pages, measured: true },
+    );
   }, [measure]);
 
   useEffect(() => {
@@ -74,6 +80,7 @@ export function useCarousel() {
     setTrack,
     trackId: `carousel-${id}`,
     page: state.page,
+    measured: state.measured,
     pages: state.pages,
     go,
     prev: () => go(state.page - 1),
@@ -138,10 +145,10 @@ export function CarouselDots({
             <span
               aria-hidden="true"
               className={`grid place-items-center rounded-full transition-all duration-[var(--duration-base)] ${
-                current ? "size-6 border border-[var(--gold)]" : "size-6"
+                current ? "size-6 border border-[var(--highlight)]" : "size-6"
               }`}
             >
-              <span className={`block rounded-full ${current ? "size-2.5 bg-[var(--gold)]" : `size-2 ${idle}`}`} />
+              <span className={`block rounded-full ${current ? "size-2.5 bg-[var(--highlight)]" : `size-2 ${idle}`}`} />
             </span>
           </button>
         );
@@ -164,8 +171,8 @@ export function CarouselArrows({
 }) {
   const colours =
     tone === "brand"
-      ? "border-[var(--brand-foreground)]/70 text-[var(--brand-foreground)] hover:border-[var(--gold)] hover:bg-[var(--gold)] hover:text-[var(--gold-ink)]"
-      : "border-[var(--border-strong)] text-[var(--foreground)] hover:border-[var(--gold)] hover:bg-[var(--gold)] hover:text-[var(--gold-ink)]";
+      ? "border-[var(--brand-foreground)]/70 text-[var(--brand-foreground)] hover:border-[var(--highlight)] hover:bg-[var(--highlight)] hover:text-[var(--highlight-ink)]"
+      : "border-[var(--border-strong)] text-[var(--foreground)] hover:border-[var(--highlight)] hover:bg-[var(--highlight)] hover:text-[var(--highlight-ink)]";
   const button = `grid size-14 place-items-center rounded-full border-2 transition-colors duration-[var(--duration-fast)] disabled:opacity-40 ${colours}`;
   return (
     <div className={`carousel__arrows flex items-center gap-3 ${className}`}>
@@ -173,7 +180,7 @@ export function CarouselArrows({
         type="button"
         aria-controls={carousel.trackId}
         aria-label={`Previous ${label}`}
-        disabled={carousel.page === 0}
+        disabled={carousel.measured && carousel.page === 0}
         onClick={carousel.prev}
         className={button}
       >
@@ -183,7 +190,7 @@ export function CarouselArrows({
         type="button"
         aria-controls={carousel.trackId}
         aria-label={`Next ${label}`}
-        disabled={carousel.page >= carousel.pages - 1}
+        disabled={carousel.measured && carousel.page >= carousel.pages - 1}
         onClick={carousel.next}
         className={button}
       >

@@ -48,7 +48,7 @@ export function Figures() {
               <dt className="font-semibold text-[var(--muted-foreground)]">{t.indicators[INDICATOR_KEYS[index]]}</dt>
               <dd
                 className={`font-display text-5xl font-bold tabular-nums leading-[1.2] ${
-                  index % 2 === 0 ? "text-[var(--primary)]" : "text-[var(--gold-text)]"
+                  index % 2 === 0 ? "text-[var(--primary)]" : "text-[var(--highlight-text)]"
                 }`}
               >
                 <CountUp value={indicator.value} />
@@ -80,7 +80,7 @@ export function Events() {
       <Container>
         <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionTitle id="events-heading" eyebrow={t.sections.eventsEyebrow} title={t.sections.eventsTitle} />
-          <Button asChild variant="gold" size="pill">
+          <Button asChild variant="highlight" size="pill">
             <Link href="/events">
               {t.sections.eventsAll}
               <ArrowUpRight aria-hidden="true" className="size-4" />
@@ -109,11 +109,11 @@ export function Events() {
                   </h3>
                   <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-[var(--muted-foreground)]">
                     <span className="inline-flex items-center gap-1.5">
-                      <CalendarDays aria-hidden="true" className="size-4 text-[var(--gold-text)]" />
+                      <CalendarDays aria-hidden="true" className="size-4 text-[var(--highlight-text)]" />
                       <time dateTime={event.date}>{formatDate(event.date)}</time>
                     </span>
                     <span className="inline-flex items-center gap-1.5">
-                      <MapPin aria-hidden="true" className="size-4 text-[var(--gold-text)]" />
+                      <MapPin aria-hidden="true" className="size-4 text-[var(--highlight-text)]" />
                       {event.venue} · {event.format}
                     </span>
                   </p>
@@ -185,11 +185,11 @@ export function News() {
                     </time>
                     <p className="flex flex-wrap gap-x-4 gap-y-1 text-[var(--muted-foreground)]">
                       <span className="inline-flex items-center gap-1.5">
-                        <UserRound aria-hidden="true" className="size-4 text-[var(--gold-text)]" />
+                        <UserRound aria-hidden="true" className="size-4 text-[var(--highlight-text)]" />
                         {home.by}
                       </span>
                       <span className="inline-flex items-center gap-1.5">
-                        <Tag aria-hidden="true" className="size-4 text-[var(--gold-text)]" />
+                        <Tag aria-hidden="true" className="size-4 text-[var(--highlight-text)]" />
                         {item.category}
                       </span>
                     </p>
@@ -227,7 +227,7 @@ export function MembersRail() {
         <div className="flex items-center gap-4">
           <span aria-hidden="true" className="h-px flex-1 bg-[var(--border)]" />
           <h2 id="members-rail-heading" className="font-title text-base font-bold">
-            <span className="text-[var(--gold-text)]">{HEADLINE_INDICATORS[0].value}</span> {t.sections.membersRail}
+            <span className="text-[var(--highlight-text)]">{HEADLINE_INDICATORS[0].value}</span> {t.sections.membersRail}
           </h2>
           <span aria-hidden="true" className="h-px flex-1 bg-[var(--border)]" />
         </div>

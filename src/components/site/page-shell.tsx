@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { PHOTOS, type Photo } from "@/data/media";
+import { InclusionRing } from "./inclusion-ring";
 import { Tagline } from "./section-title";
 
 /** The one place page width, rhythm and heading hierarchy are decided. */
@@ -76,7 +77,7 @@ export function SectionHeading({
 /**
  * Inner page banner: a photograph under the brand scrim, the page title
  * centred, and a breadcrumb back to the homepage. The scrim holds white text at
- * 10:1 or better over any part of the photograph.
+ * 7:1 or better over any part of the photograph.
  */
 export function PageHeader({
   title,
@@ -97,26 +98,17 @@ export function PageHeader({
       <svg
         aria-hidden="true"
         viewBox="0 0 240 200"
-        className="page-header__shape absolute -bottom-6 -left-10 -z-10 hidden w-48 rotate-180 text-[var(--gold)] lg:block"
+        className="page-header__shape absolute -bottom-6 -left-10 -z-10 hidden w-48 rotate-180 text-[var(--highlight)] lg:block"
       >
         <path d="M0 0H170C214 0 236 34 222 72C206 116 150 132 110 164C80 188 44 196 0 190Z" className="fill-current" />
       </svg>
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 200 200"
-        className="page-header__shape absolute right-[5%] top-8 -z-10 hidden w-36 rotate-12 text-[var(--gold)] lg:block"
-      >
-        <path
-          d="M100 176C40 132 14 98 18 64C22 34 50 18 76 26C90 30 98 42 100 54C104 40 116 28 132 24C162 18 186 40 182 74C178 108 150 140 100 176Z"
-          className="fill-none stroke-current"
-          strokeWidth="12"
-          strokeLinecap="round"
-          strokeDasharray="420 30 60 18"
-        />
-      </svg>
+      <InclusionRing
+        tone="brand"
+        className="page-header__shape page-header__shape--ring absolute right-[5%] top-8 -z-10 hidden w-40 opacity-80 lg:block"
+      />
 
       <Container className="page-header__inner py-20 text-center lg:pb-[10.75rem] lg:pt-[10.6rem]">
-        <Tagline text={eyebrow} centered colour="text-[var(--gold)]" />
+        <Tagline text={eyebrow} centered colour="text-[var(--highlight-on-brand)]" />
         <h1 className="mx-auto mt-4 max-w-[22ch] text-[1.75rem] font-extrabold leading-[1.1] tracking-tight min-[400px]:text-4xl sm:text-[4rem]">
           {title}
         </h1>
@@ -124,12 +116,12 @@ export function PageHeader({
         <nav aria-label="Breadcrumb" className="page-header__breadcrumb mt-6">
           <ol className="flex items-center justify-center gap-2 text-lg font-semibold">
             <li>
-              <Link href="/" className="underline-offset-4 hover:text-[var(--gold)] hover:underline">
+              <Link href="/" className="underline-offset-4 hover:text-[var(--highlight-on-brand)] hover:underline">
                 Home
               </Link>
             </li>
             <li aria-hidden="true">/</li>
-            <li aria-current="page" className="text-[var(--gold)]">
+            <li aria-current="page" className="text-[var(--highlight-on-brand)]">
               {eyebrow}
             </li>
           </ol>
@@ -149,10 +141,10 @@ export function ContentCard({ children, className = "" }: { children: ReactNode;
 }
 
 /** Icon tile used by cards across the site. Decorative. */
-export function IconTile({ children, tone = "surface" }: { children: ReactNode; tone?: "surface" | "gold" }) {
+export function IconTile({ children, tone = "surface" }: { children: ReactNode; tone?: "surface" | "highlight" }) {
   const colours =
-    tone === "gold"
-      ? "bg-[var(--gold)] text-[var(--gold-ink)]"
+    tone === "highlight"
+      ? "bg-[var(--highlight)] text-[var(--highlight-ink)]"
       : "bg-[var(--surface)] text-[var(--primary)]";
   return (
     <span aria-hidden="true" className={`icon-tile grid size-20 shrink-0 place-items-center rounded-[var(--radius-xl)] ${colours}`}>
@@ -174,7 +166,7 @@ export function CardTitle({
   return (
     <Tag id={id} className="card-title text-2xl font-bold leading-snug">
       {children}
-      <span aria-hidden="true" className="mt-1.5 block h-[3px] w-16 bg-[var(--gold)]" />
+      <span aria-hidden="true" className="mt-1.5 block h-[3px] w-16 bg-[var(--highlight)]" />
     </Tag>
   );
 }
@@ -206,7 +198,7 @@ export function CtaPanel({
           />
           <div className="flex flex-wrap items-center justify-between gap-8">
             <div className="max-w-[40rem]">
-              <Tagline text={eyebrow} colour="text-[var(--gold)]" />
+              <Tagline text={eyebrow} colour="text-[var(--highlight-on-brand)]" />
               <h2 id={id} className="mt-4 text-3xl font-extrabold leading-tight tracking-tight sm:text-[2.6rem]">
                 {title}
               </h2>

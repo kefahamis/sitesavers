@@ -66,7 +66,7 @@ export default function MembershipPage() {
           {BENEFITS.map((benefit) => (
             <li key={benefit.title}>
               <ContentCard className="membership-benefits__card h-full">
-                <IconTile tone="gold">
+                <IconTile tone="highlight">
                   <benefit.icon className="size-9" strokeWidth={1.5} />
                 </IconTile>
                 <div className="mt-6">
@@ -93,7 +93,7 @@ export default function MembershipPage() {
                 {/* The list is ordered, so the number is a visual echo of it. */}
                 <span
                   aria-hidden="true"
-                  className="mx-auto grid h-14 w-14 place-items-center rounded-b-[var(--radius)] border-t-[3px] border-[var(--gold)] bg-[var(--surface)] font-display text-2xl font-bold tabular-nums"
+                  className="mx-auto grid h-14 w-14 place-items-center rounded-b-[var(--radius)] border-t-[3px] border-[var(--highlight)] bg-[var(--surface)] font-display text-2xl font-bold tabular-nums"
                 >
                   {String(index + 1).padStart(2, "0")}
                 </span>
@@ -152,7 +152,7 @@ export default function MembershipPage() {
             title="Membership application"
             lead="Required fields are marked. Nothing here asks for an identity number, and no decision is made by this form."
           >
-            <span className="inline-flex items-center gap-2 rounded-full bg-[var(--gold)] px-4 py-2 text-sm font-bold text-[var(--gold-ink)]">
+            <span className="inline-flex items-center gap-2 rounded-full bg-[var(--highlight)] px-4 py-2 text-sm font-bold text-[var(--highlight-ink)]">
               <Clock aria-hidden="true" className="size-4" />
               Takes about five minutes
             </span>

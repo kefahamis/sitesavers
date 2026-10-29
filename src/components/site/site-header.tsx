@@ -53,7 +53,7 @@ export function SiteHeader() {
                   <span
                     aria-hidden="true"
                     className={`absolute inset-x-2.5 -bottom-[18px] h-[3px] rounded-full ${
-                      isCurrent(item.href) ? "bg-[var(--gold)]" : "bg-transparent"
+                      isCurrent(item.href) ? "bg-[var(--highlight)]" : "bg-transparent"
                     }`}
                   />
                 </Link>
@@ -63,7 +63,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="site-header__actions ml-auto flex items-center gap-2 lg:ml-0">
-          <Button asChild variant="gold" size="pill" className="hidden sm:inline-flex">
+          <Button asChild variant="highlight" size="pill" className="hidden sm:inline-flex">
             <Link href="/membership#apply">
               {t.join}
               <ArrowRight aria-hidden="true" className="size-4" />

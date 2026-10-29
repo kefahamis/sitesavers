@@ -118,7 +118,7 @@ export function ResourceLibrary() {
         onSubmit={(event) => event.preventDefault()}
       >
         <h2 className="font-title text-xl font-bold">Find a resource</h2>
-        <span aria-hidden="true" className="mt-2 block h-[3px] w-12 bg-[var(--gold)]" />
+        <span aria-hidden="true" className="mt-2 block h-[3px] w-12 bg-[var(--highlight)]" />
 
         <div className="mt-5">
           <Label htmlFor="resource-search" className="text-sm font-medium">
@@ -184,7 +184,7 @@ export function ResourceLibrary() {
                 >
                   <div className="resource-card__tile flex h-36 items-end justify-between rounded-[var(--radius-lg)] bg-[var(--brand)] p-5 text-[var(--brand-foreground)]">
                     <span className="flex flex-wrap gap-2">
-                      <span className="rounded-full bg-[var(--gold)] px-3 py-1 text-xs font-bold uppercase tracking-wide text-[var(--gold-ink)]">
+                      <span className="rounded-full bg-[var(--highlight)] px-3 py-1 text-xs font-bold uppercase tracking-wide text-[var(--highlight-ink)]">
                         {resource.type}
                       </span>
                       {resource.featured ? (

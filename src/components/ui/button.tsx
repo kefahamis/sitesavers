@@ -31,7 +31,7 @@ const buttonVariants = cva(
         default:
           "bg-[var(--primary)] text-[var(--primary-foreground)] shadow-[var(--shadow-1)] hover:bg-[var(--primary-hover)]",
         /** The primary action where it sits on a brand-coloured field. */
-        gold: "bg-[var(--gold)] text-[var(--gold-ink)] shadow-[var(--shadow-1)] hover:bg-[var(--gold-hover)]",
+        highlight: "bg-[var(--highlight)] text-[var(--highlight-ink)] shadow-[var(--shadow-1)] hover:bg-[var(--highlight-hover)]",
         /** Secondary on a light surface. */
         outline:
           "border-2 border-[var(--border-strong)] bg-transparent text-[var(--foreground)] hover:bg-[var(--surface)]",

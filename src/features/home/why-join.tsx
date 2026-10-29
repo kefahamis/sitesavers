@@ -43,11 +43,11 @@ export function WhyJoin() {
                 <TabsPrimitive.Trigger
                   key={item.tab}
                   value={String(index)}
-                  className="home-why__tab group relative flex items-center gap-4 rounded-[var(--radius-2xl)] bg-[var(--card)] p-4 text-left sm:p-[1.5625rem] font-display text-xl font-bold shadow-[var(--shadow-2)] transition-colors duration-[var(--duration-fast)] hover:bg-[var(--surface)] data-[state=active]:bg-[var(--gold)] data-[state=active]:text-[var(--gold-ink)] sm:text-2xl"
+                  className="home-why__tab group relative flex items-center gap-4 rounded-[var(--radius-2xl)] bg-[var(--card)] p-4 text-left sm:p-[1.5625rem] font-display text-xl font-bold shadow-[var(--shadow-2)] transition-colors duration-[var(--duration-fast)] hover:bg-[var(--surface)] data-[state=active]:bg-[var(--highlight)] data-[state=active]:text-[var(--highlight-ink)] sm:text-2xl"
                 >
                   <Icon
                     aria-hidden="true"
-                    className="size-10 shrink-0 text-[var(--primary)] group-data-[state=active]:text-[var(--gold-ink)]"
+                    className="size-10 shrink-0 text-[var(--primary)] group-data-[state=active]:text-[var(--highlight-ink)]"
                     strokeWidth={1.4}
                   />
                   {item.tab}
@@ -55,7 +55,7 @@ export function WhyJoin() {
                   <svg
                     aria-hidden="true"
                     viewBox="0 0 48 60"
-                    className="home-why__lead absolute -right-12 top-1/2 hidden h-[3.75rem] w-12 text-[var(--gold)] group-data-[state=active]:lg:block"
+                    className="home-why__lead absolute -right-12 top-1/2 hidden h-[3.75rem] w-12 text-[var(--highlight)] group-data-[state=active]:lg:block"
                   >
                     <path d="M0 4C22 4 22 54 44 54" className="fill-none stroke-current" strokeWidth="2" />
                     <circle cx="42" cy="54" r="5" className="fill-current" />
@@ -86,7 +86,7 @@ export function WhyJoin() {
                 <div>
                   <span
                     aria-hidden="true"
-                    className="grid size-20 place-items-center rounded-[var(--radius-xl)] bg-[var(--gold)] text-[var(--gold-ink)]"
+                    className="grid size-20 place-items-center rounded-[var(--radius-xl)] bg-[var(--highlight)] text-[var(--highlight-ink)]"
                   >
                     <Icon className="size-11" strokeWidth={1.4} />
                   </span>
@@ -95,13 +95,13 @@ export function WhyJoin() {
                   <ul className="mt-5 space-y-2.5">
                     {item.points.map((point) => (
                       <li key={point} className="flex items-start gap-3">
-                        <CircleCheck aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-[var(--gold)]" />
+                        <CircleCheck aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-[var(--highlight-on-brand)]" />
                         {point}
                       </li>
                     ))}
                   </ul>
                   <div className="mt-8">
-                    <Button asChild size="pill-sm" variant="gold">
+                    <Button asChild size="pill-sm" variant="highlight">
                       <Link href={panel.href}>
                         {item.cta}
                         <ArrowUpRight aria-hidden="true" className="size-4" />

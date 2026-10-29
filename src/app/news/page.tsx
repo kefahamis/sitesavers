@@ -52,11 +52,11 @@ export default function NewsPage() {
                     </time>
                     <p className="flex flex-wrap gap-x-4 gap-y-1 text-[var(--muted-foreground)]">
                       <span className="inline-flex items-center gap-1.5">
-                        <Tag aria-hidden="true" className="size-4 text-[var(--gold-text)]" />
+                        <Tag aria-hidden="true" className="size-4 text-[var(--highlight-text)]" />
                         {item.category}
                       </span>
                       <span className="inline-flex items-center gap-1.5">
-                        <Clock aria-hidden="true" className="size-4 text-[var(--gold-text)]" />
+                        <Clock aria-hidden="true" className="size-4 text-[var(--highlight-text)]" />
                         {item.readingMinutes} minute read
                       </span>
                     </p>

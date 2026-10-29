@@ -54,7 +54,10 @@ export function LogoMarquee({ logos }: { logos: MemberLogo[] }) {
   return (
     <div
       ref={scope}
-      className="relative overflow-x-auto overflow-y-hidden [scrollbar-width:thin]"
+      // No visible scrollbar either way. While the rail moves it is simply
+      // clipped; under reduced motion it stays scrollable (swipe, trackpad,
+      // keyboard) so every logo can still be reached, with the bar hidden.
+      className={`relative ${reduced ? "no-scrollbar overflow-x-auto overflow-y-hidden" : "overflow-hidden"}`}
       onMouseEnter={pause}
       onMouseLeave={play}
       onFocusCapture={pause}

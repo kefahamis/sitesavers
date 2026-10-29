@@ -76,7 +76,7 @@ export function TestimonialSlider({
     <div ref={scope} className="testimonial-slider mx-auto w-full max-w-3xl text-center">
       {/* Avatar arc. Decorative: the person is named in the tab and the quote. */}
       <div aria-hidden="true" className="testimonial-slider__arc relative h-32">
-        <div className="pointer-events-none absolute left-1/2 top-0 size-[30rem] -translate-x-1/2 before:absolute before:inset-0 before:-z-10 before:rounded-full before:bg-gradient-to-b before:from-[var(--brand)]/25 before:via-[var(--brand)]/5 before:via-25% before:to-transparent before:to-75%">
+        <div className="pointer-events-none absolute left-1/2 top-0 size-[30rem] -translate-x-1/2 before:absolute before:inset-0 before:-z-10 before:rounded-full before:bg-gradient-to-b before:from-[var(--decor-lavender)]/45 before:via-[var(--decor-lavender)]/10 before:via-25% before:to-transparent before:to-75%">
           <div className="h-32 [mask-image:linear-gradient(0deg,transparent,var(--foreground)_20%,var(--foreground))]">
             {testimonials.map((testimonial, index) =>
               String(index) === active ? (
@@ -119,7 +119,7 @@ export function TestimonialSlider({
               className="testimonial-slider__person group m-1.5 inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full bg-[var(--card)] px-4 py-2 text-sm font-medium text-[var(--primary)] shadow-[var(--shadow-1)] transition-colors duration-[var(--duration-fast)] hover:bg-[var(--surface-sunken)] data-[state=active]:bg-[var(--primary)] data-[state=active]:text-[var(--primary-foreground)]"
             >
               <span className="font-semibold">{testimonial.name}</span>
-              <span aria-hidden="true" className="text-[var(--gold-text)] group-data-[state=active]:text-[var(--gold)]">
+              <span aria-hidden="true" className="text-[var(--highlight-text)] group-data-[state=active]:text-[var(--highlight-on-brand)]">
                 –
               </span>
               <span>{testimonial.role}</span>

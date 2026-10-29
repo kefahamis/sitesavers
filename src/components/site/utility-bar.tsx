@@ -48,12 +48,12 @@ export function UtilityBar() {
         <ul className="site-utility__contact hidden shrink-0 items-center gap-5 text-xs lg:flex">
           <li>
             <a href={`mailto:${SITE.email}`} className="inline-flex min-h-8 items-center gap-1.5 hover:underline hover:underline-offset-4">
-              <Mail aria-hidden="true" className="size-3.5 text-[var(--gold)]" />
+              <Mail aria-hidden="true" className="size-3.5 text-[var(--highlight-on-brand)]" />
               {SITE.email}
             </a>
           </li>
           <li className="inline-flex items-center gap-1.5">
-            <MapPin aria-hidden="true" className="size-3.5 text-[var(--gold)]" />
+            <MapPin aria-hidden="true" className="size-3.5 text-[var(--highlight-on-brand)]" />
             {SITE.address}
           </li>
         </ul>

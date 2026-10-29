@@ -36,8 +36,11 @@ network's own brand and assets, with a working performance and learning dashboar
   effect that sets state, which also satisfies `react-hooks/set-state-in-effect`.
 - Hand-built SVG charts rather than a charting library, to get the table view, CSV export and
   texture encoding exactly as the proposal describes, with no new dependency.
-- Chart series use the validated default categorical palette; KBDN purple and gold stay on the
-  chrome, so brand colour never doubles as data colour.
+- Chart series use the validated default categorical palette; the logo's indigo and crimson
+  stay on the chrome, so brand colour never doubles as data colour.
+- Colour palette taken from the KBDN logo (2026-10-29). The old "gold" tokens are renamed
+  `--highlight*` (crimson); `--highlight-on-brand` (blush) is for text on indigo fields, and
+  `--decor-*` (soft blue, lavender, rose) are decoration only.
 - Animations use `gsap.from` only, so content is visible without JavaScript.
 - Member organisations in the written sample content are invented; the logos and photographs
   are the network's real assets. A demo must not imply a real employer endorsed it.

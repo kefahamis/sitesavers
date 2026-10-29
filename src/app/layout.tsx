@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Quicksand, Urbanist } from "next/font/google";
 
 import { AccessibilityPanel } from "@/components/site/accessibility-panel";
+import { BackToTop } from "@/components/site/back-to-top";
 import { LocaleProvider } from "@/components/site/locale-provider";
 import { SkipLink, UtilityBar } from "@/components/site/utility-bar";
 import { SiteFooter } from "@/components/site/site-footer";
@@ -64,6 +65,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </main>
 
           <SiteFooter />
+          <BackToTop />
           <AccessibilityPanel />
         </LocaleProvider>
       </body>

@@ -25,7 +25,7 @@ export function SectionTitle({
   children?: ReactNode;
 }) {
   const centered = align === "center";
-  const eyebrowColour = tone === "brand" ? "text-[var(--gold)]" : "text-[var(--gold-text)]";
+  const eyebrowColour = tone === "brand" ? "text-[var(--highlight-on-brand)]" : "text-[var(--highlight-text)]";
   const leadColour = tone === "brand" ? "text-[var(--brand-foreground)]/85" : "text-[var(--muted-foreground)]";
 
   return (
@@ -46,7 +46,7 @@ export function SectionTitle({
 export function Tagline({
   text,
   centered = false,
-  colour = "text-[var(--gold-text)]",
+  colour = "text-[var(--highlight-text)]",
 }: {
   text: string;
   centered?: boolean;

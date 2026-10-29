@@ -237,7 +237,7 @@ export function ApplicationForm() {
       </div>
 
       {/* Disabled only while the submission is in flight, never before. */}
-      <Button type="submit" variant="gold" size="pill" className="mt-8" disabled={submitting}>
+      <Button type="submit" variant="highlight" size="pill" className="mt-8" disabled={submitting}>
         {submitting ? "Sending application…" : "Send application"}
       </Button>
       <p className="mt-3 text-sm text-[var(--muted-foreground)]">

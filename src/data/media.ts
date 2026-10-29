@@ -155,9 +155,11 @@ export const KBDN_LOGO = { src: "/brand/kbdn-logo.png", width: 213, height: 70 }
 
 export interface Leader {
   name: string;
-  /** The person's role in the network. Employer affiliations are deliberately
+  /** The person's office in the network. Employer affiliations are deliberately
       left out: the demo must not put a real employer in written data. */
   role: string;
+  /** The area the office covers, shown as the card's pill. */
+  portfolio: string;
   photo: Photo;
 }
 
@@ -169,21 +171,45 @@ export const LEADERSHIP: Leader[] = [
   {
     name: "Florence Nyokabi",
     role: "Chairperson",
-    photo: { src: "/team/florence-nyokabi.jpg", alt: "Florence Nyokabi standing in a corridor in a black top, hands clasped.", width: 646, height: 1000 },
+    portfolio: "Board Chair",
+    photo: {
+      src: "/team/florence-nyokabi-portrait.jpg",
+      alt: "Florence Nyokabi smiling, in a black top, with long braided hair.",
+      width: 400,
+      height: 400,
+    },
   },
   {
     name: "Luke Muleka",
-    role: "1st Vice Chair, Membership",
-    photo: { src: "/team/luke-muleka.jpg", alt: "Head-and-shoulders portrait of Luke Muleka in glasses, a dark suit and a blue tie.", width: 304, height: 343 },
+    role: "1st Vice Chair",
+    portfolio: "Membership",
+    photo: {
+      src: "/team/luke-muleka-portrait.jpg",
+      alt: "Luke Muleka smiling, in glasses, a dark suit and a blue tie.",
+      width: 400,
+      height: 400,
+    },
   },
   {
     name: "Eric Ngondi",
-    role: "2nd Vice Chair, Governance",
-    photo: { src: "/team/eric-ngondi.jpg", alt: "Eric Ngondi speaking into a microphone in front of a Kenya Business and Disability Network backdrop.", width: 1250, height: 1000 },
+    role: "2nd Vice Chair",
+    portfolio: "Governance",
+    photo: {
+      src: "/team/eric-ngondi-portrait.jpg",
+      alt: "Eric Ngondi in sunglasses and a navy suit, speaking into a handheld microphone.",
+      width: 400,
+      height: 400,
+    },
   },
   {
     name: "Linda Okolo",
-    role: "Secretary, Membership",
-    photo: { src: "/team/linda-okolo.jpg", alt: "Linda Okolo smiling in a beaded headpiece and necklace.", width: 750, height: 1000 },
+    role: "Secretary",
+    portfolio: "Membership",
+    photo: {
+      src: "/team/linda-okolo-portrait.jpg",
+      alt: "Linda Okolo smiling, wearing a beaded headpiece and a beaded collar necklace.",
+      width: 400,
+      height: 400,
+    },
   },
 ];

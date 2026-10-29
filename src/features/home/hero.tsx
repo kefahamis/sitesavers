@@ -9,6 +9,7 @@ import { ArrowUpRight } from "lucide-react";
 
 import { CarouselDots, CarouselTrack, useCarousel } from "@/components/motion/carousel";
 import { useReducedMotion } from "@/components/motion/use-reduced-motion";
+import { InclusionRing } from "@/components/site/inclusion-ring";
 import { Container } from "@/components/site/page-shell";
 import { useLocale } from "@/components/site/locale-provider";
 import { Button } from "@/components/ui/button";
@@ -19,7 +20,7 @@ const SLIDE_PHOTOS: Photo[] = [PHOTOS.tableCheer, PHOTOS.stagePanel, PHOTOS.audi
 /**
  * Hero slider. Three slides on a snap-scrolling track; it never advances on its
  * own, so there is nothing to pause. The brand gradient keeps the text column
- * on at least 85% brand purple, which holds white at 10:1 and gold at 5:1 over
+ * on at least 85% brand indigo, which holds white at 7.2:1 and blush at 5.0:1 over
  * the brightest part of any photograph.
  */
 export function Hero() {
@@ -102,7 +103,7 @@ export function Hero() {
                 <div className="max-w-[46rem]">
                   <p
                     data-hero={first ? "eyebrow" : undefined}
-                    className="flex items-center gap-3 font-display text-xl font-bold text-[var(--gold)] sm:text-2xl"
+                    className="flex items-center gap-3 font-display text-xl font-bold text-[var(--highlight-on-brand)] sm:text-2xl"
                   >
                     <span aria-hidden="true" className="relative block h-0.5 w-16 shrink-0 bg-current">
                       <span className="absolute right-0 top-1/2 size-2 -translate-y-1/2 rotate-45 bg-current" />
@@ -122,7 +123,7 @@ export function Hero() {
                     {slide.lead}
                   </p>
                   <div data-hero={first ? "actions" : undefined} className="mt-8 flex flex-wrap items-center gap-4">
-                    <Button asChild size="pill" variant="gold">
+                    <Button asChild size="pill" variant="highlight">
                       <Link href={actions[index][0].href}>
                         {actions[index][0].label}
                         <ArrowUpRight aria-hidden="true" className="size-4" />
@@ -131,7 +132,7 @@ export function Hero() {
                     <Button
                       asChild
                       size="pill"
-                      className="bg-[var(--brand)] text-[var(--brand-foreground)] hover:bg-[var(--gold)] hover:text-[var(--gold-ink)]"
+                      className="bg-[var(--brand)] text-[var(--brand-foreground)] hover:bg-[var(--highlight)] hover:text-[var(--highlight-ink)]"
                     >
                       <Link href={actions[index][1].href}>{actions[index][1].label}</Link>
                     </Button>
@@ -161,13 +162,13 @@ export function Hero() {
       </div>
       <div
         aria-hidden="true"
-        className="home-hero__corner absolute bottom-0 right-0 z-10 hidden h-16 w-24 bg-[var(--gold)] [clip-path:polygon(100%_0,100%_100%,0_100%)] lg:block"
+        className="home-hero__corner absolute bottom-0 right-0 z-10 hidden h-16 w-24 bg-[var(--highlight)] [clip-path:polygon(100%_0,100%_100%,0_100%)] lg:block"
       />
     </section>
   );
 }
 
-/** The gold blob top left and the brushed heart on the right. Decoration only. */
+/** The crimson blob top left and the inclusion ring on the right. Decoration only. */
 function HeroShapes({ animate }: { animate: boolean }) {
   const shape = animate ? "shape" : undefined;
   return (
@@ -176,7 +177,7 @@ function HeroShapes({ animate }: { animate: boolean }) {
         aria-hidden="true"
         data-hero={shape}
         viewBox="0 0 240 200"
-        className="home-hero__shape home-hero__shape--blob absolute -left-10 -top-6 -z-10 hidden w-56 text-[var(--gold)] lg:block"
+        className="home-hero__shape home-hero__shape--blob absolute -left-10 -top-6 -z-10 hidden w-56 text-[var(--highlight)] lg:block"
       >
         <path d="M0 0H170C214 0 236 34 222 72C206 116 150 132 110 164C80 188 44 196 0 190Z" className="fill-current" />
         <path
@@ -185,21 +186,11 @@ function HeroShapes({ animate }: { animate: boolean }) {
           strokeWidth="3"
         />
       </svg>
-      <svg
-        aria-hidden="true"
+      <InclusionRing
+        tone="brand"
         data-hero={shape}
-        viewBox="0 0 200 200"
-        className="home-hero__shape home-hero__shape--heart absolute right-[2%] top-[22%] -z-10 hidden w-64 rotate-12 text-[var(--gold)] opacity-90 xl:block"
-      >
-        <path
-          d="M100 176C40 132 14 98 18 64C22 34 50 18 76 26C90 30 98 42 100 54C104 40 116 28 132 24C162 18 186 40 182 74C178 108 150 140 100 176Z"
-          className="fill-none stroke-current"
-          strokeWidth="14"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeDasharray="420 30 60 18"
-        />
-      </svg>
+        className="home-hero__shape home-hero__shape--ring absolute right-[3%] top-[18%] -z-10 hidden w-64 opacity-90 xl:block"
+      />
     </>
   );
 }

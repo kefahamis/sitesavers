@@ -76,7 +76,7 @@ export default function OurWorkPage() {
                   <IconTile>
                     <programme.icon className="size-9" strokeWidth={1.5} />
                   </IconTile>
-                  <span className="rounded-full bg-[var(--gold)] px-3.5 py-1 text-sm font-bold text-[var(--gold-ink)]">
+                  <span className="rounded-full bg-[var(--highlight)] px-3.5 py-1 text-sm font-bold text-[var(--highlight-ink)]">
                     <span className="sr-only">Status: </span>
                     {programme.status}
                   </span>
@@ -86,7 +86,7 @@ export default function OurWorkPage() {
                 </div>
                 <p className="mt-4 flex-1 text-[var(--muted-foreground)]">{programme.body}</p>
                 <p className="mt-6 flex items-start gap-3 rounded-[var(--radius-lg)] bg-[var(--surface)] p-4 font-semibold">
-                  <CircleCheck aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-[var(--gold-text)]" />
+                  <CircleCheck aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-[var(--highlight-text)]" />
                   {programme.outcome}
                 </p>
               </ContentCard>
@@ -102,7 +102,7 @@ export default function OurWorkPage() {
         title="Every result here is counted on the dashboard"
         body="Programme results feed the same indicators published on the dashboard, so nothing is claimed here that is not counted there."
         action={
-          <Button asChild size="pill" variant="gold">
+          <Button asChild size="pill" variant="highlight">
             <Link href="/impact">
               Open the impact and learning dashboard
               <ArrowUpRight aria-hidden="true" className="size-4" />

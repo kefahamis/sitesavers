@@ -51,18 +51,18 @@ export function SiteFooter() {
           <p className="mt-5 max-w-[36ch] text-sm text-[var(--brand-foreground)]/80">{SITE.tagline}</p>
           <address className="mt-5 space-y-1 text-sm not-italic">
             <p className="inline-flex items-center gap-2">
-              <MapPin aria-hidden="true" className="size-4 text-[var(--gold)]" />
+              <MapPin aria-hidden="true" className="size-4 text-[var(--highlight-on-brand)]" />
               {SITE.address}
             </p>
             <p>
               <a className={linkClass} href={`mailto:${SITE.email}`}>
-                <Mail aria-hidden="true" className="size-4 text-[var(--gold)]" />
+                <Mail aria-hidden="true" className="size-4 text-[var(--highlight-on-brand)]" />
                 {SITE.email}
               </a>
             </p>
             <p>
               <a className={linkClass} href={`tel:${SITE.phone.replace(/\s/g, "")}`}>
-                <Phone aria-hidden="true" className="size-4 text-[var(--gold)]" />
+                <Phone aria-hidden="true" className="size-4 text-[var(--highlight-on-brand)]" />
                 {SITE.phone}
               </a>
             </p>
@@ -73,7 +73,7 @@ export function SiteFooter() {
           {NAV.map((item) => (
             <li key={item.href}>
               <Link className={linkClass} href={item.href}>
-                <ChevronRight aria-hidden="true" className="size-3.5 text-[var(--gold)]" />
+                <ChevronRight aria-hidden="true" className="size-3.5 text-[var(--highlight-on-brand)]" />
                 {item.label}
               </Link>
             </li>
@@ -82,7 +82,7 @@ export function SiteFooter() {
 
         <div className="site-footer__column site-footer__news">
           <h2 className="font-title text-lg font-bold">Latest news</h2>
-          <span aria-hidden="true" className="mt-2 block h-[3px] w-8 rounded-full bg-[var(--gold)]" />
+          <span aria-hidden="true" className="mt-2 block h-[3px] w-8 rounded-full bg-[var(--highlight)]" />
           <ul className="mt-5 space-y-5">
             {RECENT.map((item, index) => (
               <li key={item.id} className="flex gap-4">
@@ -91,7 +91,7 @@ export function SiteFooter() {
                 </span>
                 <span>
                   <span className="inline-flex items-center gap-1.5 text-xs text-[var(--brand-foreground)]/75">
-                    <CalendarDays aria-hidden="true" className="size-3.5 text-[var(--gold)]" />
+                    <CalendarDays aria-hidden="true" className="size-3.5 text-[var(--highlight-on-brand)]" />
                     <time dateTime={item.date}>{formatDate(item.date)}</time>
                   </span>
                   <Link href="/news" className="mt-1 block text-sm font-semibold leading-snug underline-offset-4 hover:underline">
@@ -107,7 +107,7 @@ export function SiteFooter() {
           {UTILITY.map((item) => (
             <li key={item.href}>
               <Link className={linkClass} href={item.href}>
-                <ChevronRight aria-hidden="true" className="size-3.5 text-[var(--gold)]" />
+                <ChevronRight aria-hidden="true" className="size-3.5 text-[var(--highlight-on-brand)]" />
                 {item.label}
               </Link>
             </li>
@@ -140,7 +140,7 @@ function FooterColumn({ label, navLabel, children }: { label: string; navLabel: 
   return (
     <nav aria-label={navLabel} className="site-footer__column">
       <h2 className="font-title text-lg font-bold">{label}</h2>
-      <span aria-hidden="true" className="mt-2 block h-[3px] w-8 rounded-full bg-[var(--gold)]" />
+      <span aria-hidden="true" className="mt-2 block h-[3px] w-8 rounded-full bg-[var(--highlight)]" />
       <ul className="mt-5 space-y-1.5 text-sm">{children}</ul>
     </nav>
   );

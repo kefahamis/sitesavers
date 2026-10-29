@@ -12,8 +12,8 @@ export function StatTile({ indicator }: { indicator: HeadlineIndicator }) {
   const Icon = change > 0 ? ArrowUpRight : change < 0 ? ArrowDownRight : ArrowRight;
 
   return (
-    <div className="stat-tile flex h-full flex-col rounded-[var(--radius-2xl)] border-t-[3px] border-[var(--gold)] bg-[var(--card)] p-7 shadow-[var(--shadow-2)]">
-      <p className="text-sm font-semibold uppercase tracking-wide text-[var(--gold-text)]">{indicator.area}</p>
+    <div className="stat-tile flex h-full flex-col rounded-[var(--radius-2xl)] border-t-[3px] border-[var(--highlight)] bg-[var(--card)] p-7 shadow-[var(--shadow-2)]">
+      <p className="text-sm font-semibold uppercase tracking-wide text-[var(--highlight-text)]">{indicator.area}</p>
       <p className="mt-3 font-display text-5xl font-bold tabular-nums leading-none tracking-tight text-[var(--primary)]">
         {indicator.value.toLocaleString("en-KE")}
       </p>

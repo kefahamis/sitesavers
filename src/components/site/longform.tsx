@@ -23,13 +23,13 @@ export function Longform({ parts }: { parts: LongformPart[] }) {
           className="longform__index rounded-[var(--radius-2xl)] bg-[var(--brand-deep)] p-7 text-[var(--brand-foreground)] lg:sticky lg:top-32"
         >
           <p className="font-title text-lg font-bold">On this page</p>
-          <span aria-hidden="true" className="mt-2 block h-[3px] w-12 bg-[var(--gold)]" />
+          <span aria-hidden="true" className="mt-2 block h-[3px] w-12 bg-[var(--highlight)]" />
           <ol className="mt-5 space-y-1">
             {parts.map((part) => (
               <li key={part.id}>
                 <a
                   href={`#${part.id}`}
-                  className="flex min-h-10 items-center text-[var(--brand-foreground)]/90 underline-offset-4 hover:text-[var(--gold)] hover:underline"
+                  className="flex min-h-10 items-center text-[var(--brand-foreground)]/90 underline-offset-4 hover:text-[var(--highlight-on-brand)] hover:underline"
                 >
                   {part.title}
                 </a>
@@ -53,13 +53,13 @@ export function Longform({ parts }: { parts: LongformPart[] }) {
   );
 }
 
-/** A list with gold check marks, as used on the homepage panels. */
+/** A list with highlight check marks, as used on the homepage panels. */
 export function CheckList({ items }: { items: string[] }) {
   return (
     <ul className="check-list space-y-3">
       {items.map((item) => (
         <li key={item} className="flex items-start gap-3">
-          <CircleCheck aria-hidden="true" className="mt-1 size-5 shrink-0 text-[var(--gold-text)]" />
+          <CircleCheck aria-hidden="true" className="mt-1 size-5 shrink-0 text-[var(--highlight-text)]" />
           <span>{item}</span>
         </li>
       ))}

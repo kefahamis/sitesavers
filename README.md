@@ -40,8 +40,8 @@ also passes contrast at 5.38:1 — that was checked, not assumed.
 The homepage, header and footer mirror the Donatix "Home Two" template section for section
 (captured on 28 October 2026 and measured from the template's own stylesheet). Only the
 layout was taken. Colour and type are the KBDN token layer: the template's orange maps to
-KBDN gold, its dark green to deep brand purple, its secondary green to primary purple and its
-beige band to the lavender surface. Its 20/30/50px radii, 1140/1320px stepped container and
+the logo's crimson (`--highlight`), its dark green to indigo-900 (`--brand-deep`), its
+secondary green to indigo-700 and its beige band to the lavender-mist surface. Its 20/30/50px radii, 1140/1320px stepped container and
 pill buttons were added as tokens (`--radius-xl/2xl/3xl`, `--container-page[-wide]`, the
 `pill` button sizes), so no component carries a raw value.
 
@@ -55,7 +55,7 @@ pill buttons were added as tokens (`--radius-xl/2xl/3xl`, `--container-page[-wid
 | Watch-now circles + donation card | Pledge to practice: commitments with a reported outcome |
 | Zig-zag work process | How membership works |
 | Testimonial | Three sample member quotes in `TestimonialSlider` (`src/components/ui`): avatar on a glowing arc, quote, name–role pills as a tablist |
-| Volunteer grid | Network leadership, from the current site's "Our team" page |
+| Volunteer grid | Network leadership (from a separate design mockup): arched portraits, the chair's card on indigo, office and portfolio per leader |
 | Popular causes carousel | Featured resources |
 | Why choose us, tabs | Why employers join (a real tablist) |
 | Counter row, events, blog, brands | Headline indicators, events, news, member logo rail |
@@ -66,6 +66,12 @@ body copy, figures, taglines, buttons and labels (`font-sans` and `font-display`
 Urbanist. Both load through `next/font/google` as variable fonts under the Open Font Licence
 (Quicksand 300–700, Urbanist 100–900). Headings ask for 600–800; requests above 700 use
 Quicksand's heaviest cut.
+
+**Pattern.** The dotted background is a subtle halftone sunburst (`HalftoneBurst`): rose at
+the core fading to blush, with lavender dots between the rings, at 25% strength
+(`--halftone-opacity`). The dot layout is
+generated once by `scripts/generate-halftone.py` into `public/patterns/` as SVG masks; the
+colours come from `--halftone-*` tokens, so dark mode steps down into the darker crimsons.
 
 The inner pages use the same language through shared pieces in
 `src/components/site/page-shell.tsx`: a photo **page header** with the brand scrim, centred
@@ -118,9 +124,15 @@ Design decisions, not a checklist bolted on at the end:
 
 - **Design tokens only.** Every colour, radius, shadow and duration lives in
   `src/app/globals.css`. No component carries a raw hex value.
-- **Contrast was computed.** Body text 18.3:1, muted text 7.2:1, white on brand purple
-  17.7:1, gold text 6.3:1, form-control borders 5.3:1. Dark mode is a separately chosen set
-  of values, not an inversion, and runs at 9:1 or better.
+- **Colour comes from the logo.** `globals.css` holds the palette extracted from the KBDN
+  logo (indigo 100–900, crimson 100–900, lavender, soft blue, pale lavender, off-white) and
+  maps roles onto it: indigo for brand fields, buttons and links; crimson as the single
+  action and accent colour; blush crimson for accents on indigo; lavender and soft blue for
+  decoration only, since they sit under 3:1 on the page.
+- **Contrast was computed.** Body text 15.3:1, muted text 7.0:1, white on primary 11.0:1,
+  white on the crimson action colour 5.1:1, crimson accent text 6.9:1, blush on indigo
+  7.7:1, form-control borders 4.5:1. Dark mode is a separately chosen set of values, not an
+  inversion, and its text runs at 8:1 or better.
 - **Charts are never only pictures.** Every chart has a visible plain-language summary, a
   "View as table" toggle rendering a real `<table>`, and a CSV download. The SVG itself is
   `aria-hidden`, because the text alternative beside it is better than a narrated shape.

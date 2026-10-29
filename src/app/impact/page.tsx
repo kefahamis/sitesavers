@@ -65,7 +65,7 @@ export default function ImpactPage() {
                   <IconTile>
                     <BookOpenText className="size-9" strokeWidth={1.5} />
                   </IconTile>
-                  <span className="rounded-full bg-[var(--gold)] px-3.5 py-1 text-sm font-bold text-[var(--gold-ink)]">
+                  <span className="rounded-full bg-[var(--highlight)] px-3.5 py-1 text-sm font-bold text-[var(--highlight-ink)]">
                     {brief.relatedIndicator}
                   </span>
                 </div>
@@ -74,7 +74,7 @@ export default function ImpactPage() {
                 </div>
                 <p className="mt-4 flex-1 text-[var(--muted-foreground)]">{brief.summary}</p>
                 <p className="mt-6 flex items-center gap-2 border-t border-[var(--border)] pt-4 text-sm text-[var(--muted-foreground)]">
-                  <Clock aria-hidden="true" className="size-4 text-[var(--gold-text)]" />
+                  <Clock aria-hidden="true" className="size-4 text-[var(--highlight-text)]" />
                   <time dateTime={brief.published}>
                     {new Date(brief.published).toLocaleDateString("en-GB", {
                       day: "numeric",
@@ -95,7 +95,7 @@ export default function ImpactPage() {
         <div className="relative isolate overflow-hidden rounded-[var(--radius-2xl)] bg-[var(--brand-deep)] p-8 text-[var(--brand-foreground)] sm:p-12">
           <div aria-hidden="true" className="absolute -right-20 -top-20 -z-10 size-64 rounded-full bg-[var(--brand)]" />
           <div className="flex flex-col gap-8 md:flex-row md:items-start">
-            <IconTile tone="gold">
+            <IconTile tone="highlight">
               <ShieldCheck className="size-9" strokeWidth={1.5} />
             </IconTile>
             <div className="max-w-[46rem]">

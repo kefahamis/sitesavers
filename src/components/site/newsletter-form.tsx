@@ -54,16 +54,16 @@ export function NewsletterForm() {
           autoComplete="email"
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? `${hintId} ${errorId}` : hintId}
-          className="h-14 min-w-0 flex-1 rounded-full border-2 border-[var(--brand-foreground)]/60 bg-[var(--card)] px-7 text-base text-[var(--card-foreground)] aria-[invalid=true]:border-[var(--gold)]"
+          className="h-14 min-w-0 flex-1 rounded-full border-2 border-[var(--brand-foreground)]/60 bg-[var(--card)] px-7 text-base text-[var(--card-foreground)] aria-[invalid=true]:border-[var(--highlight)]"
         />
-        <Button type="submit" variant="gold" size="pill">
+        <Button type="submit" variant="highlight" size="pill">
           Subscribe
           <Send aria-hidden="true" className="size-4" />
         </Button>
       </div>
       {error ? (
         <p id={errorId} className="mt-2 flex items-center gap-1.5 text-sm font-semibold">
-          <CircleAlert aria-hidden="true" className="size-4 shrink-0 text-[var(--gold)]" />
+          <CircleAlert aria-hidden="true" className="size-4 shrink-0 text-[var(--highlight-on-brand)]" />
           <span className="sr-only">Error: </span>
           {error}
         </p>

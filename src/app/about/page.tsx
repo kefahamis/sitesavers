@@ -80,7 +80,7 @@ export default function AboutPage() {
             <ul className="about-purpose__principles mt-7 space-y-3 border-t border-[var(--border)] pt-7">
               {PRINCIPLES.map((principle) => (
                 <li key={principle} className="flex items-start gap-3 font-medium">
-                  <CircleCheck aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-[var(--gold-text)]" />
+                  <CircleCheck aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-[var(--highlight-text)]" />
                   {principle}
                 </li>
               ))}
@@ -133,7 +133,7 @@ export default function AboutPage() {
         title="Add your organisation to the list"
         body="Membership is open to any employer operating in Kenya. It starts with a five-minute application."
         action={
-          <Button asChild size="pill" variant="gold">
+          <Button asChild size="pill" variant="highlight">
             <Link href="/membership#apply">
               Apply for membership
               <ArrowUpRight aria-hidden="true" className="size-4" />

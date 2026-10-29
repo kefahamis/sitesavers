@@ -18,6 +18,7 @@ import {
 
 import { CarouselArrows, CarouselTrack, useCarousel } from "@/components/motion/carousel";
 import { TestimonialSlider } from "@/components/ui/testimonial-slider";
+import { Reveal } from "@/components/motion/reveal";
 import { Container } from "@/components/site/page-shell";
 import { useLocale } from "@/components/site/locale-provider";
 import { Button } from "@/components/ui/button";
@@ -50,7 +51,7 @@ export function Process() {
             aria-hidden="true"
             viewBox="0 0 100 100"
             preserveAspectRatio="none"
-            className="home-process__connector absolute inset-0 hidden h-full w-full text-[var(--border-strong)] lg:block"
+            className="home-process__connector absolute inset-0 hidden h-full w-full text-[var(--decor-blue)] lg:block"
           >
             <polyline
               points="12.5,76 37.5,24 62.5,76 87.5,24"
@@ -78,7 +79,7 @@ export function Process() {
                     {/* The list is ordered, so the number is a visual echo of it. */}
                     <span
                       aria-hidden="true"
-                      className="home-process__number grid h-14 w-14 place-items-center rounded-b-[var(--radius)] border-t-[3px] border-[var(--gold)] bg-[var(--card)] font-display text-2xl font-bold tabular-nums shadow-[var(--shadow-1)]"
+                      className="home-process__number grid h-14 w-14 place-items-center rounded-b-[var(--radius)] border-t-[3px] border-[var(--highlight)] bg-[var(--card)] font-display text-2xl font-bold tabular-nums shadow-[var(--shadow-1)]"
                     >
                       {String(index + 1).padStart(2, "0")}
                     </span>
@@ -119,50 +120,136 @@ export function Voices() {
   );
 }
 
-/** Network leadership: portrait cards with a name plate. */
+/**
+ * Network leadership: a centred, ruled header and four arched portrait cards.
+ * The chair's card leads on the deep indigo field; the others sit on white.
+ * Each card shows the office and, as a pill, the portfolio it covers.
+ */
 export function Team({ showLink = true }: { showLink?: boolean } = {}) {
   const { t } = useLocale();
   const team = t.homepage.team;
 
   return (
-    <section aria-labelledby="team-heading" className="home-team pb-20 pt-24 lg:pb-[5.625rem] lg:pt-[7.5rem]">
-      <Container>
-        <SectionTitle id="team-heading" eyebrow={team.eyebrow} title={team.title} align="center" />
-        <ul className="home-team__list mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-4">
-          {LEADERSHIP.map((leader) => (
-            <li
-              key={leader.name}
-              className="home-team__card relative overflow-hidden rounded-[var(--radius-xl)] border-t-[3px] border-[var(--gold)] bg-[var(--surface)]"
-            >
-              <div className="relative aspect-[4/5]">
-                <Image
-                  src={leader.photo.src}
-                  alt={leader.photo.alt}
-                  fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 20rem"
-                  className="object-cover object-top"
-                />
-              </div>
-              <div className="home-team__nameplate absolute inset-x-4 bottom-4 rounded-[var(--radius)] bg-[var(--card)] px-5 py-3 text-center shadow-[var(--shadow-2)]">
-                <h3 className="text-2xl font-bold leading-tight">{leader.name}</h3>
-                <p className="mt-1 text-sm text-[var(--muted-foreground)]">{leader.role}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-        {showLink ? (
-        <p className="mt-8 text-center">
-          <Link
-            href="/about"
-            className="inline-flex min-h-11 items-center gap-1.5 font-bold text-[var(--primary)] underline underline-offset-4"
+    <section
+      aria-labelledby="team-heading"
+      className="home-team bg-[var(--background)] px-0 pb-28 pt-24 lg:pb-32 lg:pt-[7.5rem]"
+    >
+      <Container className="flex flex-col items-center gap-14 lg:gap-[4.5rem]">
+        <header className="home-team__header flex max-w-[51rem] flex-col items-center gap-5 text-center">
+          <div className="flex items-center gap-4">
+            <LeaderRule />
+            <p className="font-title text-[0.8125rem] font-bold uppercase tracking-[0.28em] text-[var(--highlight-text)]">
+              {team.eyebrow}
+            </p>
+            <LeaderRule mirrored />
+          </div>
+          <h2
+            id="team-heading"
+            className="text-[clamp(2.25rem,4.4vw,3.75rem)] font-semibold leading-[1.08] tracking-[-0.025em] text-[var(--primary)]"
           >
-            {team.others}
-            <ArrowUpRight aria-hidden="true" className="size-4" />
-          </Link>
-        </p>
+            {team.title}
+          </h2>
+        </header>
+
+        <Reveal
+          as="ul"
+          selector="li"
+          className="home-team__list grid w-full grid-cols-[repeat(auto-fit,minmax(15.625rem,1fr))] gap-7"
+        >
+          {LEADERSHIP.map((leader, index) => (
+            <LeaderCard key={leader.name} leader={leader} index={index} lead={index === 0} />
+          ))}
+        </Reveal>
+
+        {showLink ? (
+          <p className="home-team__more -mt-4 text-center lg:-mt-8">
+            <Link
+              href="/about"
+              className="inline-flex min-h-11 items-center gap-1.5 font-bold text-[var(--primary)] underline underline-offset-4"
+            >
+              {team.others}
+              <ArrowUpRight aria-hidden="true" className="size-4" />
+            </Link>
+          </p>
         ) : null}
       </Container>
     </section>
+  );
+}
+
+function LeaderCard({ leader, index, lead }: { leader: (typeof LEADERSHIP)[number]; index: number; lead: boolean }) {
+  // The leading card inverts onto the indigo field; the rest sit on white.
+  const tone = lead
+    ? {
+        card: "bg-[var(--brand-deep)] shadow-[var(--shadow-lift)]",
+        number: "text-[var(--decor-lavender)]",
+        ring: "border-[var(--decor-lavender)]",
+        name: "text-[var(--brand-foreground)]",
+        role: "text-[var(--indigo-100)]",
+        rule: "bg-[var(--indigo-300)]",
+        pill: "bg-[var(--highlight)] px-4 py-[0.4375rem] text-[var(--highlight-ink)]",
+        diamond: "fill-[var(--highlight-ink)]",
+      }
+    : {
+        card: "border border-[var(--border)] bg-[var(--card)] shadow-[var(--shadow-float)]",
+        number: "text-[var(--border-strong)]",
+        ring: "border-[var(--highlight)]",
+        name: "text-[var(--primary)]",
+        role: "text-[var(--brand-text)]",
+        rule: "bg-[var(--border)]",
+        pill: "border border-[var(--decor-rose)] bg-[var(--card)] px-[0.9375rem] py-1.5 text-[var(--highlight-text)]",
+        diamond: "fill-[var(--highlight)]",
+      };
+
+  return (
+    <li
+      className={`home-team__card ${lead ? "home-team__card--lead" : ""} relative flex flex-col items-center rounded-[var(--radius-2xl)] px-7 pb-10 pt-14 text-center ${tone.card}`}
+    >
+      {/* The list order already numbers the cards; this is a visual echo. */}
+      <span
+        aria-hidden="true"
+        className={`home-team__number absolute left-[1.625rem] top-[1.375rem] font-title text-[0.8125rem] font-semibold tracking-[0.18em] ${tone.number}`}
+      >
+        {String(index + 1).padStart(2, "0")}
+      </span>
+
+      <div className="home-team__portrait relative h-[13.5rem] w-44">
+        <div
+          aria-hidden="true"
+          className={`absolute -inset-[9px] rounded-t-full rounded-b-[var(--radius-xl)] border ${tone.ring}`}
+        />
+        <div className="relative h-full w-full overflow-hidden rounded-t-full rounded-b-[var(--radius-lg)]">
+          <Image src={leader.photo.src} alt={leader.photo.alt} fill sizes="176px" className="object-cover" />
+        </div>
+      </div>
+
+      <h3 className={`mt-9 text-[1.5625rem] font-bold leading-[1.2] tracking-[-0.01em] ${tone.name}`}>{leader.name}</h3>
+      <p className={`mt-2.5 text-xs font-bold uppercase tracking-[0.2em] ${tone.role}`}>{leader.role}</p>
+      <span aria-hidden="true" className={`mt-[1.375rem] block h-px w-8 ${tone.rule}`} />
+      <p
+        className={`home-team__portfolio mt-5 flex items-center gap-2 rounded-full text-[0.8125rem] font-bold tracking-[0.06em] ${tone.pill}`}
+      >
+        <svg aria-hidden="true" viewBox="0 0 8 8" className={`size-2 ${tone.diamond}`}>
+          <rect x="1.2" y="1.2" width="5.6" height="5.6" transform="rotate(45 4 4)" />
+        </svg>
+        <span className="sr-only">Portfolio: </span>
+        {leader.portfolio}
+      </p>
+    </li>
+  );
+}
+
+/** The thin rule ending in a diamond that brackets the leadership tagline. */
+function LeaderRule({ mirrored = false }: { mirrored?: boolean }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 88 10"
+      className={`h-2.5 w-[5.5rem] text-[var(--highlight)] ${mirrored ? "-scale-x-100" : ""}`}
+    >
+      <line x1="0" y1="5" x2="78" y2="5" className="stroke-current" strokeWidth="1" />
+      <rect x="79" y="1" width="6" height="6" transform="rotate(45 82 4)" className="fill-current" />
+    </svg>
   );
 }
 
@@ -181,7 +268,7 @@ export function ResourcesCarousel() {
       <Container>
         <div className="home-resources__header flex flex-wrap items-end justify-between gap-6 text-[var(--brand-foreground)]">
           <div>
-            <Tagline text={t.sections.resourcesEyebrow} colour="text-[var(--gold)]" />
+            <Tagline text={t.sections.resourcesEyebrow} colour="text-[var(--highlight-on-brand)]" />
             <h2
               id="resources-heading"
               className="home-resources__heading mt-4 max-w-[32rem] text-[2.1rem] font-extrabold leading-[1.18] tracking-tight sm:text-5xl sm:leading-[1.2]"
@@ -201,7 +288,7 @@ export function ResourcesCarousel() {
                 className="home-resources__card flex w-full shrink-0 snap-start flex-col rounded-[var(--radius-2xl)] bg-[var(--card)] p-2.5 shadow-[var(--shadow-2)] ring-1 ring-[var(--border)] md:w-[calc((100%-1.75rem)/2)] lg:w-[calc((100%-3.5rem)/3)]"
               >
                 <div className="home-resources__tile flex h-40 items-end justify-between rounded-[var(--radius-lg)] bg-[var(--brand)] sm:h-56 p-5 text-[var(--brand-foreground)]">
-                  <span className="rounded-full bg-[var(--gold)] px-3 py-1 text-xs font-bold uppercase tracking-wide text-[var(--gold-ink)]">
+                  <span className="rounded-full bg-[var(--highlight)] px-3 py-1 text-xs font-bold uppercase tracking-wide text-[var(--highlight-ink)]">
                     {resource.type}
                   </span>
                   <Icon aria-hidden="true" className="size-20 opacity-80" strokeWidth={1.3} />

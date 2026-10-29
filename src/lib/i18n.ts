@@ -21,6 +21,7 @@ export type Locale = (typeof LOCALES)[number]["code"];
 export const DICTIONARY = {
   en: {
     skipToContent: "Skip to main content",
+    backToTop: "Back to top",
     demoNotice: "Demonstration build. Figures are samples; imagery is the network's own.",
     home: "Home",
     menu: "Menu",
@@ -278,6 +279,7 @@ export const DICTIONARY = {
   },
   sw: {
     skipToContent: "Rukia hadi maudhui makuu",
+    backToTop: "Rudi juu",
     demoNotice: "Toleo la maonyesho. Takwimu ni sampuli; picha ni za mtandao wenyewe.",
     home: "Mwanzo",
     menu: "Menyu",
