@@ -157,6 +157,35 @@
   --shadow-2: 0 6px 16px rgb(52 52 119 / 0.1), 0 2px 4px rgb(26 26 58 / 0.06);
   --shadow-float: 0 1px 2px rgb(52 52 119 / 0.05), 0 28px 56px -32px rgb(52 52 119 / 0.28);
   --shadow-lift: 0 1px 2px rgb(52 52 119 / 0.12), 0 32px 64px -28px rgb(52 52 119 / 0.55);
+
+  /* Impact report. Its 24px cards and 12px tiles, the soft tile and field
+     fills, and a tinted pill per status (always with a symbol and a word). */
+  --radius-card: 24px;
+  --radius-tile: 12px;
+  --report-tile: #f0f0f9;
+  --report-field: #f7f7fc;
+  --report-track: #eeeef8;
+  --status-good-bg: #ddf3e4;
+  --status-good-fg: #1e6b3c;
+  --status-warn-bg: #fcebcf;
+  --status-warn-fg: #7a4a00;
+  --status-warn-bar: #d99a2b;
+  --status-bad-bg: var(--crimson-100);
+  --status-bad-fg: var(--crimson-900);
+  /* On indigo fields: muted text, the raised ring, and white tiles. */
+  --on-brand-muted: var(--pale-lavender);
+  --on-brand-ring: var(--indigo-500);
+  --on-brand-tile: #ffffff;
+  --on-brand-tile-ink: var(--indigo-900);
+  --shadow-action: 0 12px 24px -12px rgb(196 60 73 / 0.8);
+  /* The report's indigo data ramp, darkest first. Steps 1 to 4 hold 3:1 on a
+     card; 5 and 6 are only for parts labelled with a word and a value. */
+  --data-1: var(--indigo-900);
+  --data-2: var(--indigo-700);
+  --data-3: var(--indigo-500);
+  --data-4: var(--indigo-300);
+  --data-5: var(--lavender);
+  --data-6: var(--pale-lavender);
 }
 
 .dark {
@@ -231,6 +260,26 @@
   --shadow-2: 0 6px 16px rgb(0 0 0 / 0.5), 0 2px 4px rgb(0 0 0 / 0.4);
   --shadow-float: 0 1px 2px rgb(0 0 0 / 0.4), 0 28px 56px -32px rgb(0 0 0 / 0.6);
   --shadow-lift: 0 1px 2px rgb(0 0 0 / 0.5), 0 32px 64px -28px rgb(0 0 0 / 0.75);
+
+  --report-tile: #2c2c63;
+  --report-field: #18183a;
+  --report-track: #34345e;
+  --status-good-bg: #123a27;
+  --status-good-fg: #8fe0b2;
+  --status-warn-bg: #3f2c05;
+  --status-warn-fg: #f5c56b;
+  --status-warn-bar: #f2a900;
+  --status-bad-bg: #4a1620;
+  --status-bad-fg: var(--crimson-100);
+  --on-brand-ring: #3f3f85;
+  /* Re-stepped so the lightest end of the ramp sits on the dark card first. */
+  --data-1: var(--indigo-100);
+  --data-2: var(--lavender);
+  --data-3: var(--indigo-300);
+  --data-4: #7777c8;
+  --data-5: #5a5aa8;
+  --data-6: #47477f;
+  --shadow-action: 0 12px 24px -12px rgb(0 0 0 / 0.8);
 }
 
 @theme inline {
@@ -291,6 +340,7 @@
 @theme {
   --container-page: 71.25rem;
   --container-page-wide: 82.5rem;
+  --container-report: 85rem;
   --breakpoint-wide: 87.5rem;
 }
 

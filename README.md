@@ -26,7 +26,7 @@ DOM audit in the browser rather than by eye:
 | Justified text blocks | 12 | 0. Justified text creates rivers of white space and is harder to track. |
 | Accessibility **overlay** widget (Readabler) | present | None. The proposal rules overlays out; the work belongs in the markup. |
 | Member logos | in a carousel | A pausable rail plus a full, static member table on the Membership page. |
-| Impact figures | none published | A dashboard with four indicators, four charts, tables and CSV export. |
+| Impact figures | none published | A report with six headline indicators, nine charts, tables and CSV export. |
 | Hero | a black band with no content | Mission, two actions and live figures above the fold. |
 | `<title>` | "Kenya Business and Disability Network – Kenya Business and Disability Network" | Unique, templated per page. |
 | Navigation | "CALENDER" | Spelling corrected; section order follows the task an employer is doing. |
@@ -139,6 +139,9 @@ Design decisions, not a checklist bolted on at the end:
 - **Chart colours were validated, not eyeballed** — worst adjacent pair ΔE 9.2 (deutan) and
   24.0 (normal vision) in light mode, 9.4 and 20.9 in dark. The second series in the grouped
   bar chart also carries a diagonal texture, so it survives greyscale printing.
+- **The Impact report is the exception to that palette.** Following its design mockup, it charts
+  in the logo's indigo ramp (`--data-*`), which is not ΔE-validated like the series above. Every
+  chart therefore labels each part with a word and a value, and has a table view and a CSV.
 - **Colour never carries meaning alone.** Indicator movement shows an arrow, a word and a
   number.
 - **Forms** have visible labels, hint text, validation on blur and on submit, inline errors,
@@ -195,6 +198,9 @@ kenyabusinessdisabilitynetwork.net on 28 October 2026. Photographs are the site'
 about 400 KB each. They are the client's own assets,
 used here to show the client their own content in a new design. Replace or clear them before
 this is shown to anyone else.
+
+`public/photos/impact-story.jpg` is the exception: it came with the Impact report design mockup,
+not the network's site. Its source and licence are unconfirmed, so clear it before wider use.
 
 Alt text describes what is visible in each photograph. It does not state or imply whether
 anyone pictured is disabled.

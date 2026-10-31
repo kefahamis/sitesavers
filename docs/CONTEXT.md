@@ -11,7 +11,7 @@ network's own brand and assets, with a working performance and learning dashboar
 | Design tokens and theming | done | light + dark, contrast computed |
 | Site chrome | done | header, footer, skip link, theme + language switchers |
 | Pages (11) | done | all static, all build clean |
-| Impact dashboard | done | 4 indicators, 4 charts, filter, table view, CSV |
+| Impact report | done | rebuilt from the Impact and Learning mockup: 6 indicators, 9 charts, filters, search, table view, CSV |
 | Membership form | done | inline + summary validation, no identity fields |
 | Motion (GSAP) | done | reduced-motion safe, `from`-only animations |
 | Display preferences panel | done | text size, contrast, motion, underlines, theme |
@@ -41,6 +41,14 @@ network's own brand and assets, with a working performance and learning dashboar
 - Colour palette taken from the KBDN logo (2026-10-29). The old "gold" tokens are renamed
   `--highlight*` (crimson); `--highlight-on-brand` (blush) is for text on indigo fields, and
   `--decor-*` (soft blue, lavender, rose) are decoration only.
+- The Impact page follows the Impact and Learning mockup (2026-10-31) inside the normal site
+  chrome. Where the mockup and the rules disagree, the rules win: filters that had nothing behind
+  them became working ones (Region is dropped, as there is no county data), every chart gets a
+  summary, table and CSV, and dead links point to real pages. It charts in indigo, not the
+  validated series palette, as the mockup asks.
+- Open: the report's sample figures (428 members) differ from the homepage's (86, from
+  `src/data/indicators.ts`), and its monthly charts run January to August 2026 under a
+  "Financial year 2025/26" label.
 - Animations use `gsap.from` only, so content is visible without JavaScript.
 - Member organisations in the written sample content are invented; the logos and photographs
   are the network's real assets. A demo must not imply a real employer endorsed it.
