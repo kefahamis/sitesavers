@@ -116,7 +116,7 @@ export function PageHeader({
         <nav aria-label="Breadcrumb" className="page-header__breadcrumb mt-6">
           <ol className="flex items-center justify-center gap-2 text-lg font-semibold">
             <li>
-              <Link href="/" className="underline-offset-4 hover:text-[var(--highlight-on-brand)] hover:underline">
+              <Link href="/" className="inline-flex min-h-6 items-center underline-offset-4 hover:text-[var(--highlight-on-brand)] hover:underline">
                 Home
               </Link>
             </li>

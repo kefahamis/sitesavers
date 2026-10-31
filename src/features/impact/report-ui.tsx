@@ -1,7 +1,7 @@
 "use client";
 
-import { createContext, useContext, useId, type ReactNode } from "react";
-import { Download, type LucideIcon } from "lucide-react";
+import { createContext, useContext, useId, useState, type ReactNode } from "react";
+import { ChartColumn, Download, Table2, type LucideIcon } from "lucide-react";
 
 import { downloadCsv } from "@/components/charts/csv";
 import { Button } from "@/components/ui/button";
@@ -68,7 +68,7 @@ export function Delta({ value }: { value: number }) {
 }
 
 export function Card({ children, className = "", as: Tag = "article" }: { children: ReactNode; className?: string; as?: "article" | "div" | "li" }) {
-  return <Tag className={`report-card min-w-0 rounded-[var(--radius-card)] bg-[var(--card)] p-6 ${className}`}>{children}</Tag>;
+  return <Tag className={`report-card min-w-0 rounded-[var(--radius-card)] bg-[var(--card)] p-4 sm:p-6 ${className}`}>{children}</Tag>;
 }
 
 export function CardHeading({ icon, children }: { icon: LucideIcon; children: ReactNode }) {
@@ -197,7 +197,10 @@ export function Figure({
   children: ReactNode;
   className?: string;
 }) {
-  const tables = useContext(TablesContext);
+  const allTables = useContext(TablesContext);
+  // This chart's own switch flips whatever the page-wide one says.
+  const [flipped, setFlipped] = useState(false);
+  const tables = allTables !== flipped;
   const summaryId = useId();
 
   return (
@@ -212,7 +215,12 @@ export function Figure({
         {!tables ? legend : null}
       </div>
       <div className="min-w-0 flex-1">{tables ? <ReportTable title={title} table={table} /> : children}</div>
-      <div>
+      <div className="flex flex-wrap gap-2">
+        <Button type="button" variant="ghost" size="sm" className="-ml-2 min-h-11 font-bold text-[var(--brand-text)]" onClick={() => setFlipped((value) => !value)}>
+          {tables ? <ChartColumn aria-hidden="true" className="size-4" /> : <Table2 aria-hidden="true" className="size-4" />}
+          {tables ? "View as chart" : "View as table"}
+          <span className="sr-only">: {title}</span>
+        </Button>
         <Button
           type="button"
           variant="ghost"

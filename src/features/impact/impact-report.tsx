@@ -11,6 +11,7 @@ import {
   BookOpen,
   BookOpenText,
   Briefcase,
+  Building2,
   CalendarCheck,
   CalendarDays,
   ChartColumn,
@@ -35,9 +36,9 @@ import {
   Megaphone,
   Monitor,
   MousePointerClick,
-  Search,
   Share2,
   Table2,
+  Tags,
   TrendingUp,
   User,
   UserPlus,
@@ -51,6 +52,7 @@ import {
 import { downloadCsv } from "@/components/charts/csv";
 import { Button } from "@/components/ui/button";
 import {
+  ACTIVE_DESCRIPTION,
   ADVOCACY,
   COMMITMENTS,
   DEFINITIONS,
@@ -61,11 +63,9 @@ import {
   KNOWLEDGE,
   KPIS,
   LEARNING,
-  MEMBERS_BY_SECTOR,
-  MONTHS,
-  PARTNERS,
-  PROFILES,
-  QUARTERS,
+  MEMBERS_BY_REGION,
+  MEMBERS_BY_TYPE,
+  PERIODS,
   SECTORS,
   TOP_PAGES,
   TRAFFIC,
@@ -73,9 +73,11 @@ import {
   WEB,
   WORKPLAN,
   fullReportRows,
+  reportView,
+  type ReportFilters,
   type StatusKey,
 } from "@/data/impact-report";
-import { Donut, MembersChart, QuarterChart, VisitsChart } from "./report-charts";
+import { BarChart, Donut, MonthChart, QuarterChart, VisitsChart } from "./report-charts";
 import { AREAS, type AreaId } from "./report-nav";
 import { ReportSearch } from "./report-search";
 import { AreaHeading, Card, CardHeading, Delta, FactCard, Figure, Pill, ProgressBar, Swatch, TablesContext, Tile } from "./report-ui";
@@ -100,18 +102,12 @@ const KPI_ICONS: Record<string, LucideIcon> = { new: UserPlus, events: CalendarC
 const ENGAGEMENT_ICONS = [CalendarCheck, Activity, Download, Mail];
 const INCLUSION_ICONS = [FileCheck, Briefcase, TrendingUp, Wrench];
 const WEB_ICONS = [Eye, User, Clock, Download];
-const TRAFFIC_ICONS = [Search, MousePointerClick, Share2, Mail];
 const ADVOCACY_ICONS = [Briefcase, Landmark, FileCheck];
 const LEARNING_ICONS = { good: CircleCheck, bad: CircleAlert, next: ArrowRight };
 
-const PERIODS = [
-  { id: "all", label: "January to August 2026", from: 0, to: 8 },
-  { id: "early", label: "January to April 2026", from: 0, to: 4 },
-  { id: "late", label: "May to August 2026", from: 4, to: 8 },
-] as const;
-
 const SELECT =
   "min-h-11 w-full appearance-none rounded-[var(--radius-tile)] border border-[var(--input)] bg-[var(--report-field)] pl-11 pr-4 text-base font-semibold normal-case tracking-normal text-[var(--foreground)]";
+const GROUP_LABEL = "mt-2 text-xs font-extrabold uppercase tracking-[0.12em] text-[var(--muted-foreground)]";
 const LABEL = "flex flex-[1_1_11.25rem] flex-col gap-2 pl-1 text-xs font-extrabold uppercase tracking-[0.06em] text-[var(--muted-foreground)]";
 
 export function ImpactReport() {
@@ -119,21 +115,52 @@ export function ImpactReport() {
   const [guide, setGuide] = useState(true);
   const [downloaded, setDownloaded] = useState(false);
   const [status, setStatus] = useState<"all" | StatusKey>("all");
-  const [period, setPeriod] = useState<(typeof PERIODS)[number]["id"]>("all");
+  const [period, setPeriod] = useState<ReportFilters["period"]>("all");
   const [area, setArea] = useState<"all" | AreaId>("all");
   const [sector, setSector] = useState("all");
+  const [region, setRegion] = useState("all");
+  const [memberType, setMemberType] = useState("all");
   const [active, setActive] = useState("overview");
   const headline = useRef<HTMLHeadingElement>(null);
+  const sidebar = useRef<HTMLElement>(null);
 
-  // Keep the sidebar in step with what is being read.
+  // On a short screen the sticky sidebar scrolls itself: keep the current link
+  // in view, moving only the sidebar and never the page.
+  useEffect(() => {
+    const box = sidebar.current;
+    const link = box?.querySelector<HTMLElement>('[aria-current="location"]');
+    const strip = link?.closest("nav");
+    if (!box || !link || !strip) return;
+    // Below the desktop layout the links are one sideways strip.
+    if (strip.scrollWidth > strip.clientWidth) {
+      strip.scrollLeft += link.getBoundingClientRect().left - strip.getBoundingClientRect().left - (strip.clientWidth - link.offsetWidth) / 2;
+      return;
+    }
+    if (box.scrollHeight <= box.clientHeight) return;
+    const [outer, inner] = [box.getBoundingClientRect(), link.getBoundingClientRect()];
+    if (inner.top < outer.top) box.scrollTop -= outer.top - inner.top;
+    else if (inner.bottom > outer.bottom) box.scrollTop += inner.bottom - outer.bottom;
+  }, [active]);
+
+  // Keep the sidebar in step with what is being read: the current section is
+  // the last one whose top has passed a line 30% down the screen.
   useEffect(() => {
     const sections = document.querySelectorAll<HTMLElement>("[data-report-section]");
-    const observer = new IntersectionObserver(
-      (entries) => entries.forEach((entry) => entry.isIntersecting && setActive(entry.target.id)),
-      { rootMargin: "-30% 0px -60% 0px" },
-    );
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+    const update = () => {
+      let current = "overview";
+      sections.forEach((section) => {
+        if (section.getBoundingClientRect().top <= window.innerHeight * 0.3) current = section.id;
+      });
+      setActive(current);
+    };
+    const frame = requestAnimationFrame(update);
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
   }, [area]);
 
   /**
@@ -144,21 +171,33 @@ export function ImpactReport() {
   function reveal(target: string) {
     flushSync(() => {
       if (area !== "all" && area !== target) setArea("all");
-      setActive(target);
     });
   }
 
   const shows = (id: AreaId) => area === "all" || area === id;
-  const range = PERIODS.find((p) => p.id === period) ?? PERIODS[0];
-  const months = useMemo(() => MONTHS.slice(range.from, range.to), [range]);
+  const view = useMemo(() => reportView({ period, sector, region, memberType }), [period, sector, region, memberType]);
+  const periodLabel = (PERIODS.find((p) => p.id === period) ?? PERIODS[0]).label;
+  const { months } = view;
   const firstMonth = months[0];
   const lastMonth = months[months.length - 1];
-  const growth = Math.round(((lastMonth.total - firstMonth.total) / firstMonth.total) * 100);
+  const growth = view.first ? Math.round(((view.active - view.first) / view.first) * 100) : 0;
   const topVisits = months.reduce((best, m) => (m.visits > best.visits ? m : best), months[0]);
-  const sectorRows = sector === "all" ? MEMBERS_BY_SECTOR : MEMBERS_BY_SECTOR.filter((row) => row.label === sector);
-  const pickedCommitment = COMMITMENTS.find((row) => row.label === sector);
-  const pickedMembers = MEMBERS_BY_SECTOR.find((row) => row.label === sector);
-  const filtered = period !== "all" || area !== "all" || sector !== "all";
+  const topFresh = months.reduce((best, m) => (m.fresh > best.fresh ? m : best), months[0]);
+  const topEvents = months.reduce((best, m) => (m.events > best.events ? m : best), months[0]);
+  const topPeople = months.reduce((best, m) => (m.people > best.people ? m : best), months[0]);
+  const count = (value: number) => value.toLocaleString("en-KE");
+  const top = <Row extends { label: string; value: number }>(rows: Row[]) => rows.reduce((best, row) => (row.value > best.value ? row : best), rows[0]);
+  const topSector = top(view.membersBySector);
+  const topPeopleSector = top(view.peopleBySector);
+  const topRegion = top(view.membersByRegion);
+  const topType = top(view.membersByType);
+  const topCategory = top(view.commitmentsByCategory);
+  const topPartner = top(view.partners);
+  const topCommitment = top(view.commitmentsBySector);
+  const topQuarter = view.quarters.reduce((best, q) => (q.people > best.people ? q : best), view.quarters[0]);
+  const narrowed = period !== "all" || sector !== "all" || region !== "all" || memberType !== "all";
+  const categorised = sector !== "all" || region !== "all" || memberType !== "all";
+  const KPI_VALUES: Record<string, number> = { new: view.fresh, events: view.events, people: view.people, commitments: view.commitments, visits: view.visits };
   const shownWorkplan = status === "all" ? WORKPLAN : WORKPLAN.filter((row) => row.status === status);
 
   function downloadAll() {
@@ -174,14 +213,14 @@ export function ImpactReport() {
         href={`#${id}`}
         onClick={() => reveal(id)}
         aria-current={current ? "location" : undefined}
-        className={`relative flex min-h-11 items-center gap-3 rounded-[var(--radius-tile)] px-3 py-2 font-bold transition-colors duration-[var(--duration-fast)] ${
+        className={`relative flex min-h-11 items-center gap-3 rounded-[var(--radius-tile)] px-3 py-2 font-bold transition-colors max-lg:shrink-0 max-lg:whitespace-nowrap duration-[var(--duration-fast)] ${
           current ? "bg-[var(--brand)] text-[var(--brand-foreground)]" : "hover:bg-[var(--report-tile)]"
         }`}
       >
-        <Tile icon={Icon} tone={current ? "white" : "soft"} />
+        <span className="contents max-lg:hidden"><Tile icon={Icon} tone={current ? "white" : "soft"} /></span>
         <span className="min-w-0 flex-1">{label}</span>
         {number ? (
-          <span aria-hidden="true" className={`text-xs font-extrabold ${current ? "" : "text-[var(--muted-foreground)]"}`}>
+          <span aria-hidden="true" className={`hidden text-xs font-extrabold lg:inline ${current ? "" : "text-[var(--muted-foreground)]"}`}>
             0{number}
           </span>
         ) : null}
@@ -189,29 +228,34 @@ export function ImpactReport() {
     );
   };
 
-  const navLabel = "mb-2 ml-3.5 text-xs font-extrabold uppercase tracking-[0.12em] text-[var(--muted-foreground)]";
+  const navLabel = "mb-2 ml-3.5 hidden text-xs lg:block font-extrabold uppercase tracking-[0.12em] text-[var(--muted-foreground)]";
 
   return (
     <TablesContext.Provider value={tables}>
-      <div className="impact-report mx-auto grid max-w-report gap-6 px-4 pb-16 pt-6 sm:px-6 lg:grid-cols-[16.5rem_minmax(0,1fr)] lg:items-start">
+      <div className="impact-report mx-auto grid max-w-report gap-6 px-4 pb-16 pt-6 max-lg:[&_[id]]:scroll-mt-16 sm:px-6 lg:grid-cols-[16.5rem_minmax(0,1fr)] lg:items-start">
         {/* Sidebar */}
-        <aside className="impact-report__sidebar flex flex-col gap-6 rounded-[var(--radius-card)] bg-[var(--card)] p-4 lg:pt-6">
-          <nav aria-label="On this page" className="flex flex-col gap-5">
-            <div className="flex flex-col gap-1">
+        <aside
+          ref={sidebar}
+          className="impact-report__sidebar z-30 flex min-w-0 flex-col gap-6 rounded-[var(--radius-card)] bg-[var(--card)] p-4 max-lg:sticky max-lg:top-[5.5625rem] max-lg:-mx-4 sm:max-lg:top-[5.8125rem] max-lg:rounded-none max-lg:border-b max-lg:border-[var(--border)] max-lg:p-1.5 max-sm:-mx-4 sm:max-lg:-mx-6 lg:sticky lg:top-24 lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto lg:pt-6"
+        >
+          <nav aria-label="On this page" className="flex flex-col gap-5 max-lg:flex-row max-lg:gap-1 max-lg:overflow-x-auto max-lg:[scrollbar-width:none]">
+            <div className="flex flex-col gap-1 max-lg:contents">
               <p className={navLabel}>Report</p>
               {navItem("overview", "Overview", LayoutDashboard)}
+              {navItem("dashboard", "Dashboard", ChartColumn)}
             </div>
-            <div className="relative flex flex-col gap-1">
+            <div className="relative flex flex-col gap-1 max-lg:contents">
               <span aria-hidden="true" className="absolute bottom-6 left-7 top-12 hidden w-0.5 rounded-sm bg-[var(--border)] lg:block" />
               <p className={navLabel}>Impact areas</p>
-              <div className="grid grid-cols-2 gap-1 max-[23rem]:grid-cols-1 lg:grid-cols-1">
+              <div className="grid gap-1 max-lg:contents">
                 {AREAS.map((item, index) => navItem(item.id, item.label, item.icon, index + 1))}
               </div>
             </div>
-            <div className="flex flex-col gap-1">
+            <div className="flex flex-col gap-1 max-lg:contents">
               <p className={navLabel}>Learning</p>
               {navItem("learning", "Learning and insights", Lightbulb)}
             </div>
+            <div className="contents lg:hidden">{navItem("definitions", "How we measure", BookOpen)}</div>
           </nav>
           <div className="relative isolate hidden flex-col gap-3 overflow-hidden rounded-[var(--radius-card)] bg-[var(--brand-deep)] p-6 text-[var(--brand-foreground)] lg:flex">
             <span aria-hidden="true" className="absolute -right-14 -top-12 -z-10 size-[11.25rem] rounded-full border-[1.375rem] border-[var(--brand)]" />
@@ -230,12 +274,12 @@ export function ImpactReport() {
         </aside>
 
         {/* Report */}
-        <div id="overview" data-report-section className="impact-report__body flex min-w-0 flex-col gap-6">
+        <div id="overview" className="impact-report__body flex min-w-0 flex-col gap-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <nav aria-label="Breadcrumb" className="text-sm text-[var(--muted-foreground)]">
               <ol className="flex items-center gap-2">
                 <li>
-                  <Link href="/" className="font-semibold text-[var(--brand-text)] underline">
+                  <Link href="/" className="inline-flex min-h-6 items-center font-semibold text-[var(--brand-text)] underline">
                     Home
                   </Link>
                 </li>
@@ -253,7 +297,7 @@ export function ImpactReport() {
                 <Pill tone="warn" className="text-xs tracking-[0.04em]">SAMPLE DATA</Pill>
               </div>
               <p className="text-[var(--muted-foreground)]">
-                How the network is growing, who it reaches and what is changing in workplaces, for members, partners and funders. Financial year 2025/26. Last updated 31 October 2026.
+                How the network is growing, who it reaches and what is changing in workplaces, for members, partners and funders. Financial year 2025/26, July 2025 to June 2026. Last updated 31 October 2026.
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
@@ -281,7 +325,7 @@ export function ImpactReport() {
           <form aria-label="Filters" onSubmit={(event) => event.preventDefault()} className="report-filters flex flex-col gap-3 rounded-[var(--radius-card)] bg-[var(--card)] p-4">
             <div className="flex flex-wrap items-end gap-3">
               <label className={LABEL}>
-                Months on charts
+                Reporting period
                 <span className="relative block">
                   <select value={period} onChange={(event) => setPeriod(event.target.value as typeof period)} className={SELECT}>
                     {PERIODS.map((option) => (
@@ -315,6 +359,30 @@ export function ImpactReport() {
                   <Briefcase aria-hidden="true" className="pointer-events-none absolute left-[0.9375rem] top-[0.8125rem] size-[1.125rem] text-[var(--brand-text)]" />
                 </span>
               </label>
+              <label className={LABEL}>
+                Region
+                <span className="relative block">
+                  <select value={region} onChange={(event) => setRegion(event.target.value)} className={SELECT}>
+                    <option value="all">All regions</option>
+                    {MEMBERS_BY_REGION.map((option) => (
+                      <option key={option.label} value={option.label}>{option.label}</option>
+                    ))}
+                  </select>
+                  <MapPin aria-hidden="true" className="pointer-events-none absolute left-[0.9375rem] top-[0.8125rem] size-[1.125rem] text-[var(--brand-text)]" />
+                </span>
+              </label>
+              <label className={LABEL}>
+                Member type
+                <span className="relative block">
+                  <select value={memberType} onChange={(event) => setMemberType(event.target.value)} className={SELECT}>
+                    <option value="all">All member types</option>
+                    {MEMBERS_BY_TYPE.map((option) => (
+                      <option key={option.label} value={option.label}>{option.label}</option>
+                    ))}
+                  </select>
+                  <Building2 aria-hidden="true" className="pointer-events-none absolute left-[0.9375rem] top-[0.8125rem] size-[1.125rem] text-[var(--brand-text)]" />
+                </span>
+              </label>
               <Button
                 type="button"
                 variant="ghost"
@@ -322,6 +390,8 @@ export function ImpactReport() {
                   setPeriod("all");
                   setArea("all");
                   setSector("all");
+                  setRegion("all");
+                  setMemberType("all");
                 }}
                 className="rounded-[var(--radius-tile)] text-base font-bold text-[var(--highlight-text)]"
               >
@@ -329,9 +399,8 @@ export function ImpactReport() {
               </Button>
             </div>
             <p role="status" className="pl-1 text-sm text-[var(--muted-foreground)]">
-              {filtered
-                ? `Showing ${area === "all" ? "all impact areas" : `${AREAS.find((a) => a.id === area)?.label} only`}. Months apply to the two monthly charts; sector applies to the two sector charts. Other figures cover the full period.`
-                : "Months apply to the two monthly charts; sector applies to the two sector charts. Other figures cover the full period."}
+              {`Showing ${periodLabel}, ${area === "all" ? "all impact areas" : `${AREAS.find((a) => a.id === area)?.label} only`}. Filters change the headline tiles and every chart at once. Website, partner and report-use charts have no member category, so they follow the period only.`}
+              {categorised && view.active < 5 ? " This group is very small in the sample, so many figures round to zero." : ""}
             </p>
           </form>
 
@@ -341,7 +410,7 @@ export function ImpactReport() {
               <Tile icon={Zap} tone="highlight" />
               <div>
                 <h2 id="glance-heading" className="text-2xl font-bold">At a glance</h2>
-                <p className="mt-1 text-sm text-[var(--on-brand-muted)]">Four things to know about this period.</p>
+                <p className="mt-1 text-sm text-[var(--on-brand-muted)]">Four things to know about the full year, whatever the filters show.</p>
               </div>
             </div>
             <ul className="grid gap-3 [grid-template-columns:repeat(auto-fit,minmax(min(13.75rem,100%),1fr))]">
@@ -400,85 +469,183 @@ export function ImpactReport() {
           {/* Headline indicators */}
           <section id="headline" aria-labelledby="headline-heading" className="report-headline flex flex-col gap-4">
             <h2 id="headline-heading" ref={headline} tabIndex={-1} className="text-2xl font-bold focus:outline-none">Headline indicators</h2>
+            {narrowed ? <p className="text-sm text-[var(--muted-foreground)]">Targets and year-on-year changes apply to the full, unfiltered year, so they are hidden while filters are on.</p> : null}
             <ul className="grid gap-6 [grid-template-columns:repeat(auto-fit,minmax(min(15.625rem,100%),1fr))]">
               <li className="relative isolate flex flex-col gap-4 overflow-hidden rounded-[var(--radius-card)] bg-[var(--brand)] p-6 text-[var(--brand-foreground)] shadow-[var(--shadow-lift)]">
                 <span aria-hidden="true" className="absolute -bottom-28 -right-20 -z-10 size-[13.75rem] rounded-full border-[1.75rem] border-[var(--on-brand-ring)]" />
                 <div className="flex items-start justify-between">
                   <Tile icon={Users} tone="white" size="lg" />
-                  <Delta value={9.8} />
+                  {narrowed ? null : <Delta value={9.8} />}
                 </div>
                 <p className="font-bold">Active members</p>
                 <div className="flex flex-wrap items-baseline gap-3">
-                  <span className="font-title text-4xl font-bold leading-none">428</span>
-                  <span className="text-sm text-[var(--on-brand-muted)]">vs previous period</span>
+                  <span className="font-title text-4xl font-bold leading-none">{count(view.active)}</span>
+                  {narrowed ? null : <span className="text-sm text-[var(--on-brand-muted)]">vs previous period</span>}
                 </div>
-                <div className="flex flex-col gap-2">
-                  <ProgressBar pct={95} token="--on-brand-tile" track="bg-[var(--on-brand-ring)]" />
-                  <span className="text-sm">95% of target (450)</span>
-                </div>
+                <p className="text-sm">{ACTIVE_DESCRIPTION}</p>
+                <p className="flex items-center gap-2 text-sm text-[var(--on-brand-muted)]">
+                  <CalendarDays aria-hidden="true" className="size-4 shrink-0" />
+                  {periodLabel}
+                </p>
+                {narrowed ? null : (
+                  <div className="flex flex-col gap-2">
+                    <ProgressBar pct={95} token="--on-brand-tile" track="bg-[var(--on-brand-ring)]" />
+                    <span className="text-sm">95% of target (450)</span>
+                  </div>
+                )}
               </li>
               {KPIS.map((kpi) => (
                 <Card as="li" key={kpi.id} className="flex flex-col gap-4">
                   <div className="flex items-start justify-between">
                     <Tile icon={KPI_ICONS[kpi.id]} size="lg" />
-                    <Delta value={kpi.delta} />
+                    {narrowed ? null : <Delta value={kpi.delta} />}
                   </div>
                   <p className="font-bold">{kpi.label}</p>
                   <div className="flex flex-wrap items-baseline gap-3">
-                    <span className="font-title text-4xl font-bold leading-none">{kpi.value}</span>
-                    <span className="text-sm text-[var(--muted-foreground)]">vs previous period</span>
+                    <span className="font-title text-4xl font-bold leading-none">{count(KPI_VALUES[kpi.id])}</span>
+                    {narrowed ? null : <span className="text-sm text-[var(--muted-foreground)]">vs previous period</span>}
                   </div>
-                  <div className="flex flex-col gap-2">
-                    <ProgressBar pct={kpi.pct} token={kpi.delta < 0 ? "--highlight" : "--data-2"} />
-                    <span className="text-sm text-[var(--muted-foreground)]">{kpi.target}</span>
-                  </div>
+                  <p className="text-sm">{kpi.description}</p>
+                  <p className="flex items-center gap-2 text-sm text-[var(--muted-foreground)]">
+                    <CalendarDays aria-hidden="true" className="size-4 shrink-0" />
+                    {periodLabel}
+                  </p>
+                  {narrowed ? null : (
+                    <div className="flex flex-col gap-2">
+                      <ProgressBar pct={kpi.pct} token={kpi.delta < 0 ? "--highlight" : "--data-2"} />
+                      <span className="text-sm text-[var(--muted-foreground)]">{kpi.target}</span>
+                    </div>
+                  )}
                 </Card>
               ))}
             </ul>
+          </section>
+
+          {/* Dashboard */}
+          <section id="dashboard" data-report-section aria-labelledby="dashboard-heading" className="report-dashboard flex flex-col gap-4">
+            <h2 id="dashboard-heading" className="text-2xl font-bold">Dashboard</h2>
+            <p className="text-[var(--muted-foreground)]">How results change over time and who they reach. Every chart here follows the filters above.</p>
+
+            <p id="trends-label" className={GROUP_LABEL}>Trends</p>
+            <div role="group" aria-labelledby="trends-label" className="grid gap-6 lg:grid-cols-2">
+              <Figure
+                icon={TrendingUp}
+                title="Members over time"
+                summary={`Membership grew ${growth}% from ${firstMonth.month} to ${lastMonth.month}, from ${count(view.first)} to ${count(view.active)} members.`}
+                csvName="kbdn-members-over-time.csv"
+                table={{ headers: ["Month", "Total members"], rows: months.map((m) => [m.month, m.total]) }}
+              >
+                <MonthChart data={months.map((m) => ({ month: m.month, value: m.total }))} unit="members" shape="line" />
+              </Figure>
+              <Figure
+                icon={UserPlus}
+                title="New members by month"
+                summary={`${count(view.fresh)} organisations joined in the period. ${topFresh.month} was the strongest month, with ${count(topFresh.fresh)}.`}
+                csvName="kbdn-new-members-by-month.csv"
+                table={{ headers: ["Month", "New members"], rows: months.map((m) => [m.month, m.fresh]) }}
+              >
+                <MonthChart data={months.map((m) => ({ month: m.month, value: m.fresh }))} unit="new members" shape="bars" />
+              </Figure>
+              <Figure
+                icon={CalendarCheck}
+                title="Events by month"
+                summary={`${count(view.events)} trainings and events in the period. ${topEvents.month} was the busiest month, with ${topEvents.events}.`}
+                csvName="kbdn-events-by-month.csv"
+                table={{ headers: ["Month", "Trainings and events"], rows: months.map((m) => [m.month, m.events]) }}
+              >
+                <MonthChart data={months.map((m) => ({ month: m.month, value: m.events }))} unit="events" shape="bars" />
+              </Figure>
+              <Figure
+                icon={Users}
+                title="Participants by month"
+                summary={`${count(view.people)} participants in the period. ${topPeople.month} drew the most, with ${count(topPeople.people)}.`}
+                csvName="kbdn-participants-by-month.csv"
+                table={{ headers: ["Month", "Participants"], rows: months.map((m) => [m.month, m.people]) }}
+              >
+                <MonthChart data={months.map((m) => ({ month: m.month, value: m.people }))} unit="participants" shape="line" />
+              </Figure>
+            </div>
+
+            <p id="breakdowns-label" className={GROUP_LABEL}>Breakdowns</p>
+            <div role="group" aria-labelledby="breakdowns-label" className="grid gap-6 lg:grid-cols-2">
+              <Figure
+                icon={Briefcase}
+                title="Participants by sector"
+                summary={`${topPeopleSector.label} has the most participants, with ${count(topPeopleSector.value)} of ${count(view.people)}.`}
+                csvName="kbdn-participants-by-sector.csv"
+                table={{ headers: ["Sector", "Participants"], rows: view.peopleBySector.map((row) => [row.label, row.value]) }}
+              >
+                <BarChart rows={view.peopleBySector} unit="participants" columns />
+              </Figure>
+              <Figure
+                icon={MapPin}
+                title="Members by region"
+                summary={`${topRegion.label} has the most members, with ${count(topRegion.value)} of ${count(view.active)}.`}
+                csvName="kbdn-members-by-region.csv"
+                table={{ headers: ["Region", "Members"], rows: view.membersByRegion.map((row) => [row.label, row.value]) }}
+              >
+                <BarChart rows={view.membersByRegion} unit="members" />
+              </Figure>
+              <Figure
+                icon={Building2}
+                title="Members by member type"
+                summary={`${topType.label} is the largest member type, with ${count(topType.value)} of ${count(view.active)} members.`}
+                csvName="kbdn-members-by-type.csv"
+                table={{ headers: ["Member type", "Members"], rows: view.membersByType.map((row) => [row.label, row.value]) }}
+              >
+                <BarChart rows={view.membersByType} unit="members" />
+              </Figure>
+              <Figure
+                icon={Tags}
+                title="Commitments by inclusion category"
+                summary={`${topCategory.label} is the most common commitment, with ${count(topCategory.value)} of ${count(view.commitments)}.`}
+                csvName="kbdn-commitments-by-category.csv"
+                table={{ headers: ["Inclusion category", "Commitments"], rows: view.commitmentsByCategory.map((row) => [row.label, row.value]) }}
+              >
+                <BarChart rows={view.commitmentsByCategory} unit="commitments" />
+              </Figure>
+            </div>
+
+            <p id="use-label" className={GROUP_LABEL}>How this report is used</p>
+            <p className="flex items-start gap-2 text-sm text-[var(--muted-foreground)]">
+              <Info aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
+              How this report could be used. The figures are invented: this demonstration tracks no visitors and sets no cookies.
+            </p>
+            <div role="group" aria-labelledby="use-label" className="grid gap-6 lg:grid-cols-2">
+              <Figure
+                icon={MousePointerClick}
+                title="How this report is used"
+                summary={`Sample figures: the report was opened ${count(view.views)} times. Filters were the most used tool, applied ${count(view.actions[0].value)} times, and charts were read as tables ${count(view.actions[1].value)} times.`}
+                csvName="kbdn-report-use.csv"
+                table={{ headers: ["Action", "Count"], rows: view.actions.map((row) => [row.label, row.value]) }}
+              >
+                <BarChart rows={view.actions} unit="times" />
+              </Figure>
+              <Figure
+                icon={Eye}
+                title="Most-read impact areas"
+                summary="Sample figures: membership drew the largest share of reading, at 27%, followed by the workplan at 22%."
+                csvName="kbdn-most-read-areas.csv"
+                table={{ headers: ["Impact area", "Share of reading (%)", "Report views"], rows: view.reads.map((row) => [row.label, row.pct, row.value]) }}
+              >
+                <BarChart rows={view.reads.map((row) => ({ label: row.label, value: row.pct }))} unit="of reading" suffix="%" />
+              </Figure>
+            </div>
           </section>
 
           {/* 1 Membership */}
           {shows("membership") ? (
             <section id="membership" data-report-section aria-labelledby="membership-heading" className="report-area flex flex-col gap-6 pt-6">
               <AreaHeading id="membership-heading" number={1} icon={Users} title="Membership growth and engagement" lead="How is the network growing and how active are members?" />
-              <div className="grid gap-6 xl:grid-cols-3">
-                <Figure
-                  className="xl:col-span-2"
-                  icon={TrendingUp}
-                  title="Members over time"
-                  summary={`Membership grew ${growth}% from ${firstMonth.month} to ${lastMonth.month} 2026, from ${firstMonth.total} to ${lastMonth.total} members, led by financial services.`}
-                  csvName="kbdn-members-over-time.csv"
-                  table={{ headers: ["Month", "Total members", "New members"], rows: months.map((m) => [m.month, m.total, m.fresh]) }}
-                  legend={
-                    <ul className="flex flex-wrap items-center gap-4 text-sm font-semibold text-[var(--muted-foreground)]">
-                      <li className="flex items-center gap-2"><span aria-hidden="true" className="chart-mark h-[3px] w-3.5 rounded-sm bg-[var(--data-2)]" />Total members (left axis)</li>
-                      <li className="flex items-center gap-2"><Swatch token="--data-4" />New members (right axis)</li>
-                    </ul>
-                  }
-                >
-                  <MembersChart data={months} />
-                </Figure>
-
-                <Figure
-                  icon={Briefcase}
-                  title="Members by sector"
-                  summary={pickedMembers ? `${pickedMembers.label} has ${pickedMembers.value} of the 428 active members.` : "Financial services is the largest group, with 92 of the 428 active members."}
-                  csvName="kbdn-members-by-sector.csv"
-                  table={{ headers: ["Sector", "Members"], rows: sectorRows.map((row) => [row.label, row.value]) }}
-                >
-                  <ul className="flex flex-col gap-4">
-                    {sectorRows.map((row) => (
-                      <li key={row.label} className="flex flex-col gap-2">
-                        <div className="flex justify-between gap-3 text-sm font-bold">
-                          <span>{row.label}</span>
-                          <span>{row.value}</span>
-                        </div>
-                        <ProgressBar pct={(row.value / 92) * 100} token={row.token} height="h-2.5" />
-                      </li>
-                    ))}
-                  </ul>
-                </Figure>
-              </div>
+              <Figure
+                icon={Briefcase}
+                title="Members by sector"
+                summary={`${topSector.label} is the largest group shown, with ${count(topSector.value)} of the ${count(view.active)} active members.`}
+                csvName="kbdn-members-by-sector.csv"
+                table={{ headers: ["Sector", "Members"], rows: view.membersBySector.map((row) => [row.label, row.value]) }}
+              >
+                <BarChart rows={view.membersBySector} unit="members" columns />
+              </Figure>
               <ul className="grid gap-6 [grid-template-columns:repeat(auto-fit,minmax(min(12.5rem,100%),1fr))]">
                 {ENGAGEMENT.map((item, index) => (
                   <FactCard key={item.label} icon={ENGAGEMENT_ICONS[index]} {...item} />
@@ -495,37 +662,37 @@ export function ImpactReport() {
                 <Figure
                   icon={CalendarDays}
                   title="Participants by quarter"
-                  summary="1,955 people took part across 38 sessions in FY 2025/26. Q4 was the busiest quarter, with 640 people across 13 sessions."
+                  summary={`${count(view.people)} people took part across ${count(view.events)} sessions. ${topQuarter.quarter} was the busiest quarter shown, with ${count(topQuarter.people)} people across ${topQuarter.sessions} sessions.`}
                   csvName="kbdn-participants-by-quarter.csv"
-                  table={{ headers: ["Quarter", "Participants", "Sessions"], rows: QUARTERS.map((q) => [q.quarter, q.people, q.sessions]) }}
+                  table={{ headers: ["Quarter", "Participants", "Sessions"], rows: view.quarters.map((q) => [q.quarter, q.people, q.sessions]) }}
                 >
-                  <QuarterChart data={QUARTERS} />
+                  <QuarterChart data={view.quarters} />
                 </Figure>
 
                 <Figure
                   icon={Accessibility}
                   title="Participants by profile"
-                  summary="54% of participants were women, 38% were persons with disabilities and 61% were member staff."
+                  summary={`Of ${count(view.people)} participants, 54% were women, 38% were persons with disabilities and 61% were member staff.`}
                   csvName="kbdn-participants-by-profile.csv"
                   table={{
-                    headers: ["Group", "Share of participants (%)"],
-                    rows: PROFILES.flatMap((profile) => profile.parts.map(([label, pct]) => [`${profile.title}: ${label}`, pct])),
+                    headers: ["Group", "Share of participants (%)", "Participants"],
+                    rows: view.profiles.flatMap((profile) => profile.parts.map((part) => [`${profile.title}: ${part.label}`, part.pct, part.value])),
                   }}
                 >
                   <div className="flex flex-col gap-5">
-                    {PROFILES.map((profile) => (
+                    {view.profiles.map((profile) => (
                       <div key={profile.title} className="flex flex-col gap-3">
                         <p className="text-sm font-extrabold">{profile.title}</p>
                         <div aria-hidden="true" className="flex h-3.5 gap-1">
-                          {profile.parts.map(([label, pct], index) => (
-                            <div key={label} className="chart-mark rounded-full" style={{ width: `${pct}%`, backgroundColor: `var(${["--data-1", "--data-4", "--data-6"][index]})` }} />
+                          {profile.parts.map((part, index) => (
+                            <div key={part.label} className="chart-mark rounded-full" style={{ width: `${part.pct}%`, backgroundColor: `var(${["--data-1", "--data-4", "--data-6"][index]})` }} />
                           ))}
                         </div>
                         <ul className="flex flex-wrap gap-x-4 gap-y-2 text-sm text-[var(--muted-foreground)]">
-                          {profile.parts.map(([label, pct], index) => (
-                            <li key={label} className="flex items-center gap-2">
+                          {profile.parts.map((part, index) => (
+                            <li key={part.label} className="flex items-center gap-2">
                               <Swatch token={["--data-1", "--data-4", "--data-6"][index]} />
-                              {label} <strong className="text-[var(--foreground)]">{pct}%</strong>
+                              {part.label} <strong className="text-[var(--foreground)]">{part.pct}%</strong>
                             </li>
                           ))}
                         </ul>
@@ -588,15 +755,15 @@ export function ImpactReport() {
                 <Figure
                   icon={Handshake}
                   title="Inclusion commitments by sector"
-                  summary={pickedCommitment ? `${pickedCommitment.label} accounts for ${pickedCommitment.value} of the 68 employer commitments.` : "Financial services made the most of the 68 employer commitments, with 18, followed by manufacturing with 14."}
+                  summary={sector === "all" ? `${topCommitment.label} made the most of the ${count(view.commitments)} employer commitments, with ${count(topCommitment.value)}.` : `${sector} made ${count(view.commitments)} employer commitments in this view.`}
                   csvName="kbdn-commitments-by-sector.csv"
-                  table={{ headers: ["Sector", "Commitments"], rows: COMMITMENTS.map((row) => [row.label, row.value]) }}
+                  table={{ headers: ["Sector", "Commitments"], rows: view.commitmentsBySector.map((row) => [row.label, row.value]) }}
                 >
                   <div className="flex flex-wrap items-center gap-6">
-                    <Donut size={200} thickness={22} segments={COMMITMENTS} centre={String(pickedCommitment?.value ?? 68)} caption="commitments" selected={pickedCommitment?.label} />
+                    <Donut size={200} thickness={22} segments={sector === "all" ? view.commitmentsBySector : COMMITMENTS} centre={count(view.commitments)} caption="commitments" selected={sector === "all" ? undefined : sector} />
                     <ul className="flex flex-[1_1_12.5rem] flex-col gap-3">
-                      {COMMITMENTS.map((row) => (
-                        <li key={row.label} className={`flex items-center gap-3 ${pickedCommitment && pickedCommitment !== row ? "text-[var(--muted-foreground)]" : ""}`}>
+                      {view.commitmentsBySector.map((row) => (
+                        <li key={row.label} className="flex items-center gap-3">
                           <Swatch token={row.token} round={false} />
                           <span className="flex-1 font-semibold">{row.label}</span>
                           <span className="font-extrabold">{row.value}</span>
@@ -744,21 +911,11 @@ export function ImpactReport() {
                 <Figure
                   icon={Handshake}
                   title="Partnerships"
-                  summary="81 active partners. More than half, 42, are in the private sector."
+                  summary={`${count(view.partnerTotal)} active partners at the end of the period. ${topPartner.label} is the largest group, with ${count(topPartner.value)}.`}
                   csvName="kbdn-partnerships.csv"
-                  table={{ headers: ["Partner type", "Partners"], rows: PARTNERS.map((row) => [row.label, row.value]) }}
+                  table={{ headers: ["Partner type", "Partners"], rows: view.partners.map((row) => [row.label, row.value]) }}
                 >
-                  <ul className="flex flex-col gap-3">
-                    {PARTNERS.map((row) => (
-                      <li key={row.label} className="flex flex-col gap-2">
-                        <div className="flex justify-between gap-2 text-sm font-bold">
-                          <span>{row.label}</span>
-                          <span>{row.value}</span>
-                        </div>
-                        <ProgressBar pct={(row.value / 42) * 100} token={row.token} />
-                      </li>
-                    ))}
-                  </ul>
+                  <BarChart rows={view.partners} unit="partners" />
                 </Figure>
 
                 <Card className="flex flex-col gap-4">
@@ -792,7 +949,7 @@ export function ImpactReport() {
               <AreaHeading id="website-heading" number={6} icon={Globe} title="Website analytics and engagement" lead="Who is reading and using what we publish?" />
               <ul className="grid gap-6 [grid-template-columns:repeat(auto-fit,minmax(min(13rem,100%),1fr))]">
                 {WEB.map((item, index) => (
-                  <FactCard key={item.label} icon={WEB_ICONS[index]} label={item.label} value={item.value} note="vs previous period" aside={<Delta value={item.delta} />} />
+                  <FactCard key={item.label} icon={WEB_ICONS[index]} label={item.label} value={item.value} note="Full year, vs previous year" aside={<Delta value={item.delta} />} />
                 ))}
               </ul>
               <div className="grid gap-6 xl:grid-cols-3">
@@ -805,8 +962,8 @@ export function ImpactReport() {
                   table={{ headers: ["Month", "Visits", "Unique visitors"], rows: months.map((m) => [m.month, m.visits, m.unique]) }}
                   legend={
                     <ul className="flex flex-wrap items-center gap-4 text-sm font-semibold text-[var(--muted-foreground)]">
-                      <li className="flex items-center gap-2"><Swatch token="--data-4" />Visits</li>
-                      <li className="flex items-center gap-2"><Swatch token="--data-2" />Unique visitors</li>
+                      <li className="flex items-center gap-2"><span aria-hidden="true" className="chart-mark h-[3px] w-5 rounded-sm bg-[var(--data-2)]" />Visits (solid line, circles)</li>
+                      <li className="flex items-center gap-2"><span aria-hidden="true" className="chart-mark h-0 w-5 border-t-[3px] border-dashed border-[var(--data-4)]" />Unique visitors (dashed line, squares)</li>
                     </ul>
                   }
                 >
@@ -829,29 +986,18 @@ export function ImpactReport() {
                 <Figure
                   icon={Share2}
                   title="Traffic sources"
-                  summary="Search brings the most visitors, at 46%, followed by direct visits at 28%."
+                  summary={`Of ${count(view.visits)} visits, search brings the most, at 46%, followed by direct visits at 28%.`}
                   csvName="kbdn-traffic-sources.csv"
-                  table={{ headers: ["Source", "Share of visits (%)"], rows: TRAFFIC.map((row) => [row.label, row.value]) }}
+                  table={{ headers: ["Source", "Share of visits (%)", "Visits"], rows: TRAFFIC.map((row) => [row.label, row.value, Math.round((view.visits * row.value) / 100)]) }}
                 >
-                  <ul className="flex flex-col gap-4">
-                    {TRAFFIC.map((row, index) => (
-                      <li key={row.label} className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                        <span className="flex w-40 shrink-0 items-center gap-3 text-sm font-bold">
-                          <Tile icon={TRAFFIC_ICONS[index]} />
-                          {row.label}
-                        </span>
-                        <div className="min-w-24 flex-1"><ProgressBar pct={row.value} token="--data-3" height="h-3" /></div>
-                        <span className="w-10 shrink-0 text-right text-sm font-extrabold">{row.value}%</span>
-                      </li>
-                    ))}
-                  </ul>
+                  <BarChart rows={[...TRAFFIC]} unit="of visits" suffix="%" />
                 </Figure>
                 <Figure
                   icon={Monitor}
                   title="Devices"
-                  summary="Most visitors use a phone: 64% on mobile, 31% on desktop and 5% on tablet."
+                  summary={`Of ${count(view.visits)} visits, most use a phone: 64% on mobile, 31% on desktop and 5% on tablet.`}
                   csvName="kbdn-devices.csv"
-                  table={{ headers: ["Device", "Share of visits (%)"], rows: DEVICES.map((row) => [row.label, row.value]) }}
+                  table={{ headers: ["Device", "Share of visits (%)", "Visits"], rows: DEVICES.map((row) => [row.label, row.value, Math.round((view.visits * row.value) / 100)]) }}
                 >
                   <div className="flex flex-wrap items-center gap-6">
                     <Donut size={150} thickness={20} segments={DEVICES} centre="64%" />
@@ -879,7 +1025,7 @@ export function ImpactReport() {
               </span>
               <div>
                 <h2 id="learning-heading" className="text-2xl font-bold">Learning and insights</h2>
-                <p className="mt-1 text-[var(--muted-foreground)]">What we are learning, and what we will do differently.</p>
+                <p className="mt-1 text-[var(--muted-foreground)]">Briefs, lessons and impact stories, each linked to the indicator it relates to.</p>
               </div>
             </div>
             <div className="grid gap-6 [grid-template-columns:repeat(auto-fit,minmax(min(16.25rem,100%),1fr))]">
@@ -888,16 +1034,22 @@ export function ImpactReport() {
                 const Icon = LEARNING_ICONS[item.tone];
                 return (
                   <article key={item.title} className={`flex flex-col gap-3 rounded-[var(--radius-card)] p-6 ${onBrand ? "bg-[var(--brand-deep)] text-[var(--brand-foreground)]" : "bg-[var(--card)]"}`}>
+                    <p className={`text-xs font-extrabold uppercase tracking-[0.06em] ${onBrand ? "text-[var(--on-brand-muted)]" : "text-[var(--muted-foreground)]"}`}>{item.kind}</p>
                     <Pill tone={item.tone} className="self-start text-xs uppercase tracking-[0.06em]">
                       <Icon aria-hidden="true" className="size-[0.9375rem]" />
                       {item.tag}
                     </Pill>
                     <h3 className="text-xl font-bold leading-[1.3]">{item.title}</h3>
                     <p className={onBrand ? "text-[var(--on-brand-muted)]" : "text-[var(--muted-foreground)]"}>{item.text}</p>
-                    <Link href="/resources" className={`mt-auto inline-flex min-h-11 items-center font-bold underline underline-offset-4 ${onBrand ? "" : "text-[var(--brand-text)]"}`}>
-                      Find learning briefs in Resources
-                      <span className="sr-only"> about {item.title.toLowerCase()}</span>
-                    </Link>
+                    <div className="mt-auto flex flex-col items-start">
+                      <a href={`#${item.indicator.target}`} onClick={() => reveal(item.indicator.target)} className={`inline-flex min-h-11 items-center font-bold underline underline-offset-4 ${onBrand ? "" : "text-[var(--brand-text)]"}`}>
+                        Related indicator: {item.indicator.label}
+                      </a>
+                      <Link href={item.link.href} className={`inline-flex min-h-11 items-center font-bold underline underline-offset-4 ${onBrand ? "" : "text-[var(--brand-text)]"}`}>
+                        {item.link.label}
+                        <span className="sr-only"> about {item.title.toLowerCase()}</span>
+                      </Link>
+                    </div>
                   </article>
                 );
               })}
@@ -905,7 +1057,7 @@ export function ImpactReport() {
           </section>
 
           {/* Definitions */}
-          <section id="definitions" data-report-section aria-labelledby="definitions-heading" className="report-definitions pt-6">
+          <section id="definitions" aria-labelledby="definitions-heading" className="report-definitions pt-6">
             <Card as="div" className="grid gap-8 lg:grid-cols-2">
               <div>
                 <h2 id="definitions-heading" className="flex items-center gap-3 text-2xl font-bold">

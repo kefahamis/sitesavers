@@ -58,9 +58,9 @@ export function UtilityBar() {
           </li>
         </ul>
 
-        <p className="site-utility__notice min-w-0 flex-1 truncate text-xs text-[var(--brand-foreground)]/75 lg:text-right">{t.demoNotice}</p>
+        <p className="site-utility__notice min-w-0 text-xs text-[var(--brand-foreground)]/75 max-lg:order-last max-lg:basis-full lg:flex-1 lg:truncate lg:text-right">{t.demoNotice}</p>
 
-        <div className="site-utility__controls flex shrink-0 items-center gap-1">
+        <div className="site-utility__controls flex shrink-0 items-center gap-1 max-lg:ml-auto">
           <Languages aria-hidden="true" className="size-3.5 text-[var(--brand-foreground)]/65" />
           <label htmlFor="language" className="sr-only">
             {t.language}

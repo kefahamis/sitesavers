@@ -26,7 +26,7 @@ DOM audit in the browser rather than by eye:
 | Justified text blocks | 12 | 0. Justified text creates rivers of white space and is harder to track. |
 | Accessibility **overlay** widget (Readabler) | present | None. The proposal rules overlays out; the work belongs in the markup. |
 | Member logos | in a carousel | A pausable rail plus a full, static member table on the Membership page. |
-| Impact figures | none published | A report with six headline indicators, nine charts, tables and CSV export. |
+| Impact figures | none published | A report with six headline indicators, eighteen filterable charts, tables and CSV export. |
 | Hero | a black band with no content | Mission, two actions and live figures above the fold. |
 | `<title>` | "Kenya Business and Disability Network – Kenya Business and Disability Network" | Unique, templated per page. |
 | Navigation | "CALENDER" | Spelling corrected; section order follows the task an employer is doing. |
@@ -165,9 +165,8 @@ Audited across all 11 pages with a DOM script: **0** vague link texts, **0** ima
 with exactly one `<h1>`. The one "unlabelled input" the audit reports is Radix's
 `aria-hidden`, `tabindex="-1"` proxy input behind the checkbox — not a real control.
 
-Not verified in this session: screen-reader passes (NVDA/VoiceOver/TalkBack), 400% zoom, and
-mobile viewport emulation. Responsive behaviour is built on Tailwind breakpoints and reviewed
-in code, not measured on a device.
+Not verified: screen-reader passes (NVDA/VoiceOver/TalkBack), 400% zoom and real devices.
+Every page was audited in phone and tablet emulation at 320, 360, 390 and 768px.
 
 ## Project structure
 

@@ -44,7 +44,14 @@ function near(a: string, b: string) {
 const INDEX = (
   [
     ["Active members", "Headline indicators", "headline", "active members growth"],
-    ["Members over time", "1, Membership", "membership", "members new joined growth"],
+    ["Members over time", "Dashboard, trends", "dashboard", "members new joined growth trend"],
+    ["New members by month", "Dashboard, trends", "dashboard", "members new joined month trend"],
+    ["Events by month", "Dashboard, trends", "dashboard", "events training sessions month trend"],
+    ["Participants by month", "Dashboard, trends", "dashboard", "participants training reach month trend"],
+    ["Participants by sector", "Dashboard, breakdowns", "dashboard", "participants sector"],
+    ["Members by region", "Dashboard, breakdowns", "dashboard", "members region county nairobi coast rift western nyanza central eastern"],
+    ["Members by member type", "Dashboard, breakdowns", "dashboard", "members type employer enterprise sme public"],
+    ["Commitments by inclusion category", "Dashboard, breakdowns", "dashboard", "commitments inclusion category recruitment accommodation accessible policy awareness"],
     ["Members by sector", "1, Membership", "membership", "members sector financial manufacturing ict hospitality health"],
     ["Event attendance and newsletter", "1, Membership", "membership", "attendance events newsletter subscribers engagement"],
     ["Participants by quarter", "2, Training", "training", "training participants quarter reach"],
@@ -59,6 +66,7 @@ const INDEX = (
     ["Knowledge products", "5, Advocacy", "advocacy", "knowledge"],
     ["Visits over time", "6, Website", "website", "website"],
     ["Traffic sources and devices", "6, Website", "website", "website sources search social referral devices mobile desktop"],
+    ["How this report is used", "Dashboard", "dashboard", "dashboard report usage analytics filters tables downloads most read"],
     ["Learning and insights", "Learning", "learning", "learning insights lessons challenges next"],
   ] as const
 ).map(([title, section, target, keywords]) => ({
@@ -68,7 +76,7 @@ const INDEX = (
   words: normalise(`${title} ${keywords}`).split(" ").map(canon),
 }));
 
-export function ReportSearch({ onGo }: { onGo: (target: AreaId | "headline" | "learning") => void }) {
+export function ReportSearch({ onGo }: { onGo: (target: AreaId | "headline" | "dashboard" | "learning") => void }) {
   const id = useId();
   const [query, setQuery] = useState("");
 

@@ -312,7 +312,7 @@ export function Pledge() {
             <SectionTitle id="pledge-heading" eyebrow={pledge.eyebrow} title={pledge.title} tone="brand" />
             <p className="mt-5 max-w-[34rem] text-[var(--brand-foreground)]/90">{pledge.body}</p>
 
-            <div className="home-pledge__card mt-9 grid gap-6 rounded-[var(--radius-2xl)] bg-[var(--card)] p-6 text-[var(--card-foreground)] sm:grid-cols-[11rem_1fr] sm:p-[1.875rem]">
+            <div className="home-pledge__card mt-9 grid gap-6 rounded-[var(--radius-2xl)] bg-[var(--card)] p-6 text-[var(--card-foreground)] max-[22rem]:p-4 max-[22rem]:[&_a]:px-4 sm:grid-cols-[11rem_1fr] sm:p-[1.875rem]">
               <div className="relative hidden overflow-hidden rounded-[var(--radius-lg)] sm:block">
                 <Image src={PHOTOS.breakfastTable.src} alt="" fill sizes="11rem" className="object-cover" />
               </div>

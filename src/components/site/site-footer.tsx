@@ -116,7 +116,7 @@ export function SiteFooter() {
       </div>
 
       <div className="site-footer__bottom bg-[var(--brand)]">
-        <div className="mx-auto flex max-w-page wide:max-w-page-wide flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-4 text-sm sm:px-6">
+        <div className="mx-auto flex max-w-page wide:max-w-page-wide flex-wrap items-center justify-between gap-x-6 gap-y-2 py-4 pl-4 pr-24 text-sm sm:pl-6 sm:pr-28">
           <p className="text-[var(--brand-foreground)]/85">Demonstration site for a redesign proposal. Not KBDN data.</p>
           <ul className="flex gap-5">
             <li>

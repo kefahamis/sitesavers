@@ -125,14 +125,14 @@ export function AccessibilityPanel() {
   ];
 
   return (
-    <div className="fixed right-0 top-1/2 z-50 -translate-y-1/2 print:hidden">
+    <div className="fixed bottom-24 right-0 z-50 print:hidden lg:bottom-auto lg:top-1/2 lg:-translate-y-1/2">
       <button
         ref={triggerRef}
         type="button"
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((value) => !value)}
-        className="flex size-12 items-center justify-center rounded-l-[var(--radius)] bg-[var(--primary)] text-[var(--primary-foreground)] shadow-[var(--shadow-2)] transition-colors duration-[var(--duration-fast)] hover:bg-[var(--primary-hover)]"
+        className="flex size-12 items-center justify-center rounded-l-[var(--radius)] border-2 border-r-0 border-[var(--primary-foreground)] bg-[var(--primary)] text-[var(--primary-foreground)] shadow-[var(--shadow-2)] transition-colors duration-[var(--duration-fast)] hover:bg-[var(--primary-hover)]"
       >
         <Accessibility aria-hidden="true" className="size-6" />
         <span className="sr-only">{open ? t.a11y.close : t.a11y.open}</span>
@@ -144,7 +144,7 @@ export function AccessibilityPanel() {
           id={panelId}
           role="dialog"
           aria-labelledby={titleId}
-          className="absolute right-0 top-1/2 max-h-[85vh] w-[min(20rem,calc(100vw-2rem))] -translate-y-1/2 overflow-y-auto rounded-l-[var(--radius-lg)] border border-r-0 border-[var(--border-strong)] bg-[var(--card)] p-5 shadow-[var(--shadow-2)]"
+          className="absolute bottom-0 right-0 max-h-[calc(100dvh-7rem)] w-[min(20rem,calc(100vw-2rem))] overflow-y-auto lg:bottom-auto lg:top-1/2 lg:max-h-[85vh] lg:-translate-y-1/2 rounded-l-[var(--radius-lg)] border border-r-0 border-[var(--border-strong)] bg-[var(--card)] p-5 shadow-[var(--shadow-2)]"
         >
           <div className="flex items-start justify-between gap-3">
             <h2 id={titleId} className="text-base font-semibold">

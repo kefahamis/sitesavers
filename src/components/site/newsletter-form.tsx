@@ -54,7 +54,7 @@ export function NewsletterForm() {
           autoComplete="email"
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? `${hintId} ${errorId}` : hintId}
-          className="h-14 min-w-0 flex-1 rounded-full border-2 border-[var(--brand-foreground)]/60 bg-[var(--card)] px-7 text-base text-[var(--card-foreground)] aria-[invalid=true]:border-[var(--highlight)]"
+          className="h-14 min-w-0 shrink-0 rounded-full sm:flex-1 border-2 border-[var(--brand-foreground)]/60 bg-[var(--card)] px-7 text-base text-[var(--card-foreground)] aria-[invalid=true]:border-[var(--highlight)]"
         />
         <Button type="submit" variant="highlight" size="pill">
           Subscribe

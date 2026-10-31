@@ -136,7 +136,7 @@ export function Team({ showLink = true }: { showLink?: boolean } = {}) {
     >
       <Container className="flex flex-col items-center gap-14 lg:gap-[4.5rem]">
         <header className="home-team__header flex max-w-[51rem] flex-col items-center gap-5 text-center">
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-4 max-[22rem]:[&>svg]:hidden">
             <LeaderRule />
             <p className="font-title text-[0.8125rem] font-bold uppercase tracking-[0.28em] text-[var(--highlight-text)]">
               {team.eyebrow}
