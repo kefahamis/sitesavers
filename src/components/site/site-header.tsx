@@ -26,18 +26,17 @@ export function SiteHeader() {
           className="site-header__logo shrink-0 rounded-[var(--radius-sm)]"
           aria-label={`${SITE.name} — ${t.home}`}
         >
-          {/* The network's own mark, kept on white in both themes so its navy
-              wordmark never loses contrast against a dark surface. */}
-          <span className="block rounded-[var(--radius-sm)] bg-white px-3 py-2">
-            <Image
-              src={KBDN_LOGO.src}
-              alt=""
-              width={KBDN_LOGO.width}
-              height={KBDN_LOGO.height}
-              priority
-              className="h-11 w-auto sm:h-12"
-            />
-          </span>
+          {/* The network's own mark on the header itself, no tile. Its navy
+              wordmark would vanish on the dark themes, so there it is shown
+              reversed out in a single light colour. */}
+          <Image
+            src={KBDN_LOGO.src}
+            alt=""
+            width={KBDN_LOGO.width}
+            height={KBDN_LOGO.height}
+            priority
+            className="block h-11 w-auto sm:h-12 dark:brightness-0 dark:invert"
+          />
         </Link>
 
         <nav aria-label="Main" className="site-header__nav mx-auto hidden lg:block">

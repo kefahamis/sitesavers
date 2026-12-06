@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Quicksand, Urbanist } from "next/font/google";
+import { Atkinson_Hyperlegible_Next, Quicksand, Urbanist } from "next/font/google";
 
 import { AccessibilityPanel } from "@/components/site/accessibility-panel";
 import { BackToTop } from "@/components/site/back-to-top";
@@ -7,6 +7,7 @@ import { LocaleProvider } from "@/components/site/locale-provider";
 import { SkipLink, UtilityBar } from "@/components/site/utility-bar";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
+import { PREFS_PAINT_SCRIPT } from "@/lib/a11y-prefs";
 import { SITE } from "@/lib/site";
 import "./globals.css";
 
@@ -31,6 +32,22 @@ const title = Quicksand({
   display: "swap",
 });
 
+/**
+ * Readable face, used only when the visitor turns on "Readable font" in the
+ * display preferences. Atkinson Hyperlegible (Braille Institute, Open Font
+ * Licence) is drawn to keep easily confused letters apart: I l 1, O 0, b d p q.
+ * Not preloaded, so visitors who never choose it never download it.
+ */
+const readable = Atkinson_Hyperlegible_Next({
+  variable: "--font-readable",
+  subsets: ["latin"],
+  display: "swap",
+  preload: false,
+  // Next has no metrics for this face, so it cannot build a size-matched
+  // fallback; the swap is a one-off for visitors who opt in.
+  adjustFontFallback: false,
+});
+
 export const metadata: Metadata = {
   title: {
     default: `${SITE.name}`,
@@ -45,7 +62,7 @@ export const metadata: Metadata = {
  * Falls back to the operating-system preference and survives storage being
  * unavailable.
  */
-const themeScript = `(function(){try{var r=document.documentElement;var s=localStorage.getItem('kbdn-theme');var d=s?s==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.classList.toggle('dark',d);var p=JSON.parse(localStorage.getItem('kbdn-a11y')||'{}');r.dataset.textSize=p.textSize||'default';r.dataset.contrast=p.contrast||'default';r.dataset.motion=p.motion||'system';r.dataset.underlineLinks=String(p.underlineLinks===true);}catch(e){}})();`;
+const themeScript = `(function(){try{var r=document.documentElement;var s=localStorage.getItem('kbdn-theme');var d=s?s==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.classList.toggle('dark',d);${PREFS_PAINT_SCRIPT}}catch(e){}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -53,7 +70,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className={`${body.variable} ${title.variable} antialiased`}>
+      <body className={`${body.variable} ${title.variable} ${readable.variable} antialiased`}>
         <LocaleProvider>
           <SkipLink />
           <UtilityBar />

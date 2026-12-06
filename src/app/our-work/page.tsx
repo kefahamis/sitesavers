@@ -13,6 +13,7 @@ import {
 } from "@/components/site/page-shell";
 import { Button } from "@/components/ui/button";
 import { PHOTOS } from "@/data/media";
+import { CASE_STUDIES } from "@/data/more-content";
 
 export const metadata: Metadata = {
   title: "Our work",
@@ -95,9 +96,49 @@ export default function OurWorkPage() {
         </ul>
       </Section>
 
+      <Section labelledBy="case-studies-heading" className="work-cases">
+        <div id="case-studies" className="scroll-mt-28">
+          <SectionHeading
+            id="case-studies-heading"
+            eyebrow="Case studies"
+            title="What members changed, and what happened"
+            lead="Sample case studies from invented member employers. Each says what the problem was, what changed, the result, and what the member would tell another employer."
+          />
+        </div>
+        <ul className="work-cases__list mt-12 grid gap-7 lg:grid-cols-3">
+          {CASE_STUDIES.map((study) => (
+            <li key={study.id}>
+              <article aria-labelledby={`${study.id}-title`} className="work-cases__card flex h-full flex-col rounded-[var(--radius-2xl)] bg-[var(--card)] p-7 shadow-[var(--shadow-2)] ring-1 ring-[var(--border)]">
+                <p className="text-sm font-semibold uppercase tracking-wide text-[var(--highlight-text)]">
+                  {study.member} · {study.sector}
+                </p>
+                <h3 id={`${study.id}-title`} className="mt-3 text-2xl font-bold leading-snug">
+                  {study.title}
+                </h3>
+                <dl className="mt-5 flex-1 space-y-4">
+                  {[
+                    ["The problem", study.challenge],
+                    ["What changed", study.change],
+                    ["The result", study.result],
+                  ].map(([term, text]) => (
+                    <div key={term}>
+                      <dt className="font-semibold">{term}</dt>
+                      <dd className="mt-1 text-[var(--muted-foreground)]">{text}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <p className="mt-6 rounded-[var(--radius-lg)] bg-[var(--surface)] p-4 font-semibold">
+                  <span className="sr-only">Lesson for other employers: </span>
+                  &ldquo;{study.learning}&rdquo;
+                </p>
+              </article>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
       <CtaPanel
         id="evidence-heading"
-        className="pt-20 lg:pt-[7.5rem]"
         eyebrow="Where the evidence lives"
         title="Every result here is counted on the dashboard"
         body="Programme results feed the same indicators published on the dashboard, so nothing is claimed here that is not counted there."

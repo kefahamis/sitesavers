@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { CalendarDays, CircleCheck, MapPin } from "lucide-react";
 
 import { PageHeader, Section, SectionHeading } from "@/components/site/page-shell";
-import { Button } from "@/components/ui/button";
 import { EVENTS } from "@/data/content";
 import { PHOTOS } from "@/data/media";
+import { EventRegistration } from "@/features/events/event-registration";
 
 export const metadata: Metadata = {
   title: "Events",
@@ -56,18 +57,15 @@ function EventCard({ event, index, past = false }: { event: (typeof EVENTS)[numb
             </ul>
           </div>
 
-          {!past ? (
-            <div className="mt-6 flex flex-wrap items-center gap-4">
-              <Button size="pill-sm" variant={event.registrationOpen ? "highlight" : "outline"} disabled={!event.registrationOpen} className="rounded-full">
-                {event.registrationOpen ? "Register for this event" : "Registration opens soon"}
-              </Button>
-              {!event.registrationOpen ? (
-                <p className="text-sm text-[var(--muted-foreground)]">
-                  Dates are confirmed; registration opens six weeks before.
-                </p>
-              ) : null}
-            </div>
-          ) : null}
+          {past ? (
+            <p className="mt-6 text-sm">
+              <Link className="font-semibold text-[var(--primary)] underline underline-offset-4" href="/resources">
+                Recordings and transcripts<span className="sr-only"> from {event.title}</span> in the resource library
+              </Link>
+            </p>
+          ) : (
+            <EventRegistration event={event} />
+          )}
         </div>
       </article>
     </li>

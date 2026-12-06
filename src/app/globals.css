@@ -106,6 +106,20 @@
   --input: var(--indigo-500);
   --ring: var(--indigo-900);
   --focus: var(--indigo-900);
+  --focus-width: 3px;
+  --focus-offset: 2px;
+
+  /* Translucent tiles and hairlines on the deep-brand band (display
+     preferences header and trigger). Derived from the band's own text colour,
+     so they follow the theme. */
+  --a11y-on-brand-tile: color-mix(in oklab, var(--brand-foreground) 14%, transparent);
+  --a11y-on-brand-line: color-mix(in oklab, var(--brand-foreground) 26%, transparent);
+
+  /* Reading aids (display preferences). The guide is a tinted band with
+     ruled edges; the mask dims everything outside the band. */
+  --reading-guide: color-mix(in oklab, var(--indigo-300) 22%, transparent);
+  --reading-guide-edge: var(--indigo-900);
+  --reading-mask: color-mix(in oklab, var(--indigo-900) 62%, transparent);
 
   /* Status. Never colour alone: each ships with an icon and a word. */
   --success: #1b7a4b;
@@ -129,6 +143,7 @@
   --chart-5: #eda100;
 
   /* Radii: three values, used consistently by element type. */
+  --radius-xs: 4px;
   --radius-sm: 6px;
   --radius: 10px;
   --radius-lg: 16px;
@@ -236,6 +251,12 @@
   --input: var(--indigo-300);
   --ring: var(--indigo-100);
   --focus: var(--crimson-300);
+  --focus-width: 3px;
+  --focus-offset: 2px;
+
+  --reading-guide: color-mix(in oklab, var(--crimson-300) 18%, transparent);
+  --reading-guide-edge: var(--crimson-300);
+  --reading-mask: color-mix(in oklab, #000000 70%, transparent);
 
   --success: #53c08a;
   --warning: #f2a900;
@@ -379,8 +400,8 @@
   /* One focus treatment, on everything, strong enough to find on any surface.
      WCAG 2.2 asks that focus is not obscured and not only a colour change. */
   :focus-visible {
-    outline: 3px solid var(--focus);
-    outline-offset: 2px;
+    outline: var(--focus-width) solid var(--focus);
+    outline-offset: var(--focus-offset);
     border-radius: var(--radius-sm);
   }
 
@@ -444,6 +465,98 @@ html[data-motion="reduced"] *::after {
   scroll-behavior: auto !important;
 }
 
+/* Line height. Running text first; headings keep a tighter ratio so a
+   two-line title still reads as one unit. "looser" is past the WCAG 1.4.12
+   test value of 1.5. !important because Tailwind's leading-* utilities sit
+   on the components themselves. */
+html[data-line-height="loose"] body,
+html[data-line-height="loose"] body * {
+  line-height: 1.85 !important;
+}
+
+html[data-line-height="looser"] body,
+html[data-line-height="looser"] body * {
+  line-height: 2.2 !important;
+}
+
+html[data-line-height="loose"] :is(h1, h2, h3, h4, h5, h6),
+html[data-line-height="loose"] :is(h1, h2, h3, h4, h5, h6) * {
+  line-height: 1.4 !important;
+}
+
+html[data-line-height="looser"] :is(h1, h2, h3, h4, h5, h6),
+html[data-line-height="looser"] :is(h1, h2, h3, h4, h5, h6) * {
+  line-height: 1.6 !important;
+}
+
+/* Letter and word spacing. "wider" uses the WCAG 1.4.12 values (0.12em and
+   0.16em) and adds paragraph spacing, which the layout was built to absorb. */
+html[data-text-spacing="wide"] body * {
+  letter-spacing: 0.06em !important;
+  word-spacing: 0.1em !important;
+}
+
+html[data-text-spacing="wider"] body * {
+  letter-spacing: 0.12em !important;
+  word-spacing: 0.16em !important;
+}
+
+html[data-text-spacing="wider"] :is(p, li) + :is(p, li) {
+  margin-top: 1em;
+}
+
+/* Readable font: one face for everything, headings included. */
+html[data-readable-font="true"] body,
+html[data-readable-font="true"] body * {
+  font-family: var(--font-readable), ui-sans-serif, system-ui, sans-serif !important;
+}
+
+/* Left-align text. Centred headings and justified-looking blocks become
+   ragged-right; table cells keep their alignment so figures still line up. */
+html[data-align-left="true"] body :not(td, th, td *, th *, [data-a11y-chrome], [data-a11y-chrome] *) {
+  text-align: left !important;
+}
+
+/* Stronger focus indicator: thicker, further out, and haloed in the page
+   colour so it separates from any surface it lands on. */
+html[data-strong-focus="true"] {
+  --focus-width: 5px;
+  --focus-offset: 4px;
+}
+
+html[data-strong-focus="true"] :focus-visible {
+  box-shadow: 0 0 0 calc(var(--focus-offset) + var(--focus-width) + 3px) var(--background);
+}
+
+/* Large cursor. The images are fixed black-on-white so they read on both
+   themes, like the operating system's own large cursors. Text fields keep the
+   native text cursor. */
+html[data-big-cursor="true"],
+html[data-big-cursor="true"] body * {
+  cursor: url("/cursors/arrow.svg") 6 4, auto !important;
+}
+
+html[data-big-cursor="true"] :is(a, button, summary, select, label, [role="button"], [role="tab"], [role="switch"]),
+html[data-big-cursor="true"] :is(a, button, summary, label, [role="button"], [role="tab"]) *,
+html[data-big-cursor="true"] input:is([type="checkbox"], [type="radio"], [type="submit"], [type="button"]) {
+  cursor: url("/cursors/pointer.svg") 16 3, pointer !important;
+}
+
+html[data-big-cursor="true"] :is(input:not([type]), input:is([type="text"], [type="email"], [type="search"], [type="tel"], [type="url"], [type="number"], [type="password"]), textarea) {
+  cursor: text !important;
+}
+
+/* Colour saturation. On the root element a filter does not trap fixed
+   elements (the header, this panel), which it would anywhere else. Nothing on
+   the site carries meaning by colour alone, so greyscale loses no content. */
+html[data-saturation="low"] {
+  filter: saturate(0.45);
+}
+
+html[data-saturation="none"] {
+  filter: grayscale(1);
+}
+
 /* Higher-contrast set: darker ink, stronger rules, flat surfaces. Muted text
    moves to 10.9:1 and hairlines to 7.3:1 on the page. */
 html[data-contrast="high"] {
@@ -480,6 +593,131 @@ html[data-contrast="high"].dark {
   --primary: #e4e4f8;
   --brand: #1c1c3b;
   --brand-foreground: #ffffff;
+}
+
+/* Reading palettes (WCAG 1.4.8: the visitor selects the colours). Fixed sets
+   rather than free colour pickers, so no combination can drop below AA.
+   Each is a complete set over the theme it sits on, and comes after the
+   increased-contrast set so it wins over it.
+
+   Cream, over light: a low-glare page. Text 13.7:1, muted 7.6:1, links and
+   buttons 9.8:1, accent text 6.7:1, control borders 4.4:1 (3.6:1 at worst,
+   on the sunken band). */
+html[data-palette="cream"]:not(.dark) {
+  --background: #f7f1e1;
+  --foreground: #2a2418;
+  --surface: #efe6cf;
+  --surface-sunken: #e6dbbd;
+  --card: #fbf7ec;
+  --card-foreground: #2a2418;
+  --popover: #fbf7ec;
+  --popover-foreground: #2a2418;
+  --muted: #efe6cf;
+  --muted-foreground: #574b33;
+  --accent: #efe6cf;
+  --secondary: #e6dbbd;
+  --border: #d9cca8;
+  --series-grid: #d9cca8;
+  --report-tile: #f3ecd9;
+  --report-field: #f8f3e6;
+  --report-track: #ece2c9;
+  --halftone-ghost: #efe6cf;
+}
+
+/* Yellow on black, over dark: the high-visibility pairing many low-vision
+   readers set on their own devices. Text 17:1, muted 13:1 or better, actions
+   are yellow fills with black ink (17:1), focus is white (21:1 on black).
+   Decoration is switched off; charts keep the dark-theme series, which were
+   validated on a dark surface. */
+html[data-palette="yellow"].dark {
+  --background: #000000;
+  --foreground: #ffe94d;
+  --surface: #121212;
+  --surface-sunken: #000000;
+  --card: #121212;
+  --card-foreground: #ffe94d;
+  --popover: #121212;
+  --popover-foreground: #ffe94d;
+  --muted: #121212;
+  --muted-foreground: #fff4b0;
+  --brand-text: #ffe94d;
+
+  --primary: #ffe94d;
+  --primary-foreground: #000000;
+  --primary-hover: #fff4b0;
+  --brand: #000000;
+  --brand-deep: #000000;
+  --brand-foreground: #ffe94d;
+  --secondary: #262100;
+  --secondary-foreground: #ffe94d;
+  --accent: #262100;
+  --accent-foreground: #ffe94d;
+
+  --highlight: #ffe94d;
+  --highlight-hover: #fff4b0;
+  --highlight-ink: #000000;
+  --highlight-text: #ffe94d;
+  --highlight-on-brand: #ffe94d;
+  --on-brand-muted: #fff4b0;
+  --on-brand-ring: #ffe94d;
+  --on-brand-tile: #ffe94d;
+  --on-brand-tile-ink: #000000;
+
+  --border: #6b6000;
+  --border-strong: #ffe94d;
+  --input: #ffe94d;
+  --ring: #ffffff;
+  --focus: #ffffff;
+
+  --reading-guide: color-mix(in oklab, #ffe94d 18%, transparent);
+  --reading-guide-edge: #ffe94d;
+
+  --report-tile: #121212;
+  --report-field: #000000;
+  --report-track: #333333;
+  --halftone-opacity: 0;
+  --shadow-1: none;
+  --shadow-2: none;
+  --shadow-float: none;
+  --shadow-lift: 0 0 0 1px #ffe94d;
+  --shadow-action: none;
+}
+
+/* Shorter lines: running text capped near 60 characters (WCAG 1.4.8 asks
+   for no more than 80). */
+html[data-short-lines="true"] main :is(p, li, dd, blockquote, figcaption) {
+  max-width: 60ch;
+}
+
+/* Highlight headings: a dashed frame, so the outline of the page shows at a
+   glance and is never mistaken for the solid focus ring. */
+html[data-highlight-headings="true"] main :is(h1, h2, h3, h4) {
+  outline: 2px dashed var(--highlight);
+  outline-offset: 6px;
+  border-radius: var(--radius-xs);
+}
+
+/* Hide decorative images: only images marked decorative (empty alt) and the
+   background ornament. Images that carry content keep showing. The duplicate
+   half of the logo rail is decorative markup but part of a visible loop, so
+   it is left alone. */
+html[data-hide-images="true"] img[alt=""]:not([aria-hidden="true"] img),
+html[data-hide-images="true"] .halftone {
+  visibility: hidden;
+}
+
+/* Larger click targets: 44 by 44px for buttons, form controls and links in
+   navigation (WCAG 2.5.5; AA's 2.5.8 asks for 24px, which the site meets by
+   default). Inline links in prose keep flowing with the text. */
+html[data-large-targets="true"] :is(button, [role="button"], [role="tab"], select, summary, [data-slot="button"], input:not([type="hidden"], .sr-only)) {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+html[data-large-targets="true"] :is(nav, header, footer) a:not([data-slot="button"]) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 /* ---------------------------------------------------------------------------

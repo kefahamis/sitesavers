@@ -84,11 +84,17 @@ export function PageHeader({
   lead,
   eyebrow,
   photo = PHOTOS.audience,
+  parent,
+  current,
 }: {
   title: string;
   lead: string;
   eyebrow: string;
   photo?: Photo;
+  /** A section this page sits under, shown as a middle breadcrumb step. */
+  parent?: { href: string; label: string };
+  /** Breadcrumb label for this page when it differs from the eyebrow. */
+  current?: string;
 }) {
   return (
     <div className="page-header relative isolate overflow-hidden bg-[var(--brand-deep)] text-[var(--brand-foreground)]">
@@ -104,28 +110,45 @@ export function PageHeader({
       </svg>
       <InclusionRing
         tone="brand"
-        className="page-header__shape page-header__shape--ring absolute right-[5%] top-8 -z-10 hidden w-40 opacity-80 lg:block"
+        className="page-header__shape page-header__shape--ring absolute right-[4%] top-10 -z-10 hidden w-28 opacity-50 xl:block"
       />
 
-      <Container className="page-header__inner py-20 text-center lg:pb-[10.75rem] lg:pt-[10.6rem]">
-        <Tagline text={eyebrow} centered colour="text-[var(--highlight-on-brand)]" />
-        <h1 className="mx-auto mt-4 max-w-[22ch] text-[1.75rem] font-extrabold leading-[1.1] tracking-tight min-[400px]:text-4xl sm:text-[4rem]">
-          {title}
-        </h1>
-        <p className="mx-auto mt-5 max-w-[46rem] text-lg text-[var(--brand-foreground)]/90">{lead}</p>
-        <nav aria-label="Breadcrumb" className="page-header__breadcrumb mt-6">
-          <ol className="flex items-center justify-center gap-2 text-lg font-semibold">
+      {/* Reading order and visual order agree: where you are (breadcrumb), what
+          this page is (eyebrow, then the title, the largest thing), then what it
+          is for (lead). */}
+      <Container className="page-header__inner py-16 text-center sm:py-20 lg:pb-32 lg:pt-24">
+        <nav aria-label="Breadcrumb" className="page-header__breadcrumb">
+          <ol className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm font-medium text-[var(--brand-foreground)]/85">
             <li>
-              <Link href="/" className="inline-flex min-h-6 items-center underline-offset-4 hover:text-[var(--highlight-on-brand)] hover:underline">
+              <Link href="/" className="inline-flex min-h-6 items-center underline underline-offset-4 hover:text-[var(--highlight-on-brand)]">
                 Home
               </Link>
             </li>
             <li aria-hidden="true">/</li>
-            <li aria-current="page" className="text-[var(--highlight-on-brand)]">
-              {eyebrow}
+            {parent ? (
+              <>
+                <li>
+                  <Link href={parent.href} className="inline-flex min-h-6 items-center underline underline-offset-4 hover:text-[var(--highlight-on-brand)]">
+                    {parent.label}
+                  </Link>
+                </li>
+                <li aria-hidden="true">/</li>
+              </>
+            ) : null}
+            <li aria-current="page" className="font-semibold text-[var(--brand-foreground)]">
+              {current ?? eyebrow}
             </li>
           </ol>
         </nav>
+        <div className="mt-10 sm:mt-12">
+          <Tagline text={eyebrow} centered colour="text-[var(--highlight-on-brand)]" />
+        </div>
+        <h1 className="mx-auto mt-4 max-w-[20ch] text-balance text-[2rem] font-extrabold leading-[1.06] tracking-tight min-[400px]:text-[2.375rem] sm:text-[3.5rem] lg:text-[4rem]">
+          {title}
+        </h1>
+        <p className="mx-auto mt-6 max-w-[40rem] text-pretty text-lg leading-relaxed text-[var(--brand-foreground)]/90 sm:text-xl">
+          {lead}
+        </p>
       </Container>
     </div>
   );

@@ -26,6 +26,7 @@ import {
   FileText,
   Globe,
   GraduationCap,
+  Hand,
   Handshake,
   Info,
   Landmark,
@@ -43,13 +44,18 @@ import {
   User,
   UserPlus,
   Users,
+  Smile,
   Video,
+  Volume2,
   Wrench,
   Zap,
   type LucideIcon,
 } from "lucide-react";
 
 import { downloadCsv } from "@/components/charts/csv";
+import { SignLanguageSummary } from "@/components/site/sign-language-summary";
+import { setPrefs } from "@/lib/a11y-prefs";
+import { speakFrom } from "@/lib/speech";
 import { Button } from "@/components/ui/button";
 import {
   ACTIVE_DESCRIPTION,
@@ -96,6 +102,24 @@ const GLANCE: { icon: LucideIcon; tag: string; tone: "good" | "bad"; title: stri
   { icon: GraduationCap, tag: "Strong", tone: "good", title: "Training reach is up", text: "1,955 people reached. Q4 was the busiest quarter, with 640.", link: "See training", target: "training" },
   { icon: CircleAlert, tag: "Needs attention", tone: "bad", title: "Job placements are behind", text: "146 of 250 planned placements so far (58% of target).", link: "See workplan", target: "workplan" },
   { icon: Globe, tag: "Above target", tone: "good", title: "Website beat its target", text: "31,300 visits, 104% of target. Most visitors use a phone.", link: "See website", target: "website" },
+];
+
+/** Each way into the report, with who it is most useful for. */
+const WAYS: { id: string; icon: LucideIcon; label: string; helps: string; href?: string }[] = [
+  { id: "listen", icon: Volume2, label: "Listen to the report", helps: "Read aloud by your device. Useful if reading is tiring or hard." },
+  { id: "plain", icon: Smile, label: "Read it in plain words", helps: "A short Easy Read summary with pictures.", href: "#plain-words" },
+  { id: "ksl", icon: Hand, label: "Watch it in Kenyan Sign Language", helps: "The same summary, signed, with captions.", href: "#plain-words" },
+  { id: "tables", icon: Table2, label: "View charts as tables", helps: "For screen readers, and anyone who prefers numbers." },
+  { id: "formats", icon: FileText, label: "Ask for Braille, audio or large print", helps: "We send it within two working days.", href: "/contact?topic=format&about=Impact%20report%202025%2F26#enquiry" },
+  { id: "words", icon: BookOpenText, label: "What the words mean", helps: "How each figure is measured.", href: "#definitions" },
+];
+
+/** The Easy Read summary: short sentences, one idea each, the same sample facts as "At a glance". */
+const PLAIN_WORDS: { icon: LucideIcon; text: string }[] = [
+  { icon: Users, text: "428 employers are members now. That is more than last year." },
+  { icon: GraduationCap, text: "1,955 people came to our training this year." },
+  { icon: CircleAlert, text: "We planned 250 job placements. So far there are 146. We need to do more." },
+  { icon: Globe, text: "Our website had 31,300 visits. Most people used a phone." },
 ];
 
 const KPI_ICONS: Record<string, LucideIcon> = { new: UserPlus, events: CalendarCheck, people: Users, commitments: Handshake, visits: Globe };
@@ -321,6 +345,58 @@ export function ImpactReport() {
             ) : null}
           </div>
 
+          {/* Every way into this report, side by side, so each reader can pick
+              theirs before meeting a single chart. */}
+          <section aria-labelledby="ways-heading" className="report-ways flex flex-col gap-3 rounded-[var(--radius-card)] bg-[var(--card)] p-4 sm:p-5">
+            <div>
+              <h2 id="ways-heading" className="text-lg font-bold">Ways to read this report</h2>
+              <p className="text-sm text-[var(--muted-foreground)]">Choose what works for you. Every chart on this page also has a written summary, a table and a CSV file.</p>
+            </div>
+            <ul className="grid gap-2.5 [grid-template-columns:repeat(auto-fit,minmax(min(14rem,100%),1fr))]">
+              {WAYS.map((way) => {
+                const inner = (
+                  <>
+                    <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-full bg-[var(--surface)] text-[var(--brand-text)]">
+                      <way.icon className="size-5" strokeWidth={1.75} />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block font-bold underline-offset-4 group-hover:underline">
+                        {way.id === "tables" && tables ? "Show the charts again" : way.label}
+                      </span>
+                      <span className="block text-sm text-[var(--muted-foreground)]">{way.helps}</span>
+                    </span>
+                  </>
+                );
+                const box =
+                  "group flex h-full min-h-16 w-full items-start gap-3 rounded-[var(--radius-lg)] p-3 text-left ring-1 ring-[var(--border)] transition-shadow duration-[var(--duration-fast)] hover:shadow-[var(--shadow-1)] hover:ring-[var(--border-strong)]";
+                return (
+                  <li key={way.id}>
+                    {way.id === "listen" ? (
+                      <button
+                        type="button"
+                        className={box}
+                        onClick={() => {
+                          setPrefs({ readAloud: true });
+                          window.setTimeout(() => speakFrom(document.getElementById("overview")), 60);
+                        }}
+                      >
+                        {inner}
+                      </button>
+                    ) : way.id === "tables" ? (
+                      <button type="button" aria-pressed={tables} className={box} onClick={() => setTables((value) => !value)}>
+                        {inner}
+                      </button>
+                    ) : (
+                      <a href={way.href} className={box}>
+                        {inner}
+                      </a>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+
           {/* Filters */}
           <form aria-label="Filters" onSubmit={(event) => event.preventDefault()} className="report-filters flex flex-col gap-3 rounded-[var(--radius-card)] bg-[var(--card)] p-4">
             <div className="flex flex-wrap items-end gap-3">
@@ -430,6 +506,24 @@ export function ImpactReport() {
               ))}
             </ul>
           </section>
+
+          {/* The same story in plain words, and in Kenyan Sign Language. */}
+          <div id="plain-words" className="scroll-mt-28">
+            <SignLanguageSummary id="plain-words-heading" title="This report in plain words">
+              <p className="text-lg text-[var(--foreground)]">This is an Easy Read summary. It is also what the sign language video says.</p>
+              <ul className="space-y-3 text-lg leading-relaxed text-[var(--foreground)]">
+                {PLAIN_WORDS.map((line) => (
+                  <li key={line.text} className="flex gap-3">
+                    <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-full bg-[var(--surface)] text-[var(--brand-text)]">
+                      <line.icon className="size-5" strokeWidth={1.75} />
+                    </span>
+                    <span>{line.text}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="text-sm">These numbers are samples for this demonstration.</p>
+            </SignLanguageSummary>
+          </div>
 
           {/* How to read */}
           {guide ? (

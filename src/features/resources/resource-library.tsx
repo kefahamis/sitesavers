@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import {
   BookOpen,
@@ -209,19 +210,30 @@ export function ResourceLibrary() {
                         <dd className="font-semibold">{resource.year}</dd>
                       </div>
                     </dl>
-                    <Button asChild size="pill-sm" className="mt-5 h-auto min-h-12 whitespace-normal py-2 text-left">
-                      <a href="#" onClick={(event) => event.preventDefault()}>
-                        {resource.fileFormat === "Video" ? (
+                    <div className="mt-5 flex flex-wrap gap-3">
+                      <Button asChild size="pill-sm" className="h-auto min-h-12 whitespace-normal py-2 text-left">
+                        <Link href={`/resources/${resource.id}`}>
                           <FileText aria-hidden="true" className="size-4" />
-                        ) : (
-                          <Download aria-hidden="true" className="size-4" />
-                        )}
-                        <span>
-                          {resource.fileFormat === "Video" ? "Watch" : "Download"} ({resource.fileFormat},{" "}
-                          {resource.fileSize})<span className="sr-only">: {resource.title}</span>
-                        </span>
-                      </a>
-                    </Button>
+                          <span>
+                            {resource.fileFormat === "Video" ? "Read the transcript" : "Read online"}
+                            <span className="sr-only">: {resource.title}</span>
+                          </span>
+                        </Link>
+                      </Button>
+                      <Button asChild size="pill-sm" variant="outline" className="h-auto min-h-12 whitespace-normal py-2 text-left">
+                        <Link href={`/resources/${resource.id}#download`}>
+                          {resource.fileFormat === "Video" ? (
+                            <Video aria-hidden="true" className="size-4" />
+                          ) : (
+                            <Download aria-hidden="true" className="size-4" />
+                          )}
+                          <span>
+                            {resource.fileFormat === "Video" ? "Watch" : "Download"} ({resource.fileFormat},{" "}
+                            {resource.fileSize})<span className="sr-only">: {resource.title}</span>
+                          </span>
+                        </Link>
+                      </Button>
+                    </div>
                   </div>
                 </li>
               );

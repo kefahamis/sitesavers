@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useRef } from "react";
+import { useRef, useState } from "react";
+import { Pause, Play } from "lucide-react";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 
@@ -15,6 +16,11 @@ import type { MemberLogo } from "@/data/media";
  * The list is the real content; the movement is decoration. It stops on hover
  * and on keyboard focus, and under reduced motion it never moves at all — it
  * simply becomes a scrollable row, which is still fully readable.
+ *
+ * It moves for longer than five seconds beside other content, so WCAG 2.2.2
+ * needs a pause control that works for everyone, touch included: hover and
+ * focus are not enough. The button below stops it until the visitor plays it
+ * again, and hover or focus never restart a rail the visitor stopped.
  */
 export function LogoMarquee({ logos }: { logos: MemberLogo[] }) {
   const scope = useRef<HTMLDivElement>(null);
@@ -22,6 +28,8 @@ export function LogoMarquee({ logos }: { logos: MemberLogo[] }) {
   const tween = useRef<gsap.core.Tween | null>(null);
 
   const reduced = useReducedMotion();
+  const [stopped, setStopped] = useState(false);
+  const stoppedRef = useRef(false);
 
   useGSAP(
     () => {
@@ -36,6 +44,8 @@ export function LogoMarquee({ logos }: { logos: MemberLogo[] }) {
           duration: logos.length * 2.6,
           ease: "none",
           repeat: -1,
+          // A rail the visitor stopped stays stopped if the timeline is rebuilt.
+          paused: stoppedRef.current,
           modifiers: { x: gsap.utils.unitize((x) => parseFloat(x) % distance) },
         });
 
@@ -49,9 +59,36 @@ export function LogoMarquee({ logos }: { logos: MemberLogo[] }) {
   );
 
   const pause = () => tween.current?.pause();
-  const play = () => tween.current?.play();
+  const play = () => {
+    if (!stoppedRef.current) tween.current?.play();
+  };
+
+  function toggleStopped() {
+    const next = !stoppedRef.current;
+    stoppedRef.current = next;
+    setStopped(next);
+    if (next) tween.current?.pause();
+    else tween.current?.play();
+  }
 
   return (
+    <>
+    {reduced ? null : (
+      <div className="logo-marquee__controls mb-3 flex justify-end">
+        <button
+          type="button"
+          onClick={toggleStopped}
+          className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--card)] px-4 text-sm font-semibold text-[var(--foreground)] transition-shadow duration-[var(--duration-fast)] hover:shadow-[var(--shadow-1)]"
+        >
+          {stopped ? (
+            <Play aria-hidden="true" className="size-4" strokeWidth={2.5} />
+          ) : (
+            <Pause aria-hidden="true" className="size-4" strokeWidth={2.5} />
+          )}
+          {stopped ? "Play the member logos" : "Pause the member logos"}
+        </button>
+      </div>
+    )}
     <div
       ref={scope}
       // No visible scrollbar either way. While the rail moves it is simply
@@ -83,5 +120,6 @@ export function LogoMarquee({ logos }: { logos: MemberLogo[] }) {
         ))}
       </ul>
     </div>
+    </>
   );
 }

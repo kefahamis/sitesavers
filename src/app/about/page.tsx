@@ -12,6 +12,7 @@ import {
   Section,
   SectionHeading,
 } from "@/components/site/page-shell";
+import { SignLanguageSummary } from "@/components/site/sign-language-summary";
 import { Button } from "@/components/ui/button";
 import { PHOTOS } from "@/data/media";
 import { Team } from "@/features/home/sections-middle";
@@ -123,6 +124,24 @@ export default function AboutPage() {
             </li>
           ))}
         </ul>
+      </Section>
+
+      <Section className="about-formats">
+        <SignLanguageSummary id="about-ksl-heading" title="About the network, in Kenyan Sign Language">
+          <p>
+            The Kenya Business and Disability Network is a group of employers. They work together so
+            that persons with disabilities can get jobs, keep them and grow in them. Members share what
+            works, sign a charter, and publish one commitment each year.
+          </p>
+          <p className="flex flex-wrap gap-x-6 gap-y-2">
+            <Link className="font-semibold text-[var(--primary)] underline underline-offset-4" href="/easy-read">
+              Read this in Easy Read
+            </Link>
+            <Link className="font-semibold text-[var(--primary)] underline underline-offset-4" href="/partners">
+              See who the network works with
+            </Link>
+          </p>
+        </SignLanguageSummary>
       </Section>
 
       <Team showLink={false} />

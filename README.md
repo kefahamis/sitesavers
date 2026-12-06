@@ -10,7 +10,7 @@ current website so the redesign is judged on design rather than on stock imagery
 | | |
 |---|---|
 | Stack | Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · shadcn/ui · GSAP · Quicksand + Urbanist |
-| Pages | Home, About, Membership, Our work, Resources, Events, News, Impact, Contact, Accessibility, Privacy |
+| Pages | Home, About, Membership, Our work, Resources, Events, News, Impact, Contact, Accessibility, Privacy, Site map |
 | Target | WCAG 2.2 Level AA |
 | Run | `pnpm install && pnpm dev` |
 
@@ -149,11 +149,17 @@ Design decisions, not a checklist bolted on at the end:
 - **Motion** is built with `gsap.matchMedia`, so under `prefers-reduced-motion` no timeline
   is created at all. Every animation is a `gsap.from()`, which means that without JavaScript
   the content is simply there — nothing is hidden by CSS waiting to be revealed.
-- **One focus style**, 3px and offset, on everything focusable.
+- **One focus style**, 3px and offset (`--focus-width`, `--focus-offset`), on everything focusable.
 - **Language switching** updates `document.documentElement.lang`, so a screen reader changes
   pronunciation with it.
-- **A display preferences panel** sits on the right edge of every page: text size, increased
-  contrast, reduced motion, underlined links and theme. It is first-party and drives the same
+- **A display preferences panel** sits on the right edge of every page, in five groups: text
+  (size, line spacing, letter and word spacing, a readable font loaded only when chosen,
+  left-aligned text, shorter lines); reading (a guide or mask that follows the pointer or
+  keyboard focus, underlined links, hiding decorative images); finding your way (jump to a
+  section, highlighted headings, the site map); colour (light, dark, cream and yellow-on-black
+  themes, all contrast-checked, plus increased contrast and muted or greyscale colour); and
+  focus, pointer and motion (a stronger focus outline, a large cursor, 44px targets, reduced
+  motion). It is first-party and drives the same
   tokens as the rest of the site — the settings are written to `data-*` attributes on `<html>`
   and read by CSS, and applied before first paint so nothing flashes. It is explicitly **not**
   an overlay: no third-party script, no runtime ARIA rewriting, and the site is built to be
@@ -165,8 +171,44 @@ Audited across all 11 pages with a DOM script: **0** vague link texts, **0** ima
 with exactly one `<h1>`. The one "unlabelled input" the audit reports is Radix's
 `aria-hidden`, `tabindex="-1"` proxy input behind the checkbox — not a real control.
 
+**axe-core (6 December 2026):** `pnpm audit:a11y` runs the WCAG 2.0/2.1/2.2 A and AA rules
+in headless Chrome at 1280px and 360px. All 16 section pages pass. The article and resource
+detail pages (`/news/[slug]`, `/resources/[id]`) are not yet included in a run: the dev
+server's static-params worker crashed under low memory on the build machine. They prerender
+and return 200 from a production build.
+
 Not verified: screen-reader passes (NVDA/VoiceOver/TalkBack), 400% zoom and real devices.
 Every page was audited in phone and tablet emulation at 320, 360, 390 and 768px.
+
+## Disability-inclusion features (added 6 December 2026)
+
+Added to close the gaps found when the build was checked against the ToR and the
+accessibility feature list:
+
+| Feature | Where |
+|---|---|
+| Honest accessibility statement: conformance status (partially conformant), testing table with dates and Done/Planned status, known issues, other formats, escalation | `/accessibility` |
+| Barrier report form (two required questions, optional reply by the visitor's chosen channel), plus "Report a problem with this page" in the footer, which fills in the page | `/accessibility#report-heading` |
+| Enquiry form with a choice of reply channel: email, SMS, WhatsApp, phone or a video call with a KSL interpreter. Links elsewhere pre-fill the topic and subject | `/contact#enquiry` |
+| SMS and WhatsApp channels, so only one channel needs a voice call | `/contact`, `SITE.sms`, `SITE.whatsapp` |
+| Kenyan Sign Language summaries: a captioned native player when a recording exists, an honest placeholder with the full text until then | `SignLanguageSummary` on About and Membership |
+| Event registration with an access-needs step; arranged needs are marked; "Ask for an adjustment" on every event | `EventRegistration` on `/events` |
+| Easy Read: about the network, how to join, how to get help | `/easy-read` |
+| Online (HTML) version of every resource, plus "Ask for another format" | `/resources/[id]` |
+| Spam protection without CAPTCHA: a hidden honeypot and a time check on every form (WCAG 2.2 SC 3.3.8) | `Honeypot`, `looksAutomated` in `src/components/forms/form-kit.tsx` |
+| Member directory with search, sector and region filters, and a "completed the self-assessment" filter (completion only, never the result) | `MemberDirectory` on `/membership` |
+| Case studies | `/our-work#case-studies` |
+| Partners and stakeholders | `/partners` |
+| News article pages | `/news/[slug]` |
+| One site-wide glossary; the Impact report's definitions are imported, not copied | `/glossary` |
+| Opportunities board: internships, jobs, apprenticeships and mentoring, each listing its adjustments and every way to apply | `/opportunities` |
+| Employer self-assessment: 20 statements, results as text and a table, CSV download, nothing leaves the browser | `/self-assessment` |
+| Automated axe-core check | `scripts/a11y-audit.mjs`, `pnpm audit:a11y` |
+
+Every form uses the shared kit in `src/components/forms/form-kit.tsx`: visible labels, hints tied
+to fields, inline errors, a focused error summary, native radios and checkboxes in fieldsets,
+44px targets, and a confirmation that says what happens next. Read aloud is in the display
+panel, using the device's own voice; see `docs/CONTEXT.md` for why and its limits.
 
 ## Project structure
 
@@ -179,7 +221,9 @@ src/
     site/         header, footer, locale provider, theme and language switchers
     ui/           shadcn/ui primitives — the only place raw styling is decided
   data/           sample content, indicators and the media manifest
-  features/       home, impact, membership, resources
+  components/forms/  shared accessible form kit (fields, error summary, honeypot)
+  features/       home, impact, membership, resources, contact, events, accessibility,
+                  opportunities, self-assessment
   lib/            site config and the translation dictionary
 public/
   brand/ members/ photos/ team/   assets from the network's current site
@@ -212,6 +256,7 @@ anyone pictured is disabled.
 | Dev | `pnpm dev` |
 | Build | `pnpm build` |
 | Lint | `pnpm lint` |
+| Accessibility check | `pnpm audit:a11y [base-url]` (server must be running; `AUDIT_ROUTES=/,/contact` for a subset) |
 
 ## Known limitations
 
@@ -219,6 +264,7 @@ anyone pictured is disabled.
   content types; nothing here is a CMS.
 - The Kiswahili strings are a working draft for demonstration and would go to a professional
   translator. Only the chrome and the homepage are translated; article content is a CMS job.
-- Resource downloads and event registration are inert.
+- Forms validate and confirm but send nothing; resource files and recordings are not included.
+- KSL videos are placeholders until they are filmed with Deaf presenters.
 - `tsconfig.json` uses `strict: true` but not `noUncheckedIndexedAccess`, which the house
   standard asks for. Turning it on is a follow-up, not a rewrite.

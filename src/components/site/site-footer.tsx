@@ -7,11 +7,18 @@ import { NEWS } from "@/data/content";
 import { KBDN_LOGO, PHOTOS } from "@/data/media";
 import { NAV, SITE } from "@/lib/site";
 import { NewsletterForm } from "./newsletter-form";
+import { ReportProblemLink } from "./report-problem-link";
 
 const UTILITY = [
   { href: "/contact", label: "Contact the secretariat" },
+  { href: "/easy-read", label: "Easy Read" },
+  { href: "/partners", label: "Partners" },
+  { href: "/opportunities", label: "Opportunities" },
+  { href: "/self-assessment", label: "Employer self-assessment" },
+  { href: "/glossary", label: "Glossary" },
   { href: "/accessibility", label: "Accessibility statement" },
   { href: "/privacy", label: "Privacy and cookies" },
+  { href: "/site-map", label: "Site map" },
 ];
 
 const RECENT = NEWS.slice(0, 2);
@@ -94,7 +101,7 @@ export function SiteFooter() {
                     <CalendarDays aria-hidden="true" className="size-3.5 text-[var(--highlight-on-brand)]" />
                     <time dateTime={item.date}>{formatDate(item.date)}</time>
                   </span>
-                  <Link href="/news" className="mt-1 block text-sm font-semibold leading-snug underline-offset-4 hover:underline">
+                  <Link href={`/news/${item.slug}`} className="mt-1 block text-sm font-semibold leading-snug underline-offset-4 hover:underline">
                     {item.title}
                   </Link>
                 </span>
@@ -118,7 +125,10 @@ export function SiteFooter() {
       <div className="site-footer__bottom bg-[var(--brand)]">
         <div className="mx-auto flex max-w-page wide:max-w-page-wide flex-wrap items-center justify-between gap-x-6 gap-y-2 py-4 pl-4 pr-24 text-sm sm:pl-6 sm:pr-28">
           <p className="text-[var(--brand-foreground)]/85">Demonstration site for a redesign proposal. Not KBDN data.</p>
-          <ul className="flex gap-5">
+          <ul className="flex flex-wrap gap-x-5">
+            <li>
+              <ReportProblemLink className={linkClass}>Report a problem with this page</ReportProblemLink>
+            </li>
             <li>
               <Link className={linkClass} href="/accessibility">
                 Accessibility
@@ -127,6 +137,11 @@ export function SiteFooter() {
             <li>
               <Link className={linkClass} href="/privacy">
                 Privacy
+              </Link>
+            </li>
+            <li>
+              <Link className={linkClass} href="/site-map">
+                Site map
               </Link>
             </li>
           </ul>

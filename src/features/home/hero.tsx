@@ -9,7 +9,6 @@ import { ArrowUpRight } from "lucide-react";
 
 import { CarouselDots, CarouselTrack, useCarousel } from "@/components/motion/carousel";
 import { useReducedMotion } from "@/components/motion/use-reduced-motion";
-import { InclusionRing } from "@/components/site/inclusion-ring";
 import { Container } from "@/components/site/page-shell";
 import { useLocale } from "@/components/site/locale-provider";
 import { Button } from "@/components/ui/button";
@@ -99,11 +98,11 @@ export function Hero() {
               />
               <HeroShapes animate={first} />
 
-              <Container className="home-hero__content pb-40 pt-24 sm:pt-32 lg:pb-[13.5rem] lg:pt-[9.5rem]">
+              <Container className="home-hero__content pb-36 pt-20 sm:pt-24 lg:pb-44 lg:pt-28">
                 <div className="max-w-[46rem]">
                   <p
                     data-hero={first ? "eyebrow" : undefined}
-                    className="flex items-center gap-3 font-display text-xl font-bold text-[var(--highlight-on-brand)] sm:text-2xl"
+                    className="flex items-center gap-3 font-display text-lg font-bold text-[var(--highlight-on-brand)] sm:text-xl"
                   >
                     <span aria-hidden="true" className="relative block h-0.5 w-16 shrink-0 bg-current">
                       <span className="absolute right-0 top-1/2 size-2 -translate-y-1/2 rotate-45 bg-current" />
@@ -112,17 +111,17 @@ export function Hero() {
                   </p>
                   <Heading
                     data-hero={first ? "title" : undefined}
-                    className="mt-4 text-[2.75rem] font-extrabold leading-[1.08] tracking-tight sm:text-[4rem] lg:text-[5.25rem]"
+                    className="mt-5 max-w-[14ch] text-balance text-[2.5rem] font-extrabold leading-[1.04] tracking-tight sm:text-[3.75rem] lg:text-[4.5rem]"
                   >
                     {slide.title}
                   </Heading>
                   <p
                     data-hero={first ? "lead" : undefined}
-                    className="mt-5 max-w-[38rem] text-lg leading-relaxed text-[var(--brand-foreground)]/90"
+                    className="mt-6 max-w-[34rem] text-lg leading-relaxed text-[var(--brand-foreground)]/90 sm:text-xl"
                   >
                     {slide.lead}
                   </p>
-                  <div data-hero={first ? "actions" : undefined} className="mt-8 flex flex-wrap items-center gap-4">
+                  <div data-hero={first ? "actions" : undefined} className="mt-9 flex flex-wrap items-center gap-4">
                     <Button asChild size="pill" variant="highlight">
                       <Link href={actions[index][0].href}>
                         {actions[index][0].label}
@@ -168,7 +167,10 @@ export function Hero() {
   );
 }
 
-/** The crimson blob top left and the inclusion ring on the right. Decoration only. */
+/**
+ * The crimson blob top left. Decoration only. The inclusion ring is left off
+ * here: the photograph is the hero's image, and the ring sat across a face.
+ */
 function HeroShapes({ animate }: { animate: boolean }) {
   const shape = animate ? "shape" : undefined;
   return (
@@ -186,11 +188,6 @@ function HeroShapes({ animate }: { animate: boolean }) {
           strokeWidth="3"
         />
       </svg>
-      <InclusionRing
-        tone="brand"
-        data-hero={shape}
-        className="home-hero__shape home-hero__shape--ring absolute right-[3%] top-[18%] -z-10 hidden w-64 opacity-90 xl:block"
-      />
     </>
   );
 }

@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { AlertCircle, CheckCircle2 } from "lucide-react";
 
+import { Honeypot, looksAutomated, useFormTimer } from "@/components/forms/form-kit";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
@@ -56,6 +57,8 @@ export function ApplicationForm() {
   const [consent, setConsent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [honeypot, setHoneypot] = useState("");
+  const { startedAt, markStart } = useFormTimer();
   const summaryRef = useRef<HTMLDivElement>(null);
 
   function setField(name: string, value: string) {
@@ -87,9 +90,12 @@ export function ApplicationForm() {
     }
 
     setSubmitting(true);
+    // Spam is filtered without a CAPTCHA: a delivered site drops automated submissions server-side.
+    const automated = looksAutomated(honeypot, startedAt.current);
     window.setTimeout(() => {
       setSubmitting(false);
       setSubmitted(true);
+      if (automated) console.info("[membership] flagged as automated; would be discarded server-side");
     }, 600);
   }
 
@@ -123,7 +129,7 @@ export function ApplicationForm() {
   if (errors.consent) errorList.push({ id: "consent", label: "Data processing", message: errors.consent });
 
   return (
-    <form noValidate onSubmit={onSubmit} className="max-w-2xl">
+    <form noValidate onFocus={markStart} onSubmit={onSubmit} className="relative max-w-2xl">
       {errorList.length > 0 ? (
         <div
           ref={summaryRef}
@@ -235,6 +241,8 @@ export function ApplicationForm() {
           ) : null}
         </div>
       </div>
+
+      <Honeypot value={honeypot} onChange={setHoneypot} />
 
       {/* Disabled only while the submission is in flight, never before. */}
       <Button type="submit" variant="highlight" size="pill" className="mt-8" disabled={submitting}>

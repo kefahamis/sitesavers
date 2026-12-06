@@ -55,7 +55,7 @@ export function BackToTop() {
       type="button"
       onClick={toTop}
       aria-label={t.backToTop}
-      className="back-to-top group fixed bottom-5 right-5 z-40 grid size-14 place-items-center rounded-full bg-[var(--card)] shadow-[var(--shadow-2)] animate-in fade-in slide-in-from-bottom-2 duration-[var(--duration-slow)] print:hidden sm:bottom-7 sm:right-7"
+      className="back-to-top group fixed bottom-24 right-6 z-40 grid size-14 place-items-center rounded-full bg-[var(--card)] shadow-[var(--shadow-2)] animate-in fade-in slide-in-from-bottom-2 duration-[var(--duration-slow)] print:hidden sm:bottom-[6.5rem] sm:right-8 max-md:[html[data-read-aloud=true]_&]:bottom-[13.25rem]"
     >
       <svg aria-hidden="true" viewBox="0 0 48 48" className="back-to-top__ring absolute inset-0 size-full -rotate-90">
         <circle cx="24" cy="24" r="22" className="fill-none stroke-[var(--border)]" strokeWidth="2" />

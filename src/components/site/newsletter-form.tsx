@@ -3,6 +3,7 @@
 import { useId, useRef, useState, type FormEvent } from "react";
 import { CircleAlert, Send } from "lucide-react";
 
+import { Honeypot } from "@/components/forms/form-kit";
 import { Button } from "@/components/ui/button";
 
 /**
@@ -15,11 +16,17 @@ export function NewsletterForm() {
   const input = useRef<HTMLInputElement>(null);
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
+  const [honeypot, setHoneypot] = useState("");
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const field = input.current;
     if (!field) return;
+    // An automated sign-up is shown the same confirmation and quietly not subscribed.
+    if (honeypot.trim()) {
+      setDone(true);
+      return;
+    }
 
     if (!field.value.trim()) {
       setError("Enter your email address.");
@@ -38,7 +45,8 @@ export function NewsletterForm() {
   const hintId = `${id}-hint`;
 
   return (
-    <form noValidate onSubmit={onSubmit} className="newsletter-form w-full max-w-[36rem]">
+    <form noValidate onSubmit={onSubmit} className="newsletter-form relative w-full max-w-[36rem]">
+      <Honeypot value={honeypot} onChange={setHoneypot} />
       <label htmlFor={`${id}-email`} className="text-sm font-semibold">
         Email address
       </label>

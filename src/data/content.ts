@@ -15,18 +15,20 @@ export interface Member {
   /** Two-letter monogram used in place of a logo in the demo. */
   monogram: string;
   commitment: string;
+  /** Completed the network's disability-inclusion self-assessment and had it reviewed. Never the score itself. */
+  assessed: boolean;
 }
 
 export const MEMBERS: Member[] = [
-  { id: "m1", name: "Tandaa Bank", sector: "Financial services", region: "Nairobi", joined: "2021", monogram: "TB", commitment: "Accessible branch audit completed across 42 branches." },
-  { id: "m2", name: "Mara Telecom", sector: "Telecommunications and ICT", region: "Nairobi", joined: "2020", monogram: "MT", commitment: "Sign-language interpretation on all customer service channels." },
-  { id: "m3", name: "Jengo Manufacturing", sector: "Manufacturing", region: "Mombasa", joined: "2022", monogram: "JM", commitment: "Reasonable-accommodation budget devolved to plant managers." },
-  { id: "m4", name: "Rift Valley Agro", sector: "Agribusiness", region: "Nakuru", joined: "2023", monogram: "RA", commitment: "Recruitment adverts rewritten to remove unnecessary physical requirements." },
-  { id: "m5", name: "Serena Coast Hotels", sector: "Hospitality and tourism", region: "Mombasa", joined: "2022", monogram: "SC", commitment: "Accessible-room standard adopted group-wide." },
-  { id: "m6", name: "Zuri Retail Group", sector: "Retail and distribution", region: "Kisumu", joined: "2024", monogram: "ZR", commitment: "Supported-employment pathway for 30 roles a year." },
-  { id: "m7", name: "Afya Health Partners", sector: "Health and education", region: "Nairobi", joined: "2023", monogram: "AH", commitment: "Disability-confident interview training for all hiring managers." },
-  { id: "m8", name: "Pamoja Logistics", sector: "Retail and distribution", region: "Eldoret", joined: "2025", monogram: "PL", commitment: "Workplace adjustment request route published to all staff." },
-  { id: "m9", name: "Kilimo Insurance", sector: "Financial services", region: "Nairobi", joined: "2021", monogram: "KI", commitment: "Accessible digital claims journey tested with disabled customers." },
+  { id: "m1", name: "Tandaa Bank", sector: "Financial services", region: "Nairobi", joined: "2021", monogram: "TB", commitment: "Accessible branch audit completed across 42 branches.", assessed: true },
+  { id: "m2", name: "Mara Telecom", sector: "Telecommunications and ICT", region: "Nairobi", joined: "2020", monogram: "MT", commitment: "Sign-language interpretation on all customer service channels.", assessed: true },
+  { id: "m3", name: "Jengo Manufacturing", sector: "Manufacturing", region: "Mombasa", joined: "2022", monogram: "JM", commitment: "Reasonable-accommodation budget devolved to plant managers.", assessed: true },
+  { id: "m4", name: "Rift Valley Agro", sector: "Agribusiness", region: "Nakuru", joined: "2023", monogram: "RA", commitment: "Recruitment adverts rewritten to remove unnecessary physical requirements.", assessed: false },
+  { id: "m5", name: "Serena Coast Hotels", sector: "Hospitality and tourism", region: "Mombasa", joined: "2022", monogram: "SC", commitment: "Accessible-room standard adopted group-wide.", assessed: true },
+  { id: "m6", name: "Zuri Retail Group", sector: "Retail and distribution", region: "Kisumu", joined: "2024", monogram: "ZR", commitment: "Supported-employment pathway for 30 roles a year.", assessed: false },
+  { id: "m7", name: "Afya Health Partners", sector: "Health and education", region: "Nairobi", joined: "2023", monogram: "AH", commitment: "Disability-confident interview training for all hiring managers.", assessed: true },
+  { id: "m8", name: "Pamoja Logistics", sector: "Retail and distribution", region: "Eldoret", joined: "2025", monogram: "PL", commitment: "Workplace adjustment request route published to all staff.", assessed: false },
+  { id: "m9", name: "Kilimo Insurance", sector: "Financial services", region: "Nairobi", joined: "2021", monogram: "KI", commitment: "Accessible digital claims journey tested with disabled customers.", assessed: true },
 ];
 
 export type ResourceType = "Toolkit" | "Report" | "Policy or legal" | "Guide" | "Template" | "Video";
@@ -124,11 +126,15 @@ export interface NewsItem {
   category: "News" | "Member story" | "Policy" | "Press statement";
   summary: string;
   readingMinutes: number;
+  /** URL segment for the article page. */
+  slug: string;
+  /** Paragraphs of the article. Sample text. */
+  body: string[];
 }
 
 export const NEWS: NewsItem[] = [
-  { id: "n1", title: "Eleven employers join the network in the third quarter", date: "2026-10-14", category: "News", summary: "The network passed 86 member organisations, with the strongest growth outside Nairobi for the first time.", readingMinutes: 3 },
-  { id: "n2", title: "Zuri Retail on hiring 30 people into supported roles", date: "2026-10-02", category: "Member story", summary: "The retailer's head of people explains what it changed in its hiring process, and what it got wrong first.", readingMinutes: 7 },
-  { id: "n3", title: "Submission on the draft employment regulations", date: "2026-09-21", category: "Policy", summary: "The network's response to the Ministry's consultation, focused on the practicality of the reporting threshold for smaller employers.", readingMinutes: 5 },
-  { id: "n4", title: "Annual survey opens to member employers", date: "2026-09-04", category: "News", summary: "Members have until 30 November to return the 2026 survey. The questionnaire is shorter this year and can be completed in parts.", readingMinutes: 2 },
+  { id: "n1", title: "Eleven employers join the network in the third quarter", date: "2026-10-14", category: "News", summary: "The network passed 86 member organisations, with the strongest growth outside Nairobi for the first time.", readingMinutes: 3, slug: "eleven-employers-join-q3", body: ["Eleven organisations joined the network between July and September, taking membership to 86. Six of them are based outside Nairobi, the first quarter in which most new members came from other counties.", "The new members include two county-based manufacturers, a hospitality group, three agribusinesses and a regional bank. All eleven have signed the charter and will complete the self-assessment within their first six months.", "Growth outside Nairobi matters because most persons with disabilities in Kenya live outside the capital. The secretariat will run its first member induction in Kisumu in the new year."] },
+  { id: "n2", title: "Zuri Retail on hiring 30 people into supported roles", date: "2026-10-02", category: "Member story", summary: "The retailer's head of people explains what it changed in its hiring process, and what it got wrong first.", readingMinutes: 7, slug: "zuri-retail-supported-roles", body: ["Zuri Retail Group set out to fill 30 roles a year through supported employment. In its first year it filled 22, and kept 20 of those people in work.", "Its head of people says the first mistake was treating the job coach as an extra rather than part of the team. Once coaches joined the store briefings, managers stopped routing every question through human resources.", "The second change was the application itself. The group replaced its online test with a paid half-day work trial, which candidates said showed what they could do far better than a timed quiz.", "The retailer is sharing its job descriptions, trial plan and coaching agreement with other members through the resource library."] },
+  { id: "n3", title: "Submission on the draft employment regulations", date: "2026-09-21", category: "Policy", summary: "The network's response to the Ministry's consultation, focused on the practicality of the reporting threshold for smaller employers.", readingMinutes: 5, slug: "submission-draft-employment-regulations", body: ["The network has responded to the Ministry’s consultation on the draft employment regulations.", "Members support annual reporting on the employment of persons with disabilities. Their concern is the threshold: as drafted, the reporting duty starts at a size where many employers have no human resources function.", "The submission proposes a simpler return for smaller employers, a single template shared across agencies, and guidance written in plain language. The full submission is in the resource library."] },
+  { id: "n4", title: "Annual survey opens to member employers", date: "2026-09-04", category: "News", summary: "Members have until 30 November to return the 2026 survey. The questionnaire is shorter this year and can be completed in parts.", readingMinutes: 2, slug: "annual-survey-opens", body: ["The 2026 annual survey is now open to member employers, and closes on 30 November.", "It is shorter this year, at 24 questions, and can be saved and finished later. Each question says why it is asked and how the answer will be reported.", "Results are only ever published as totals. No member’s answers are shown on their own, and nothing about any individual employee is asked."] },
 ];

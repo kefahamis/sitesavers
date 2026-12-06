@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { Clock, Tag } from "lucide-react";
 
 import { PageHeader, Section, SectionHeading } from "@/components/site/page-shell";
@@ -61,8 +62,13 @@ export default function NewsPage() {
                       </span>
                     </p>
                   </div>
-                  <h3 className="mt-5 text-2xl font-bold leading-snug">{item.title}</h3>
-                  <p className="mt-3 text-[var(--muted-foreground)]">{item.summary}</p>
+                  <h3 className="mt-5 text-2xl font-bold leading-snug">
+                    {/* The heading is the link, so the card's name is read once, not twice. */}
+                    <Link href={`/news/${item.slug}`} className="underline-offset-4 hover:text-[var(--primary)] hover:underline">
+                      {item.title}
+                    </Link>
+                  </h3>
+                  <p className="mt-3 flex-1 text-[var(--muted-foreground)]">{item.summary}</p>
                 </div>
               </article>
             </li>

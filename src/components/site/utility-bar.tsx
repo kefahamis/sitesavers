@@ -6,8 +6,8 @@ import { useSyncExternalStore } from "react";
 import { LOCALES, type Locale } from "@/lib/i18n";
 import { SITE } from "@/lib/site";
 import { useLocale } from "./locale-provider";
+import { setTheme } from "@/lib/a11y-prefs";
 
-const THEME_KEY = "kbdn-theme";
 
 /**
  * The theme lives on the <html> element, set before first paint by a script in
@@ -33,13 +33,7 @@ export function UtilityBar() {
   const isDark = useSyncExternalStore(subscribeToTheme, readTheme, readServerTheme);
 
   function toggleTheme() {
-    const next = !isDark;
-    document.documentElement.classList.toggle("dark", next);
-    try {
-      localStorage.setItem(THEME_KEY, next ? "dark" : "light");
-    } catch {
-      /* Private browsing: the choice applies but does not persist. */
-    }
+    setTheme(!isDark);
   }
 
   return (
