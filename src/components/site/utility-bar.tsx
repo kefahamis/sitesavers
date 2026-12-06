@@ -20,6 +20,13 @@ function subscribeToTheme(onChange: () => void) {
   return () => observer.disconnect();
 }
 
+/**
+ * Temporarily hidden at the client's request (2026-12-06). Set back to true to
+ * show the light/dark button again. Visitors can still change theme from the
+ * display preferences panel (Colour theme).
+ */
+const SHOW_THEME_TOGGLE = false;
+
 const readTheme = () => document.documentElement.classList.contains("dark");
 const readServerTheme = () => false;
 
@@ -72,6 +79,7 @@ export function UtilityBar() {
             ))}
           </select>
 
+          {SHOW_THEME_TOGGLE ? (
           <button
             type="button"
             onClick={toggleTheme}
@@ -85,6 +93,7 @@ export function UtilityBar() {
             )}
             <span>{isDark ? t.light : t.dark}</span>
           </button>
+          ) : null}
         </div>
       </div>
     </div>
