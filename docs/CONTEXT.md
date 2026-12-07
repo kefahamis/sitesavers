@@ -115,6 +115,17 @@ network's own brand and assets, with a working performance and learning dashboar
   page, Keyboard and pointer), never by condition. No keyboard shortcut: Ctrl+U and similar
   clash with browsers and screen readers. Custom glyphs in `components/site/a11y-icons.tsx`.
 
+- Site search (2026-12-07). A Search button in the header opens a field under the header bar
+  and moves focus into it; Escape closes it and returns focus. It submits a GET form to
+  `/search?q=`, so it works before JavaScript loads and a results page can be shared. The index
+  (`src/lib/search-index.ts`) is built from the same data modules the pages render: pages, resources,
+  news, events, case studies, opportunities, partners, glossary terms and the impact report's
+  sections, so new content is searchable without a second list. Matching (`src/lib/search-match.ts`,
+  shared with the report's own search) takes prefixes, one typo or swapped letters, and everyday
+  words such as PWD, jobs and KSL. When nothing matches every word, the closest matches are shown and
+  the status says so. Results are a link list with the content type as text, and the count is in a
+  status region. `/search` is in the site map and the axe route list.
+
 ## Next
 1. Upgrade Next.js past the security advisory.
 2. Run `pnpm audit:a11y` on the article and resource detail pages.

@@ -3,10 +3,11 @@
 import { useId, useState } from "react";
 import { Search } from "lucide-react";
 
+import { near, normalise } from "@/lib/search-match";
+
 import { type AreaId } from "./report-nav";
 
 /** Accept loose input, normalise it, and show what was understood. */
-const normalise = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 
 const SYNONYMS: Record<string, string> = {
   pwd: "disability", pwds: "disability", plwd: "disability", disabled: "disability", disabilities: "disability", accessibility: "disability",
@@ -18,28 +19,6 @@ const SYNONYMS: Record<string, string> = {
 };
 
 const canon = (word: string) => SYNONYMS[word] ?? SYNONYMS[word.replace(/s$/, "")] ?? word;
-
-/** Prefix match, or one typo on a word of five letters or more. */
-function near(a: string, b: string) {
-  if (a === b || (a.length >= 3 && b.startsWith(a))) return true;
-  if (a.length < 5 || Math.abs(a.length - b.length) > 1) return false;
-  let [i, j, edits] = [0, 0, 0];
-  while (i < a.length && j < b.length) {
-    if (a[i] === b[j]) {
-      i++;
-      j++;
-      continue;
-    }
-    if (++edits > 1) return false;
-    if (a.length > b.length) i++;
-    else if (b.length > a.length) j++;
-    else {
-      i++;
-      j++;
-    }
-  }
-  return edits + (a.length - i) + (b.length - j) <= 1;
-}
 
 const INDEX = (
   [

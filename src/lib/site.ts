@@ -39,6 +39,7 @@ export const MORE_PAGES = [
   { href: "/our-work#case-studies", label: "Member case studies", description: "What three members changed, and what happened" },
   { href: "/opportunities", label: "Opportunities", description: "Internships, jobs and mentoring offered by member employers" },
   { href: "/self-assessment", label: "Employer self-assessment", description: "A disability-inclusion check you can do in about 15 minutes" },
+  { href: "/search", label: "Search", description: "Find a page, resource, event, article or term by typing what you need" },
   { href: "/glossary", label: "Glossary", description: "Disability-inclusion and reporting terms, in plain language" },
   { href: "/contact", label: "Contact", description: "Write, text, WhatsApp or call the secretariat, or ask for a KSL video call" },
   { href: "/accessibility", label: "Accessibility statement", description: "How this site is built and tested, and how to report a problem" },

@@ -5,13 +5,13 @@ import { PageHeader, Section, SectionHeading } from "@/components/site/page-shel
 import { DEFINITIONS } from "@/data/impact-report";
 import { PHOTOS } from "@/data/media";
 import { INCLUSION_TERMS } from "@/data/more-content";
+import { termSlug as slug } from "@/lib/search-index";
 
 export const metadata: Metadata = {
   title: "Glossary",
   description: "Disability-inclusion and reporting terms used on this site, in plain language.",
 };
 
-const slug = (term: string) => term.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 function TermList({ terms }: { terms: readonly { term: string; text: string }[] }) {
   return (

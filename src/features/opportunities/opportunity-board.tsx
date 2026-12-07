@@ -94,7 +94,7 @@ export function OpportunityBoard() {
                     <p className="text-sm font-semibold uppercase tracking-wide text-[var(--highlight-text)]">
                       {o.type} · {o.employer}
                     </p>
-                    <h3 id={`${o.id}-title`} className="mt-2 text-2xl font-bold leading-snug">
+                    <h3 id={`${o.id}-title`} className="scroll-mt-32 mt-2 text-2xl font-bold leading-snug">
                       {o.title}
                     </h3>
                   </div>

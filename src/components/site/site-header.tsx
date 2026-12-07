@@ -1,20 +1,33 @@
 "use client";
 
+import Form from "next/form";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
-import { ArrowRight, Menu, X } from "lucide-react";
+import { useId, useRef, useState } from "react";
+import { ArrowRight, Menu, Search, X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { KBDN_LOGO } from "@/data/media";
 import { NAV, SITE } from "@/lib/site";
 import { useLocale } from "./locale-provider";
 
+/** The search field takes focus when it appears, because the visitor just asked for it. Stable, so it runs once per opening. */
+const focusOnOpen = (node: HTMLInputElement | null) => node?.focus();
+
 export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [searching, setSearching] = useState(false);
+  const searchToggle = useRef<HTMLButtonElement>(null);
+  const searchId = useId();
   const { t } = useLocale();
+
+  /** Close the search row and give focus back to the button that opened it. */
+  const closeSearch = () => {
+    setSearching(false);
+    searchToggle.current?.focus();
+  };
 
   const isCurrent = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
@@ -62,6 +75,22 @@ export function SiteHeader() {
         </nav>
 
         <div className="site-header__actions ml-auto flex items-center gap-2 lg:ml-0">
+          <Button
+            ref={searchToggle}
+            type="button"
+            variant="outline"
+            size="sm"
+            className="site-header__search-toggle"
+            aria-expanded={searching}
+            aria-controls={`${searchId}-row`}
+            onClick={() => {
+              setOpen(false);
+              setSearching((value) => !value);
+            }}
+          >
+            {searching ? <X aria-hidden="true" className="size-4" /> : <Search aria-hidden="true" className="size-4" />}
+            {t.search}
+          </Button>
           <Button asChild variant="highlight" size="pill" className="hidden sm:inline-flex">
             <Link href="/membership#apply">
               {t.join}
@@ -75,13 +104,51 @@ export function SiteHeader() {
             className="lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
-            onClick={() => setOpen((value) => !value)}
+            onClick={() => {
+              setSearching(false);
+              setOpen((value) => !value);
+            }}
           >
             {open ? <X aria-hidden="true" className="size-4" /> : <Menu aria-hidden="true" className="size-4" />}
             {t.menu}
           </Button>
         </div>
       </div>
+
+      {searching ? (
+        <div id={`${searchId}-row`} className="site-header__search border-t border-[var(--border)]">
+          <Form
+            action="/search"
+            role="search"
+            aria-label="Site"
+            onSubmit={() => setSearching(false)}
+            onKeyDown={(event) => {
+              if (event.key === "Escape") closeSearch();
+            }}
+            className="mx-auto flex max-w-page wide:max-w-page-wide items-center gap-2 px-4 py-3 sm:px-6"
+          >
+            <label htmlFor={`${searchId}-q`} className="sr-only">
+              {t.searchLabel}
+            </label>
+            <div className="relative flex-1">
+              <Search aria-hidden="true" className="pointer-events-none absolute left-4 top-1/2 size-[1.125rem] -translate-y-1/2 text-[var(--muted-foreground)]" />
+              <input
+                ref={focusOnOpen}
+                id={`${searchId}-q`}
+                name="q"
+                type="search"
+                autoComplete="off"
+                enterKeyHint="search"
+                placeholder={t.searchPlaceholder}
+                className="min-h-11 w-full rounded-full border border-[var(--input)] bg-[var(--card)] pl-11 pr-4 text-base"
+              />
+            </div>
+            <Button type="submit" size="sm" className="min-h-11">
+              {t.search}
+            </Button>
+          </Form>
+        </div>
+      ) : null}
 
       {open ? (
         <nav id="mobile-nav" aria-label="Main" className="site-header__mobile-nav border-t border-[var(--border)] lg:hidden">

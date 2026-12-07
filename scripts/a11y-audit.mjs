@@ -29,7 +29,7 @@ const ALL_ROUTES = [
   "/", "/about", "/membership", "/our-work", "/resources", "/resources/r1", "/resources/r8",
   "/events", "/news", "/news/zuri-retail-supported-roles", "/impact", "/contact",
   "/accessibility", "/privacy", "/site-map", "/easy-read", "/partners", "/opportunities",
-  "/self-assessment", "/glossary",
+  "/self-assessment", "/glossary", "/search", "/search?q=recruitment",
 ];
 /** AUDIT_ROUTES="/,/contact" checks a subset, e.g. one page per run on a low-memory machine. */
 const ROUTES = process.env.AUDIT_ROUTES ? process.env.AUDIT_ROUTES.split(",") : ALL_ROUTES;

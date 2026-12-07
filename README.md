@@ -93,8 +93,9 @@ Where the template and the accessibility rules disagree, the rules win:
 
 - **Carousels never move on their own.** They are native scroll-snap tracks with named
   previous/next buttons and page dots; every slide stays in the tab order.
-- **No inert controls.** The template's search, cart, social, video play and "+" buttons are
-  left out because there is nothing behind them.
+- **No inert controls.** The template's cart, social, video play and "+" buttons are
+  left out because there is nothing behind them. Search came back (7 December 2026) only once
+  it had a real index and results page behind it: see "Site search" in `docs/CONTEXT.md`.
 - **Quotes are labelled as invented**, and their avatars are monograms, not photographs of
   people who did not say them. The testimonial slider is adapted from a 21st.dev component:
   it does not auto-rotate, uses Radix Tabs and GSAP instead of adding `@headlessui/react`,

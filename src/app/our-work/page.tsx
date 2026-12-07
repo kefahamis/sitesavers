@@ -112,7 +112,7 @@ export default function OurWorkPage() {
                 <p className="text-sm font-semibold uppercase tracking-wide text-[var(--highlight-text)]">
                   {study.member} · {study.sector}
                 </p>
-                <h3 id={`${study.id}-title`} className="mt-3 text-2xl font-bold leading-snug">
+                <h3 id={`${study.id}-title`} className="scroll-mt-32 mt-3 text-2xl font-bold leading-snug">
                   {study.title}
                 </h3>
                 <dl className="mt-5 flex-1 space-y-4">

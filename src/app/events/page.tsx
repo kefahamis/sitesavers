@@ -24,7 +24,7 @@ function EventCard({ event, index, past = false }: { event: (typeof EVENTS)[numb
   const photo = CARD_PHOTOS[index % CARD_PHOTOS.length];
   return (
     <li>
-      <article className="event-card grid h-full gap-7 rounded-[var(--radius-2xl)] bg-[var(--card)] p-6 shadow-[var(--shadow-2)] sm:p-[1.875rem] md:grid-cols-[15rem_1fr]">
+      <article id={event.id} className="event-card grid scroll-mt-32 h-full gap-7 rounded-[var(--radius-2xl)] bg-[var(--card)] p-6 shadow-[var(--shadow-2)] sm:p-[1.875rem] md:grid-cols-[15rem_1fr]">
         <div className="event-card__photo relative h-56 overflow-hidden rounded-[var(--radius-lg)] md:h-full md:min-h-[15rem]">
           <Image src={photo.src} alt="" fill sizes="(max-width: 768px) 100vw, 15rem" className={`object-cover ${past ? "grayscale" : ""}`} />
         </div>
