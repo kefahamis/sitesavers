@@ -21,11 +21,11 @@ function subscribeToTheme(onChange: () => void) {
 }
 
 /**
- * Temporarily hidden at the client's request (2026-12-06). Set back to true to
- * show the light/dark button again. Visitors can still change theme from the
- * display preferences panel (Colour theme).
+ * The light/dark button in the utility bar. Hidden at the client's request on
+ * 2026-12-06 and shown again on 2026-12-07; set to false to hide it. The
+ * display preferences panel (Colour theme) offers every theme either way.
  */
-const SHOW_THEME_TOGGLE = false;
+const SHOW_THEME_TOGGLE = true;
 
 const readTheme = () => document.documentElement.classList.contains("dark");
 const readServerTheme = () => false;
